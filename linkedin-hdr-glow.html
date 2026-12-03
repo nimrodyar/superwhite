@@ -148,7 +148,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Does LinkedIn HDR glow work on profile pictures?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Company page logos and feed image posts are the reliable surfaces. Personal profile photos go through a more aggressive pipeline and reports conflict, so test yours on an HDR phone after upload before relying on it."
+    "text": "No. Since September 2026, LinkedIn removes the HDR signal. Neither company logos, personal profile pictures nor feed images are a supported route for this effect."
    }
   },
   {
@@ -156,7 +156,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Does the glow survive in LinkedIn ads?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Superwhite verified that Sponsored Content and paid image ads keep the ICC profile through LinkedIn's ad pipeline, not only organic posts. Upload the exported JPEG directly to Campaign Manager without re-saving it."
+    "text": "No. LinkedIn removes the HDR signal from image ads as well as organic posts. Use the original HDR JPEG on a website or in a tested email client instead."
    }
   },
   {
@@ -188,12 +188,13 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Does the same file glow on Instagram or Facebook?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Meta platforms need a gain map JPEG under ISO 21496-1 rather than an ICC-profile JPEG, and they re-encode differently. Superwhite's LinkedIn export is built for LinkedIn's pipeline specifically."
+    "text": "No. Meta platforms need a gain map JPEG under ISO 21496-1 rather than an ICC-profile JPEG, and they re-encode differently. Serve the original Superwhite JPEG on your website or in a tested email client instead. LinkedIn also removes the effect."
    }
   }
  ]
 }
 </script>
+<link rel="stylesheet" href="/guides.css">
 </head>
 <body>
 <div class="wrap">
@@ -206,6 +207,15 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <article>
 <h1>LinkedIn HDR glow: how it worked, and why it stopped in September 2026</h1>
 <p class="byline">superwhite.app &middot; LinkedIn HDR glow tool &middot; updated 7 September 2026</p>
+
+<nav class="use-guides" aria-label="Website and email HDR guides">
+  <h2>Use HDR on a surface you control</h2>
+  <p>LinkedIn removed the HDR glow in September 2026. The original HDR JPEG can still glow on compatible displays when your website or email delivery preserves the file. Choose a guide to test your setup.</p>
+  <div class="use-guides-grid">
+    <a href="/hdr-image-for-website"><strong>Put an HDR image on your website</strong><span>Embed a logo or hero image and avoid CMS or CDN processing that removes the glow.</span></a>
+    <a href="/hdr-email-image"><strong>Use an HDR image in email</strong><span>Test a header or signature in Apple Mail and iOS Mail, and keep it readable in other clients.</span></a>
+  </div>
+</nav>
 
 <div class="hero-cta">
 <p>Drop your logo or post image in, pick the glow strength, export a JPEG and upload it straight to LinkedIn. This is the tool behind the glowing Wiz, Taboola, Port and Lusha logos in the feed.</p>
@@ -243,7 +253,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <p>The video point catches people out. The composer preview plays your pre-transcode file, so an HDR MP4 looks like it worked right up until it hits the feed. Read the full breakdown in <a href="/blog/hdr-video-linkedin">HDR video on LinkedIn</a>.</p>
 
 <h2>Which size to export</h2>
-<p>LinkedIn serves company logos at 400 &times; 400 and post or ad creative at 1200 &times; 627. A file LinkedIn has no reason to resize comes through its quality 90 re-encode almost untouched, which is why Superwhite's tiers are cut where they are: Simple covers 400px logos and avatars, Creator covers 1400px for full-width posts and ads, Pro goes to 3840px for anything larger and adds batch export and saved brand presets.</p>
+<p>Choose the export size for your website or email layout. Simple covers up to 400px for small logos; Creator covers up to 1400px for larger headers or hero images. New Pro subscriptions are paused. No export size restores the glow on LinkedIn. Follow the <a href="/hdr-image-for-website">website guide</a> or <a href="/hdr-email-image">email guide</a> to test a supported workflow.</p>
 
 <h2>Why the pixel handling matters</h2>
 <p>Tagging an image as PQ without touching the pixels boosts the whole frame, including compression noise you could not see before. A near-white JPEG artefact at 254 becomes visible grain once it is sitting at 1,600 nits. Superwhite runs a flattening ramp that blends near-white pixels toward pure white before encoding, applies Floyd-Steinberg dithering in PQ code space to prevent banding, and writes true 4:4:4 chroma so coloured edges do not smear. This is the difference between a logo that reads as lit and one that reads as a glitch, and it is what the paid tiers fund.</p>
@@ -252,9 +262,9 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 
 <h2>Frequently asked questions</h2>
 <h3>Does LinkedIn HDR glow work on profile pictures?</h3>
-<p>Not any more, on any LinkedIn surface. Company page logos and feed image posts were the reliable surfaces until September 2026; personal profile photos were unreliable even before. Since the change, the profile is stripped everywhere on LinkedIn.</p>
+<p>No. LinkedIn removes the HDR signal since September 2026, including on company logos, personal profile photos and feed images.</p>
 <h3>Does the glow survive in LinkedIn ads?</h3>
-<p>Not since September 2026. Superwhite had verified that Sponsored Content and paid image ads kept the ICC profile through LinkedIn's ad pipeline, but the paid path now strips it along with the organic one.</p>
+<p>No. The September 2026 change also affects image ads. Use the original HDR JPEG on your website or in a tested email client instead.</p>
 <h3>Why does my colleague see a normal image?</h3>
 <p>Their display has no HDR headroom or HDR is switched off, or their phone is in battery saver. The file is unchanged. Roughly half of a typical LinkedIn audience is on an HDR-capable screen, so design the image to work without the glow too.</p>
 <h3>Can I make a LinkedIn video glow?</h3>
@@ -262,7 +272,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <h3>How much does Superwhite cost?</h3>
 <p>Simple is 3 euro one time for unlimited exports up to 400px, which covers logos and avatars. Creator is 5 euro one time up to 1400px for web hero images and email headers. Pro is 9 euro a month up to 3840px with batch export and saved presets; new Pro subscriptions are paused since 21 September 2026.</p>
 <h3>Does the same file glow on Instagram or Facebook?</h3>
-<p>No. Meta platforms need a gain map JPEG under ISO 21496-1 rather than an ICC-profile JPEG, and they re-encode differently. Superwhite's LinkedIn export is built for LinkedIn's pipeline specifically.</p>
+<p>No. Meta platforms need a gain map JPEG under ISO 21496-1 rather than an ICC-profile JPEG, and they re-encode differently. Serve the original Superwhite JPEG on your website or in a tested email client instead. LinkedIn also removes the effect.</p>
 </article>
 
   <nav class="related" aria-label="Related reading">
