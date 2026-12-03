@@ -63,6 +63,7 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 {
   "@context": "https://schema.org",
   "@type": "Article",
+  "dateModified": "2026-12-03",
   "headline": "How Superwhite works: abusing Rec.2100 PQ profiles to render brighter than white",
   "url": "https://superwhite.app/blog/how-it-works",
   "image": "https://superwhite.app/og.jpg",
@@ -96,6 +97,7 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
   ]
 }
 </script>
+<link rel="stylesheet" href="/guides.css">
 </head>
 <body>
 <div class="wrap">
@@ -108,6 +110,15 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 <h1>How an image can render brighter than your screen's white</h1>
 <p class="byline">superwhite.app · technical notes · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
 
+<nav class="use-guides" aria-label="Website and email HDR guides">
+  <h2>Use HDR on a surface you control</h2>
+  <p>The original HDR JPEG can still glow on compatible displays when your website or email delivery preserves the file. Choose a guide to test your setup.</p>
+  <div class="use-guides-grid">
+    <a href="/hdr-image-for-website"><strong>Put an HDR image on your website</strong><span>Embed a logo or hero image and avoid CMS or CDN processing that removes the glow.</span></a>
+    <a href="/hdr-email-image"><strong>Use an HDR image in email</strong><span>Test a header or signature in Apple Mail and iOS Mail, and keep it readable in other clients.</span></a>
+  </div>
+</nav>
+
 <p>You may have seen posts on LinkedIn or Instagram where the image seems to <strong>glow</strong>, visibly brighter than the white page around it. It looks like it breaks the rules of the screen. It doesn't. It exploits a real, documented gap between what "white" means in SDR and what modern displays can actually output.</p>
 
 <h2>SDR white is not your display's maximum</h2>
@@ -118,9 +129,9 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 <p>HDR video signals its brightness using an absolute curve rather than a relative one: each value maps to a specific real-world brightness, capable of describing whites far beyond what a normal image ever calls for.</p>
 <p>It turns out certain embedded color profiles can carry that same signal, and color-managed renderers across Chrome, Safari, macOS and iOS will honor it, rendering an image's bright values into the display's spare headroom. White in the image lands well above the page's white. The image out-glows the interface.</p>
 
-<div class="callout"><p><strong>Why this survives LinkedIn:</strong> platforms re-encode uploaded images, which strips most HDR metadata, Ultra HDR gain maps don't make it through. But ICC profiles are preserved through LinkedIn's JPEG pipeline. The profile <em>is</em> the payload.</p></div>
+<div class="callout"><p><strong>Preserve the profile:</strong> the HDR signal only survives when the delivery path keeps the encoded pixels and matching ICC profile. LinkedIn preserved the profile before September 2026 and now removes it. Use the original JPEG on your own website, or test a compatible email workflow.</p></div>
 
-<div class="callout"><p><strong>Credit where due:</strong> the PQ-profile technique and the finding that it survives LinkedIn's image pipeline were first documented by <a href="https://tn1ck.com/blog/abuse-hdr-images-for-marketing" rel="noopener">Tom Nick in his excellent write-up</a>. Superwhite builds on that research and turns it into a self-serve tool - adding luminance masking so only the whites glow while colors stay accurate.</p></div>
+<div class="callout"><p><strong>Credit where due:</strong> the PQ-profile technique and the earlier finding that it survived LinkedIn's image pipeline were first documented by <a href="https://tn1ck.com/blog/abuse-hdr-images-for-marketing" rel="noopener">Tom Nick in his excellent write-up</a>. Superwhite builds on that research and turns it into a self-serve tool - adding luminance masking so only the whites glow while colors stay accurate.</p></div>
 
 <h2>Why it's not just "tag it and go"</h2>
 <p>Naively marking a normal image as HDR remaps everything at once, colors shift and the whole image blows out. Superwhite does the color math per pixel instead: it works out which parts of the image are actually near-white, leaves everything else rendering exactly as it would in a normal photo, and only pushes the white regions up into the display's spare brightness.</p>
@@ -128,19 +139,20 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 
 <h2>Where it works, and where it dies</h2>
 <ul>
-<li><strong>Survives:</strong> LinkedIn feed posts, uploaded directly as JPEG. No cropping or editing in the composer, re-processing strips the profile.</li>
+<li><strong>Current uses:</strong> websites that serve the original JPEG and tested email clients such as Apple Mail and iOS Mail. Follow the <a href="/hdr-image-for-website">website guide</a> or <a href="/hdr-email-image">email guide</a>.</li>
+<li><strong>LinkedIn:</strong> the profile is removed since September 2026. The original effect no longer works there.</li>
 <li><strong>Dies:</strong> screenshots (they capture the tone-mapped SDR result), re-saving in most editors, messenger compression, copy-paste.</li>
 <li><strong>Visible to:</strong> viewers on HDR displays in color-managed apps, with battery saver off. Everyone else sees a normal image with marginally dimmer whites.</li>
 </ul>
 
 <h2>The honest caveats</h2>
-<p>This is attention arbitrage, and it lives on borrowed time. Platforms clamped auto-HDR video brightness after the same trick flooded Reels and Shorts; still images will likely follow. Treat it as a novelty with a window, not infrastructure. And use taste, a subtle glow on a logo reads as craft; a 4,000-nit full-frame flashbang reads as a pop-up ad. The feed will tune out whatever gets abused.</p>
+<p>HDR depends on the complete delivery path. Image services can resize, recompress or replace a file and remove its profile. Keep the original export, test the actual image URL in a compatible browser or email client, and keep the design readable on SDR screens. Use a restrained accent rather than a large area of intense white.</p>
 
 <p>Everything Superwhite does happens in your browser, the color math and the export both run locally. Your image never touches a server.</p>
 
 <div class="cta">
   <strong>Try it on your own logo</strong>
-  <p style="margin-top:6px">From €2.99, in-browser, ~10 seconds.</p>
+  <p style="margin-top:6px">Free preview. Paid exports from 3 EUR one time, in your browser.</p>
   <a href="/">Open Superwhite →</a>
 </div>
 </article>

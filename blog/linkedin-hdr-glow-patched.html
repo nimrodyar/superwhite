@@ -74,7 +74,7 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
   "url": "https://superwhite.app/blog/linkedin-hdr-glow-patched",
   "image": "https://superwhite.app/og.jpg",
   "datePublished": "2026-09-21",
-  "dateModified": "2026-09-21",
+  "dateModified": "2026-12-03",
   "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
   "publisher": {"@type": "Organization", "name": "Superwhite", "url": "https://superwhite.app", "sameAs": ["https://www.linkedin.com/company/superwhiteapp"]}
 }
@@ -118,6 +118,7 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
   ]
 }
 </script>
+<link rel="stylesheet" href="/guides.css">
 </head>
 <body>
 <div class="wrap">
@@ -129,6 +130,15 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 <article>
 <h1>LinkedIn has patched the HDR logo glow. Here is what changed.</h1>
 <p class="byline">superwhite.app · status update · 21 September 2026 · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
+
+<nav class="use-guides" aria-label="Website and email HDR guides">
+  <h2>Use HDR on a surface you control</h2>
+  <p>LinkedIn removed the HDR glow in September 2026. The original HDR JPEG can still glow on compatible displays when your website or email delivery preserves the file. Choose a guide to test your setup.</p>
+  <div class="use-guides-grid">
+    <a href="/hdr-image-for-website"><strong>Put an HDR image on your website</strong><span>Embed a logo or hero image and avoid CMS or CDN processing that removes the glow.</span></a>
+    <a href="/hdr-email-image"><strong>Use an HDR image in email</strong><span>Test a header or signature in Apple Mail and iOS Mail, and keep it readable in other clients.</span></a>
+  </div>
+</nav>
 
 <div class="callout"><p><strong>Short version:</strong> LinkedIn's image pipeline now strips the embedded ICC color profile on re-encode. The glow behind the Wiz, Taboola, Port and Lusha logos lived inside that profile, so it is gone from the feed, and logos that were already uploaded went flat as well. The effect still works on surfaces that serve your file intact: your website, email, and files opened directly on Mac and iPhone. This page is the canonical record and will be updated if anything changes.</p></div>
 
