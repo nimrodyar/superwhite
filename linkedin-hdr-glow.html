@@ -105,7 +105,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   },
   {
    "@type": "Offer",
-   "name": "Pro",
+   "name": "4K export",
    "price": "9",
    "priceCurrency": "EUR",
    "description": "Per month. Up to 3840px, batch export and saved brand presets."
@@ -180,7 +180,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "How much does Superwhite cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Simple is 3 euro one time for unlimited exports up to 400px, which covers logos and avatars. Creator is 5 euro one time up to 1400px for web hero images and email headers. Pro is 9 euro a month up to 3840px with batch export and saved presets; new Pro subscriptions are paused since 21 September 2026."
+    "text": "Simple is 3 euro one time for unlimited exports up to 400px, which covers logos and avatars. Creator is 5 euro one time up to 1400px for web hero images and email headers. 4K export is 9 euro a month up to 3840px with batch export and saved presets. Cancel anytime."
    }
   },
   {
@@ -220,7 +220,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <div class="hero-cta">
 <p>The original LinkedIn effect no longer works. Preview an HDR logo in Superwhite, then use the exported JPEG on your website or in an email workflow that preserves the file.</p>
 <a class="btn" href="/#try">Preview my HDR image</a>
-<small>Runs in your browser, nothing is uploaded. Simple is &euro;3 one time for unlimited exports at 400px. Creator &euro;5 one time to 1400px. New Pro subscriptions are paused.</small>
+<small>Runs in your browser, nothing is uploaded. Simple is &euro;3 one time for unlimited exports at 400px. Creator &euro;5 one time to 1400px. 4K export is available at 9 EUR/month, with exports up to 3840px, batch processing and saved presets.</small>
 </div>
 <h2>What LinkedIn HDR glow actually is</h2>
 <p>Before September 2026, some logos and post images on LinkedIn rendered brighter than the white of the page around them. That is not a CSS effect and it is not an animation. The image is a normal JPEG whose pixels have been encoded with the PQ transfer function and tagged with a Rec.2100 PQ ICC profile, the same signalling HDR video uses. On a screen with HDR headroom, a recent iPhone, iPad, MacBook or Android OLED, the browser or app hands the bright pixels to the display's extra brightness and they glow. On an SDR screen the same file just looks like your normal image.</p>
@@ -253,7 +253,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <p>The video point catches people out. The composer preview plays your pre-transcode file, so an HDR MP4 looks like it worked right up until it hits the feed. Read the full breakdown in <a href="/blog/hdr-video-linkedin">HDR video on LinkedIn</a>.</p>
 
 <h2>Which size to export</h2>
-<p>Choose the export size for your website or email layout. Simple covers up to 400px for small logos; Creator covers up to 1400px for larger headers or hero images. New Pro subscriptions are paused. No export size restores the glow on LinkedIn. Follow the <a href="/hdr-image-for-website">website guide</a> or <a href="/hdr-email-image">email guide</a> to test a supported workflow.</p>
+<p>Choose the export size for your website or email layout. Simple covers up to 400px for small logos; Creator covers up to 1400px for larger headers or hero images. 4K export is available at 9 EUR/month, with exports up to 3840px, batch processing and saved presets. No export size restores the glow on LinkedIn. Follow the <a href="/hdr-image-for-website">website guide</a> or <a href="/hdr-email-image">email guide</a> to test a supported workflow.</p>
 
 <h2>Why the pixel handling matters</h2>
 <p>Tagging an image as PQ without touching the pixels boosts the whole frame, including compression noise you could not see before. A near-white JPEG artefact at 254 becomes visible grain once it is sitting at 1,600 nits. Superwhite runs a flattening ramp that blends near-white pixels toward pure white before encoding, applies Floyd-Steinberg dithering in PQ code space to prevent banding, and writes true 4:4:4 chroma so coloured edges do not smear. This is the difference between a logo that reads as lit and one that reads as a glitch, and it is what the paid tiers fund.</p>
@@ -270,7 +270,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <h3>Can I make a LinkedIn video glow?</h3>
 <p>No. LinkedIn's transcoder rewrites video colour metadata to SDR on every upload, even though the composer preview plays the original HDR file. Since September 2026 images are stripped too, so nothing glows on LinkedIn today.</p>
 <h3>How much does Superwhite cost?</h3>
-<p>Simple is 3 euro one time for unlimited exports up to 400px, which covers logos and avatars. Creator is 5 euro one time up to 1400px for web hero images and email headers. Pro is 9 euro a month up to 3840px with batch export and saved presets; new Pro subscriptions are paused since 21 September 2026.</p>
+<p>Simple is 3 euro one time for unlimited exports up to 400px, which covers logos and avatars. Creator is 5 euro one time up to 1400px for web hero images and email headers. 4K export is 9 euro a month up to 3840px with batch export and saved presets. Cancel anytime.</p>
 <h3>Does the same file glow on Instagram or Facebook?</h3>
 <p>No. Meta platforms need a gain map JPEG under ISO 21496-1 rather than an ICC-profile JPEG, and they re-encode differently. Serve the original Superwhite JPEG on your website or in a tested email client instead. LinkedIn also removes the effect.</p>
 </article>

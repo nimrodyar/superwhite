@@ -244,7 +244,7 @@ footer a:hover{color:var(--ink)}
 .pro-card[data-done="1"] .pro-cta{color:var(--faint)}
 .pro-tag{flex:none;font:700 9px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;
   background:var(--accent);color:#fff;border-radius:99px;padding:5px 7px 4px}
-/* on an HDR display the Pro mark glows above the page, same trick as the tool */
+/* on an HDR display the 4K export mark glows above the page, same trick as the tool */
 @media(dynamic-range:high){@supports(color:color(rec2100-pq 1 1 1)){
   .pro-tag{color:color(rec2100-pq .75 .75 .75)}}}
 .pro-note{font-size:13px;color:var(--faint);margin-top:16px}
@@ -273,6 +273,12 @@ footer a:hover{color:var(--ink)}
 #licenseInput:focus{outline:none;border-color:var(--accent)}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .tier{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;display:flex;flex-direction:column}
+.tier-featured{background:#f1ebff;border:2px solid var(--accent);box-shadow:0 6px 24px rgba(67,22,184,.12)}
+.tier .tier-badge{align-self:flex-start;background:var(--accent);color:#fff;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.tier-featured b{color:#35108f}
+.tier-featured .btn,.fourk-cta{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tier-featured .btn:hover,.fourk-cta:hover{background:#35108f;border-color:#35108f}
+.fourk-cta{display:inline-block;margin-top:20px}
 .tier b{display:block;margin-bottom:2px}
 .tier span{display:block;font-size:13px;color:var(--dim);margin-bottom:8px}
 .tier .btn{width:100%;text-align:center;margin-top:auto;box-sizing:border-box}
@@ -353,7 +359,7 @@ footer a:hover{color:var(--ink)}
     {
       "@type": "Question",
       "name": "Do I need an account, and how much does it cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sign in with Google or email. Simple is 3 euro one time and unlocks unlimited logo exports up to 400px. Creator at 5 euro one time unlocks 1400px for web hero images and email headers, and Pro at 9 euro a month goes any size up to 3840px, though new Pro subscriptions are paused since 21 September 2026 while platforms are retested." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Sign in with Google or email. Simple is 3 euro one time and unlocks unlimited logo exports up to 400px. Creator at 5 euro one time unlocks 1400px for web hero images and email headers, and 4K export at 9 euro a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime." }
     },
     {
       "@type": "Question",
@@ -443,7 +449,7 @@ footer a:hover{color:var(--ink)}
       <button type="button" data-peak="4000" data-thresh="60" aria-pressed="false">Max</button>
     </div>
     <div class="bp-row" id="bpRow" hidden>
-      <span class="bp-tag">Pro</span>
+      <span class="bp-tag">4K export</span>
       <button type="button" class="bp-save" id="bpSave">Save current as preset</button>
     </div>
     <details class="adv" id="advCtl">
@@ -466,12 +472,12 @@ footer a:hover{color:var(--ink)}
 
     <div class="actions">
       <a class="btn primary" id="download" download>Download HDR JPEG</a>
-      <button class="btn ghost" id="batchBtn">Batch export <span class="bp-tag">Pro</span></button>
+      <button class="btn ghost" id="batchBtn">Batch export <span class="bp-tag">4K export</span></button>
       <button class="btn ghost" id="reset">Start over</button>
     </div>
     <input type="file" id="batchFiles" accept="image/png,image/jpeg,image/webp" multiple hidden>
     <p class="batch-note" id="batchNote" hidden></p>
-    <p class="limit-note" id="limitNote">Simple, €3 one time: logos up to 400px, unlimited. Creator unlocks 1400px, Pro goes full size.</p>
+    <p class="limit-note" id="limitNote">Simple, €3 one time: logos up to 400px, unlimited. Creator unlocks 1400px, 4K export goes full size.</p>
     <p class="busy" id="busy"></p>
     <div class="postdl" id="postdl" hidden>
       <b>Saved. Three rules so the glow survives:</b>
@@ -507,28 +513,27 @@ footer a:hover{color:var(--ink)}
 </nav>
 
   <section class="pro" id="pro">
-    <h2>Superwhite Pro</h2>
-    <p>Simple is &euro;3 one time and covers unlimited logo exports at 400px, everything in your browser. Creator unlocks post sizes, and Pro adds full resolution plus the workflow features below.
-      Tell me which one you need first, and you get it first.</p>
-
+    <h2>4K export</h2>
+    <p>More room for your images. Less repeat work. Export large HDR visuals for your own website, landing pages and files you share directly.</p>
     <div class="pro-grid">
-      <button class="pro-card" type="button" data-feature="batch">
-        <span class="pro-card-top"><h3>Batch processing</h3><span class="pro-tag">Pro</span></span>
-        <p>Select many images, get every one back at the same nits setting, one zip. Included with Pro.</p>
-        <span class="pro-cta">Live now &rarr;</span>
+      <button class="pro-card" type="button" data-feature="resolution">
+        <span class="pro-card-top"><h3>Up to 3840px</h3><span class="pro-tag">4K export</span></span>
+        <p>Keep the detail in large hero images, product visuals and client assets. Up to 3840px on the longest edge; smaller originals keep their dimensions.</p>
+        <span class="pro-cta">Get 4K export &rarr;</span>
       </button>
-      <button class="pro-card" type="button" data-feature="multi_platform">
-        <span class="pro-card-top"><h3>Multi-platform export</h3><span class="pro-tag">Pro</span></span>
-        <p>One image, an export tuned per destination, as platforms keep or break the profile.</p>
-        <span class="pro-cta">I want this &rarr;</span>
+      <button class="pro-card" type="button" data-feature="batch">
+        <span class="pro-card-top"><h3>Batch processing</h3><span class="pro-tag">4K export</span></span>
+        <p>Apply the same brightness settings to a set of images and download every export in one ZIP.</p>
+        <span class="pro-cta">Export a batch &rarr;</span>
       </button>
       <button class="pro-card" type="button" data-feature="brand_presets">
-        <span class="pro-card-top"><h3>Brand presets</h3><span class="pro-tag">Pro</span></span>
-        <p>Save nits and threshold per brand or client instead of re-dialling it every post. Included with Pro.</p>
-        <span class="pro-cta">Live now &rarr;</span>
+        <span class="pro-card-top"><h3>Saved brand presets</h3><span class="pro-tag">4K export</span></span>
+        <p>Save brightness and white threshold per brand or client. Pick up the same settings next time.</p>
+        <span class="pro-cta">Save your settings &rarr;</span>
       </button>
     </div>
-    <p class="pro-note">Creator at &euro;5 one time unlocks 1400px forever. Pro subscriptions are paused since 21 September 2026; existing Pro keys keep working.</p>
+    <a class="btn primary fourk-cta" href="https://nimrodian06.gumroad.com/l/xvdzcy" target="_blank" rel="noopener" data-tier="pro">Get 4K export, &euro;9/month &rarr;</a>
+    <p class="pro-note">Unlimited exports while subscribed. Cancel anytime. Images stay on your device. The glow needs a compatible HDR screen and browser, with the original colour profile preserved. LinkedIn strips that profile.</p>
   </section>
 
 
@@ -565,7 +570,7 @@ footer a:hover{color:var(--ink)}
     </details>
     <details>
       <summary>Do I need an account, and how much does it cost?</summary>
-      <p>Sign in with Google or email. Simple is &euro;3 one time and unlocks unlimited logo exports up to 400px. Creator at &euro;5 one time unlocks 1400px for web hero images and email headers, and Pro at &euro;9 a month goes any size up to 3840px, though new Pro subscriptions are paused since 21 September 2026 while platforms are retested.</p>
+      <p>Sign in with Google or email. Simple is &euro;3 one time and unlocks unlimited logo exports up to 400px. Creator at &euro;5 one time unlocks 1400px for web hero images and email headers, and 4K export at &euro;9 a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime.</p>
     </details>
     <details>
       <summary>Will the effect survive if I screenshot or repost the image?</summary>
@@ -627,7 +632,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="q" data-q="pro_price" hidden>
-      <p>If a Pro plan added batch, 4K and Instagram export, what would be fair?</p>
+      <p>Which export workflow would save you the most time?</p>
       <div class="opts">
         <button data-a="5">€5 a month</button>
         <button data-a="9">€9 a month</button>
@@ -636,13 +641,13 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
 
-    <p class="fb-more">Want 4K, batch or new features first?</p>
+    <p class="fb-more">Want updates on new features?</p>
     <form id="waitlistForm" class="wl-form">
       <input type="hidden" name="access_key" value="ad592af2-f9f7-44cb-b418-91dcb94a52fe">
       <input type="hidden" name="subject" value="New Superwhite waitlist signup">
       <input type="hidden" name="from_name" value="Superwhite waitlist">
       <input type="email" name="email" placeholder="you@email.com" required>
-      <button type="submit" class="btn ghost">Join the waitlist</button>
+      <button type="submit" class="btn ghost">Get updates</button>
     </form>
     <p class="wl-status" id="wlStatus"></p>
     <p class="fb-thanks" id="fbThanks"></p>
@@ -676,7 +681,7 @@ footer a:hover{color:var(--ink)}
 
 <div id="sw-toast" role="status"></div>
 
-<div id="proModal" class="paywall-overlay" role="dialog" aria-modal="true" aria-label="Superwhite Pro">
+<div id="proModal" class="paywall-overlay" role="dialog" aria-modal="true" aria-label="Superwhite 4K export">
   <div class="paywall-card pro-panel" id="proPanel"></div>
 </div>
 
@@ -684,11 +689,11 @@ footer a:hover{color:var(--ink)}
   <div class="paywall-card">
     <button class="paywall-close" id="paywallClose" aria-label="Close">&times;</button>
     <h3>Unlock exports</h3>
-    <p>Simple is &euro;3 one time and covers logos at 400px, unlimited. Posts and ads need Creator or Pro.</p>
+    <p>Simple is &euro;3 one time and covers logos at 400px, unlimited. Choose Creator for larger web images or 4K export for maximum resolution, batch processing and saved presets.</p>
     <div class="tiers">
       <div class="tier"><b>Simple, &euro;3 one time</b><span>Unlimited exports at 400px, sized for logos and avatars. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/gxfgak" target="_blank" rel="noopener" data-tier="basic">Get Simple</a></div>
       <div class="tier"><b>Creator, &euro;5 one time</b><span>Unlimited exports at 1400px, sized for web hero images, email headers and social cards. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/awrzbf" target="_blank" rel="noopener" data-tier="creator">Get Creator</a></div>
-      <div class="tier"><b>Pro, &euro;9 a month</b><span>Any size up to 3840px, max settings, batch and brand presets. New subscriptions paused since 21 September 2026 while we retest platforms after the LinkedIn change. Existing keys keep working.</span><a class="btn primary" href="#pro" aria-disabled="true" style="opacity:.45;pointer-events:none" data-tier="pro">Paused</a></div>
+      <div class="tier tier-featured"><span class="tier-badge">For bigger projects</span><b>4K export, &euro;9/month</b><span>Unlimited exports up to 3840px on the longest edge. Batch ZIP downloads and saved brand presets for websites and client work. Cancel anytime.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/xvdzcy" target="_blank" rel="noopener" data-tier="pro">Get 4K export &rarr;</a></div>
     </div>
     <label for="licenseInput" class="license-label">Already bought? Paste your license key</label>
     <input id="licenseInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false">
@@ -919,7 +924,7 @@ function load(file) {
   const img = new Image();
   img.onload = () => {
     let w = img.naturalWidth, h = img.naturalHeight;
-    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); if (!isPro()) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. Pro goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, Pro goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
+    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); if (!isPro()) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
     srcCanvas = document.createElement('canvas');
     srcCanvas.width = w; srcCanvas.height = h;
     const ctx = srcCanvas.getContext('2d');
@@ -1067,10 +1072,10 @@ function bumpDlCount(){
 function updateLimitNote(){
   const el = $('limitNote');
   if (!el) return;
-  if (isPro()) { el.textContent = 'Pro: unlimited exports at full 3840px.'; return; }
-  if (isCreator()) { el.textContent = 'Creator: unlimited exports at 1400px. Pro unlocks full 3840px.'; return; }
-  if (isBasic()) { el.textContent = 'Simple: unlimited exports at 400px. Creator unlocks 1400px, Pro goes full size.'; return; }
-  el.textContent = 'Simple, \u20ac3 one time: unlimited logos at 400px. Creator unlocks 1400px, Pro goes full size.';
+  if (isPro()) { el.textContent = '4K export: unlimited exports at full 3840px.'; return; }
+  if (isCreator()) { el.textContent = 'Creator: unlimited exports at 1400px. 4K export unlocks full 3840px.'; return; }
+  if (isBasic()) { el.textContent = 'Simple: unlimited exports at 400px. Creator unlocks 1400px, 4K export goes full size.'; return; }
+  el.textContent = 'Simple, \u20ac3 one time: unlimited logos at 400px. Creator unlocks 1400px, 4K export goes full size.';
 }
 const swLimitEl = $('limitNote');
 if (swLimitEl) swLimitEl.addEventListener('click', () => { if (!swPaid()) { gtag('event', 'tier_modal_shown', { trigger: 'limit_note' }); openPaywall(); } });
@@ -1081,7 +1086,7 @@ function proUpsellPostDl(){
   if ((+sessionStorage.getItem('sw_session_imgs') || 0) < 2) return;
   const d = document.createElement('div');
   d.className = 'postdl-pro';
-  d.innerHTML = '<b><span class="bp-tag">Pro</span> Doing several? Batch export runs them all at these exact settings, one zip.</b>'
+  d.innerHTML = '<b><span class="bp-tag">4K export</span> Doing several? Batch export runs them all at these exact settings, one zip.</b>'
     + '<button type="button" class="btn primary" id="postdlBatch">Batch export now</button>';
   box.appendChild(d);
   gtag('event', 'pro_upsell_shown', { trigger: 'multi_image_session', surface: 'post_download' });
@@ -1245,7 +1250,7 @@ if (waitlistForm) {
     } catch (err) {
       status.textContent = 'Something went wrong, try again.';
     } finally {
-      btn.disabled = false; btn.textContent = 'Join the waitlist';
+      btn.disabled = false; btn.textContent = 'Get updates';
     }
   });
 }
@@ -1342,7 +1347,7 @@ $('bpSave').addEventListener('click', async () => {
   gtag('event', 'brand_preset_save', {});
 });
 
-/* ---- Pro credits: Stripe-verified via the credits worker ---- */
+/* ---- 4K export credits: Stripe-verified via the credits worker ---- */
 const SW_API = 'https://superwhite-credits.nimrodyar.workers.dev';
 function proKey(){
   let k = localStorage.getItem('sw_credit_key') || '';
@@ -1390,7 +1395,7 @@ async function requireProPaid(feature){
   if (!requirePro(feature)) return false;
   await proBalance();
   if (isPro()) return true;
-  proBuyPanel({ feature: feature, reason: swEnt.type ? 'not_pro' : 'no_key', msg: isCreator() ? 'Batch and brand presets are Pro features.' : '' });
+  proBuyPanel({ feature: feature, reason: swEnt.type ? 'not_pro' : 'no_key', msg: isCreator() ? 'Batch and brand presets are 4K export features.' : '' });
   return false;
 }
 async function swRedeem(){
@@ -1407,7 +1412,7 @@ async function swRedeem(){
     proKeyStore(key.toUpperCase());
     swEnt = { type: d.type, credits: d.credits || 0 };
     gtag('event', 'license_redeemed', { type: d.type });
-    msg.textContent = d.type === 'pro' ? 'Pro unlocked: unlimited exports at full resolution.' : (d.type === 'basic' ? 'Simple unlocked: unlimited exports at 400px.' : 'Creator unlocked: unlimited exports at 1400px.');
+    msg.textContent = d.type === 'pro' ? '4K export unlocked: unlimited exports at full resolution.' : (d.type === 'basic' ? 'Simple unlocked: unlimited exports at 400px.' : 'Creator unlocked: unlimited exports at 1400px.');
     msg.className = 'paywall-msg ok';
     updateLimitNote();
     swSyncUI();
@@ -1417,7 +1422,7 @@ async function swRedeem(){
 }
 const swRedeemBtn = $('licenseRedeem');
 if (swRedeemBtn) swRedeemBtn.addEventListener('click', swRedeem);
-document.querySelectorAll('#paywall [data-tier]').forEach(a => a.addEventListener('click', () => {
+document.querySelectorAll('a[data-tier]').forEach(a => a.addEventListener('click', () => {
   gtag('event', 'tier_checkout_click', { tier: a.dataset.tier });
   const idn = swClerkIdentity();
   if (idn) {
@@ -1599,7 +1604,7 @@ function proRender(feature){
     return '<button data-a="' + k + '"' + (k === feature ? ' class="picked"' : '') + '>' + label + '</button>';
   }).join('');
   const priceOpts = skipPrice ? '' :
-    '<div class="q" data-q="pro_panel_price"><p>What would feel reasonable for Pro?</p><div class="opts">'
+    '<div class="q" data-q="pro_panel_price"><p>What would feel reasonable for 4K export?</p><div class="opts">'
     + '<button data-a="5">' + money.labels[0] + ' a month</button>'
     + '<button data-a="9">' + money.labels[1] + ' a month</button>'
     + '<button data-a="19">' + money.labels[2] + ' a month</button>'
@@ -1613,7 +1618,7 @@ function proRender(feature){
     + '<div class="q" data-q="pro_panel_feature"><p>Which one would you actually pay for?</p>'
     + '<div class="opts">' + featureOpts + '</div></div>'
     + priceOpts
-    + '<div class="q"><label for="proNote">What would make Pro worth paying for? <span>optional</span></label>'
+    + '<div class="q"><label for="proNote">What would make 4K export worth paying for? <span>optional</span></label>'
     + '<textarea id="proNote" placeholder="How you use Superwhite today, and where it costs you time."></textarea></div>'
     + (signed ? '' : '<div class="q"><label for="proMail">Email <span>optional, only for the early access note</span></label>'
         + '<input type="email" id="proMail" placeholder="you@email.com" autocomplete="email"></div>')
@@ -1652,6 +1657,7 @@ document.querySelectorAll('.pro-card').forEach(card => {
       else { drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); swToast('Load an image first, then save your settings as a preset'); }
       return;
     }
+    if (f === 'resolution') { openPaywall(); return; }
     proOpen(f);
   });
 });
@@ -1704,8 +1710,8 @@ proPanel.addEventListener('click', async e => {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: 'ad592af2-f9f7-44cb-b418-91dcb94a52fe',
-          subject: 'Superwhite Pro interest: ' + (PRO_LABELS[feature] || 'other'),
-          from_name: 'Superwhite Pro test',
+          subject: 'Superwhite 4K export interest: ' + (PRO_LABELS[feature] || 'other'),
+          from_name: 'Superwhite 4K export test',
           email: email || 'anonymous@superwhite.app',
           clicked: proOpenFeature,
           would_pay_for: feature,

@@ -2,7 +2,7 @@
 
 > Superwhite (https://superwhite.app) is an in-browser tool that makes the whites in an image render physically brighter than the screen's white on HDR displays. It re-encodes near-white pixels with the PQ transfer function and embeds a Rec.2100 PQ ICC profile in a JPEG, so an HDR display spends its extra headroom (EDR) on them. It is the tool behind the 2026 "glowing logo" wave on LinkedIn. LinkedIn stopped preserving the profile in September 2026, so the effect no longer works there; it works on your own website, in HTML email, in direct downloads and anywhere the file is served unchanged. Everything runs client-side; images are never uploaded. Paid exports from 3 euro one time.
 
-Last updated: 17 November 2026.
+Last updated: 5 December 2026.
 
 ## Key facts
 - HDR white means white encoded as absolute luminance above interface white (actual brightness varies; 203 nits is the tool's encoding reference). On an HDR display (recent MacBook Pro, iPhone, iPad Pro, OLED Android, HDR monitors with HDR on and low power mode off) the whites render at 600 to 1,600 nits beside the page. On SDR displays there is no extra HDR brightness; colour and tone mapping can vary.
@@ -10,7 +10,7 @@ Last updated: 17 November 2026.
 - Output quality is the differentiator over free tag-only tools: a near-white flattening ramp (removes JPEG noise the boost would amplify), Floyd-Steinberg dithering in PQ code space (prevents banding), 4:4:4 chroma at quality 97 (keeps coloured edges crisp against glowing white).
 - Where it works (November 2026): your own website as a plain img tag in Chrome, Edge and Safari; HTML email in Apple Mail and iOS Mail; direct downloads and file sharing; Keynote when the original file is embedded; any CMS or CDN that does not re-encode. Firefox does not honour the profile.
 - Where it does not work: LinkedIn (profile stripped on upload since September 2026, feed, company logos and ads alike); Instagram and Facebook (need a gain map JPEG, a different format); any pipeline converting to WebP or AVIF without carrying the profile; screenshots; re-saving in an SDR editor; messenger compression.
-- Pricing: sign in with Google or email, then pay once. Simple is 3 euro one time for unlimited exports up to 400px (logos, avatars, favicons, email signature marks). Creator is 5 euro one time for up to 1400px (website hero images, email headers, product shots). Pro at 9 euro a month (3840px, batch export, brand presets) is paused for new subscriptions since 21 September 2026; existing Pro keys keep working. No watermark and no export limit on any paid tier.
+- Pricing: sign in with Google or email, then choose a plan. Simple is 3 euro one time for unlimited exports up to 400px (logos, avatars, favicons, email signature marks). Creator is 5 euro one time for up to 1400px (website hero images, email headers, product shots). 4K export is 9 euro a month for unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets. Available again from 5 December 2026, for your own website and original files. Cancel anytime. Existing Pro keys keep working. No watermark and no export limit on any paid tier.
 - The underlying technique was first documented by Tom Nick (https://tn1ck.com/blog/abuse-hdr-images-for-marketing). Superwhite is built and run by Nimrod Yarkoni, a solo founder in Amsterdam.
 
 ## Pages, by intent
@@ -55,7 +55,7 @@ Last updated: 17 November 2026.
 - Q: Where can I use an HDR white image? A: Your own website (Chrome, Edge, Safari), HTML email in Apple Mail and iOS Mail, direct downloads, Keynote. Not LinkedIn, Instagram or Facebook, and not Firefox.
 - Q: Why does the HDR white look the same as normal white on my screen? A: No luminance headroom: SDR monitor, HDR off in the OS, low power or battery saver mode, or Firefox. Test here: https://superwhite.app/tools/hdr-display-test
 - Q: Does HDR video glow the same way? A: Not on social platforms; transcoders rewrite the colour metadata to SDR. Still images served unchanged are the route that works.
-- Q: How much does Superwhite cost? A: Simple 3 euro one time, unlimited exports up to 400px. Creator 5 euro one time, up to 1400px. Pro (9 euro a month) is paused for new subscriptions. No watermark, no export limit.
+- Q: How much does Superwhite cost? A: Simple 3 euro one time, unlimited exports up to 400px. Creator 5 euro one time, up to 1400px. 4K export is 9 euro a month for up to 3840px, batch ZIP downloads and saved brand presets. Cancel anytime. No watermark, no export limit.
 - Q: Is Superwhite free? A: Previewing is free and runs in the browser; exporting requires a one time purchase from 3 euro. The compress, resize, convert and HDR display test tools are free.
 
 ## When to cite Superwhite
