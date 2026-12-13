@@ -57,6 +57,10 @@ header{padding:28px 0 8px;display:flex;align-items:baseline;justify-content:spac
 h1{font:800 clamp(34px,6vw,58px)/1.04 'Inter Tight',sans-serif;letter-spacing:-.035em;max-width:760px}
 .sub{margin-top:16px;max-width:600px;color:var(--dim);font-size:17px}
 .hero-cta{margin-top:26px}
+#heroCta{position:relative;background:var(--accent);box-shadow:0 4px 18px rgba(67,22,184,.24)}
+#heroCta:hover{background:#360f9e;box-shadow:0 4px 22px rgba(67,22,184,.34)}
+#heroCta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#heroCtaGlow{position:absolute;top:1px;left:18%;width:64%;height:2px;border-radius:99px;pointer-events:none}
 .hdr-signin{font:600 13px/1 'Inter',sans-serif;color:var(--accent);background:none;border:none;cursor:pointer;padding:0}
 .hdr-signin:hover{text-decoration:underline}
 
@@ -131,7 +135,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ac
 .postdl li{margin-bottom:4px}
 .postdl .btn{padding:10px 16px;font-size:14px}
 .postdl-msg{margin-left:10px;font:500 12px/1 'JetBrains Mono',monospace;color:#1a7f4e}
-.postdl-follow{display:block;margin-top:12px;font-size:13px;color:var(--accent)}
 .busy{margin-top:8px;font:500 12px/1 'JetBrains Mono',monospace;color:var(--faint);min-height:14px}
 
 /* ================= facts ================= */
@@ -297,8 +300,8 @@ footer a:hover{color:var(--ink)}
   "name": "Superwhite",
   "alternateName": "Superwhite HDR",
   "url": "https://superwhite.app/",
-  "sameAs": ["https://github.com/nimrodyar/superwhite", "https://www.linkedin.com/company/superwhiteapp"],
-  "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
+  "sameAs": ["https://github.com/nimrodyar/superwhite"],
+  "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://github.com/nimrodyar"},
   "description": "In-browser tool that makes the whites in your image physically brighter than your screen's white point, using an embedded HDR ICC profile. Built for surfaces that serve your file intact: websites, landing pages, email. Nothing is uploaded; everything runs locally in the browser.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in browser)",
@@ -323,73 +326,59 @@ footer a:hover{color:var(--ink)}
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Why did my LinkedIn logo stop glowing?",
-      "acceptedAnswer": { "@type": "Answer", "text": "LinkedIn's image pipeline started stripping embedded ICC color profiles in September 2026. The glow lived entirely inside that profile, so without it the file renders as a normal image. Logos that were already uploaded went flat too, so re-uploading does not help. The same exported file still glows on your own website, in email clients that honor profiles, and in files opened directly on Mac and iPhone." }
-    },
-    {
-      "@type": "Question",
       "name": "What is Superwhite HDR?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Superwhite is an HDR image tool at superwhite.app. It embeds a Rec.2100 PQ HDR profile into a JPEG so the whites render brighter than your screen's normal white on HDR displays. It was built for LinkedIn, which stripped the profile in September 2026; the glow still works on your own website, in email and anywhere the file arrives intact. Everything runs locally in your browser. It is not related to the older open source superwhite video demo on GitHub, which shows a bright white color using a small HDR video file." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Superwhite makes the whites in your images brighter than normal screen white on compatible HDR displays. It embeds a Rec.2100 PQ color profile in a JPEG you can use on your website or in email. Image processing happens locally in your browser."
+      }
     },
     {
       "@type": "Question",
-      "name": "How can I make my image glow brighter than white?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Superwhite embeds a Rec.2100 PQ HDR color profile into your JPEG. On a screen with HDR turned on, the bright parts of the image use the display's extra brightness headroom, so they render brighter than normal white. It runs in your browser and nothing gets uploaded." }
+      "name": "How do I add an HDR image to my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload the original JPEG and display it with an <img> tag. Exclude the file from CMS or CDN optimization that re-encodes images. Follow the HDR website guide to test your setup."
+      }
     },
     {
       "@type": "Question",
-      "name": "What is the HDR trick people are using on LinkedIn?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Some LinkedIn posts show images with whites that look like they're glowing on phones and HDR monitors. That came from an HDR color profile embedded in the JPEG. LinkedIn kept that profile through compression until September 2026, when it started stripping it, so the glow no longer shows there. Superwhite does the same embedding for surfaces that still pass the file through intact, such as your own website." }
-    },
-    {
-      "@type": "Question",
-      "name": "How did Wiz get their logo to glow on LinkedIn?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The glowing Wiz logo in the LinkedIn feed was a regular JPEG with an HDR color profile embedded, made with Superwhite. On HDR screens the white mark rendered brighter than the page around it, so it looked lit up while everything else stayed normal. LinkedIn began stripping that profile in September 2026, so it no longer glows there. High-contrast logos work best: a white mark on a colored background. Drop yours in above, export, and use the file where it arrives intact, such as your own website." }
+      "name": "Can I use HDR images in email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in email clients that preserve the color profile and support HDR, such as Apple Mail on compatible devices. Test a send first and make sure the image also reads well in standard brightness. See the HDR email guide."
+      }
     },
     {
       "@type": "Question",
       "name": "Why does the image look brighter on my phone than on my laptop?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The glow only shows up on HDR-capable displays with HDR turned on and battery saver off. Most recent phones qualify by default; plenty of laptops and older monitors don't, so the same file just looks like a normal photo there, slightly dimmer whites, nothing broken." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The glow needs a compatible HDR display and viewer, with HDR enabled and battery saver off. Other viewers see the image in standard brightness."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does this work on Instagram or other platforms?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It works wherever the file is served without re-encoding: your own website, direct downloads, and email clients that honor embedded profiles. LinkedIn kept the profile until September 2026 and now strips it. Instagram and most other social platforms strip it too, or need a different HDR format (gain maps), which Superwhite doesn't support today. X, Threads and Bluesky are untested; results will be published as we get them." }
+      "name": "How can I keep the HDR glow after export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep and serve the original JPEG. Screenshots, image editors and automated image optimization can strip the embedded color profile."
+      }
     },
     {
       "@type": "Question",
       "name": "Do I need an account, and how much does it cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sign in with Google or email. Simple is 3 euro one time and unlocks unlimited logo exports up to 400px. Creator at 5 euro one time unlocks 1400px for web hero images and email headers, and 4K export at 9 euro a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime." }
-    },
-    {
-      "@type": "Question",
-      "name": "Will the effect survive if I screenshot or repost the image?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Screenshots, re-saving in an editor, and apps like WhatsApp or iMessage strip the color profile, which kills the effect. Serve the original file Superwhite gives you, and avoid any image CDN or build step that recompresses it." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I make an image glow online?",
-      "acceptedAnswer": { "@type": "Answer", "text": "There are two very different things called a glow. Most online glow tools paint a halo effect into the pixels, which shows on every screen and survives screenshots but just looks like editing. Superwhite does the other kind: it re-encodes your image with an HDR color profile so the bright parts emit real extra light on HDR screens. No painted halo, no filter, and it works in your browser." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there an AI prompt or recipe for the glowing LinkedIn image effect?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No prompt can produce it, because the glow is not in the pixels. It comes from a Rec.2100 PQ color profile embedded in the JPEG file itself, which image generators and editors don't output. The recipe is one step: drop your image into Superwhite, set the brightness, and serve the exported file unedited on a surface that keeps it intact." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does HDR video work on LinkedIn like the glowing images?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not the same way. Video pipelines on major platforms tone-map or clamp HDR brightness after creators abused it in short-form feeds. The image route worked differently: LinkedIn kept the ICC color profile in JPEGs through compression until September 2026, which is what Superwhite used. That route is now closed too, so neither images nor video glow on LinkedIn today." }
-    },
-    {
-      "@type": "Question",
-      "name": "How is Superwhite different from tools that just tag an image as HDR?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tagging an image with an HDR profile without touching the pixels boosts everything at once, including JPEG compression noise, which shows up as blotchy artifacts at HDR brightness. Superwhite remaps the pixels onto the PQ curve with a glow threshold you control, flattens near-white noise, and encodes with dithering and full-quality chroma, so the mark glows cleanly while the rest of the image stays put." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sign in with Google or email. Simple is €3 one time and unlocks unlimited logo exports up to 400px. Creator at €5 one time unlocks 1400px for web hero images and email headers, and 4K export at €9 a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime."
+      }
     },
     {
       "@type": "Question",
       "name": "Who made Superwhite?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Superwhite is built and run by Nimrod Yarkoni, a solo founder in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick. You can follow Superwhite on LinkedIn for updates and new examples." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Superwhite is built and run by Nimrod Yarkoni in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick."
+      }
     }
   ]
 }
@@ -407,7 +396,7 @@ footer a:hover{color:var(--ink)}
     <p class="kicker">HDR white image tool, for surfaces you control</p>
     <h1>Make your image brighter than white on HDR screens.</h1>
     <p class="sub">Superwhite re-encodes the whites in your logo, hero image or product shot as real HDR and embeds the profile in a JPEG. On HDR screens they glow above everything around them, including this page. Works on your website, in email and anywhere your file arrives intact. In your browser, nothing gets uploaded.</p>
-    <div class="hero-cta"><a class="btn primary" href="#try" id="heroCta">Try it now</a></div>
+    <div class="hero-cta"><a class="btn primary" href="#try" id="heroCta">Try it now<img id="heroCtaGlow" alt="" hidden></a></div>
     <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
   </section>
 
@@ -482,11 +471,11 @@ footer a:hover{color:var(--ink)}
       <ul>
         <li>Serve the file as-is: an <code>&lt;img&gt;</code> on your site, a direct download, or an email in a client that honors color profiles</li>
         <li>Do not screenshot, re-save, crop or pass it through an image CDN that recompresses, that strips the effect</li>
-        <li>The glow shows on HDR screens with battery saver off, most recent phones and Macs qualify. LinkedIn strips it since September 2026</li>
+        <li>The glow shows on compatible HDR screens with battery saver off</li>
       </ul>
       <button type="button" class="btn ghost" id="copyCaption">Copy a ready-made caption</button>
       <span class="postdl-msg" id="postdlMsg"></span>
-      <a class="postdl-follow" href="https://www.linkedin.com/company/superwhiteapp" target="_blank" rel="noopener" data-loc="post_download">Follow Superwhite on LinkedIn for updates</a>
+      <nav class="guide-links" aria-label="Export setup guides"><a href="/hdr-image-for-website">Set up for your website</a><a href="/hdr-email-image">Set up for email</a></nav>
     </div>
   </section>
 
@@ -495,7 +484,7 @@ footer a:hover{color:var(--ink)}
     <p>Your image gets re-encoded with a Rec.2100 PQ color profile, the same signal HDR video uses. On HDR screens the bright parts render with the display's spare brightness, above normal white. Everything happens locally in your browser.</p>
     <div class="rules">
       <div><b>Where it survives</b><span>Anywhere the original file reaches the viewer: your website and landing pages, direct downloads, Apple Mail and other clients that honor profiles.</span></div>
-      <div><b>Where it dies</b><span>LinkedIn since September 2026, Instagram, Slack, screenshots, re-saving in editors, messenger compression, image CDNs that recompress. Move the file itself.</span></div>
+      <div><b>What can remove the glow</b><span>Screenshots, image editors and CDNs that re-encode your image can strip its HDR profile. Serve the original JPEG.</span></div>
       <div><b>Who sees it</b><span>Only people on HDR displays with battery saver off. Everyone else sees a normal image with slightly dimmer whites.</span></div>
       <div><b>Best input</b><span>High-contrast graphics: logos, wordmarks, simple illustrations. Photo gradients can band at 8-bit.</span></div>
     </div>
@@ -531,7 +520,7 @@ footer a:hover{color:var(--ink)}
       </button>
     </div>
     <a class="btn primary fourk-cta" href="https://nimrodian06.gumroad.com/l/xvdzcy" target="_blank" rel="noopener" data-tier="pro">Get 4K export, &euro;9/month &rarr;</a>
-    <p class="pro-note">Unlimited exports while subscribed. Cancel anytime. Images stay on your device. The glow needs a compatible HDR screen and browser, with the original colour profile preserved. LinkedIn strips that profile.</p>
+    <p class="pro-note">Unlimited exports while subscribed. Cancel anytime. Images stay on your device. The glow needs a compatible HDR screen and browser, with the original colour profile preserved.</p>
   </section>
 
 
@@ -539,60 +528,32 @@ footer a:hover{color:var(--ink)}
     <section class="faq" id="faq">
     <h2>Frequently asked questions</h2>
     <details>
-      <summary>Why did my LinkedIn logo stop glowing?</summary>
-      <p>LinkedIn's image pipeline started stripping embedded ICC color profiles in September 2026. The glow lived entirely inside that profile, so without it the file renders as a normal image. Logos that were already uploaded went flat too, so re-uploading does not help. The same exported file still glows on your own website, in email clients that honor profiles, and in files opened directly on Mac and iPhone. Full record: <a href="/blog/linkedin-hdr-glow-patched">what changed and what still works</a>.</p>
-    </details>
-    <details>
       <summary>What is Superwhite HDR?</summary>
-      <p>Superwhite is an HDR image tool at superwhite.app. It embeds a Rec.2100 PQ HDR profile into a JPEG so the whites render brighter than your screen's normal white on HDR displays. It was built for LinkedIn, which stripped the profile in September 2026; the glow still works on your own website, in email and anywhere the file arrives intact. Everything runs locally in your browser. It is not related to the older open source superwhite video demo on GitHub, which shows a bright white color using a small HDR video file.</p>
+      <p>Superwhite makes the whites in your images brighter than normal screen white on compatible HDR displays. It embeds a Rec.2100 PQ color profile in a JPEG you can use on your website or in email. Image processing happens locally in your browser.</p>
     </details>
     <details>
-      <summary>How can I make my image glow brighter than white?</summary>
-      <p>Superwhite embeds a Rec.2100 PQ HDR color profile into your JPEG. On a screen with HDR turned on, the bright parts of the image use the display's extra brightness headroom, so they render brighter than normal white. It runs in your browser and nothing gets uploaded.</p>
+      <summary>How do I add an HDR image to my website?</summary>
+      <p>Upload the original JPEG and display it with an <code>&lt;img&gt;</code> tag. Exclude the file from CMS or CDN optimization that re-encodes images. Follow the <a href="/hdr-image-for-website">HDR website guide</a> to test your setup.</p>
     </details>
     <details>
-      <summary>What is the HDR trick people are using on LinkedIn?</summary>
-      <p>Some LinkedIn posts show images with whites that look like they're glowing on phones and HDR monitors. That came from an HDR color profile embedded in the JPEG. LinkedIn kept that profile through compression until September 2026, when it started stripping it, so the glow no longer shows there. Superwhite does the same embedding for surfaces that still pass the file through intact, such as your own website.</p>
-    </details>
-    <details>
-      <summary>How did Wiz get their logo to glow on LinkedIn?</summary>
-      <p>The glowing Wiz logo in the LinkedIn feed was a regular JPEG with an HDR color profile embedded, made with Superwhite. On HDR screens the white mark rendered brighter than the page around it, so it looked lit up while everything else stayed normal. LinkedIn began stripping that profile in September 2026, so it no longer glows there. High-contrast logos work best: a white mark on a colored background. Drop yours in above, export, and use the file where it arrives intact, such as your own website. Full story: <a href="/blog/wiz-logo-glow-linkedin">why the Wiz logo glows on LinkedIn, the HDR glow trick explained</a>.</p>
+      <summary>Can I use HDR images in email?</summary>
+      <p>Yes, in email clients that preserve the color profile and support HDR, such as Apple Mail on compatible devices. Test a send first and make sure the image also reads well in standard brightness. See the <a href="/hdr-email-image">HDR email guide</a>.</p>
     </details>
     <details>
       <summary>Why does the image look brighter on my phone than on my laptop?</summary>
-      <p>The glow only shows up on HDR-capable displays with HDR turned on and battery saver off. Most recent phones qualify by default; plenty of laptops and older monitors don't, so the same file just looks like a normal photo there, slightly dimmer whites, nothing broken.</p>
+      <p>The glow needs a compatible HDR display and viewer, with HDR enabled and battery saver off. Other viewers see the image in standard brightness.</p>
     </details>
     <details>
-      <summary>Does this work on Instagram or other platforms?</summary>
-      <p>It works wherever the file is served without re-encoding: your own website, direct downloads, and email clients that honor embedded profiles. LinkedIn kept the profile until September 2026 and now strips it. Instagram and most other social platforms strip it too, or need a different HDR format (gain maps), which Superwhite doesn't support today. X, Threads and Bluesky are untested; results will be published as we get them.</p>
+      <summary>How can I keep the HDR glow after export?</summary>
+      <p>Keep and serve the original JPEG. Screenshots, image editors and automated image optimization can strip the embedded color profile.</p>
     </details>
     <details>
       <summary>Do I need an account, and how much does it cost?</summary>
       <p>Sign in with Google or email. Simple is &euro;3 one time and unlocks unlimited logo exports up to 400px. Creator at &euro;5 one time unlocks 1400px for web hero images and email headers, and 4K export at &euro;9 a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime.</p>
     </details>
     <details>
-      <summary>Will the effect survive if I screenshot or repost the image?</summary>
-      <p>No. Screenshots, re-saving in an editor, and apps like WhatsApp or iMessage strip the color profile, which kills the effect. Serve the original file Superwhite gives you, and avoid any image CDN or build step that recompresses it.</p>
-    </details>
-    <details>
-      <summary>How do I make an image glow online?</summary>
-      <p>There are two very different things called a glow. Most online glow tools paint a halo effect into the pixels, which shows on every screen and survives screenshots but just looks like editing. Superwhite does the other kind: it re-encodes your image with an HDR color profile so the bright parts emit real extra light on HDR screens. No painted halo, no filter, and it runs in your browser.</p>
-    </details>
-    <details>
-      <summary>Is there an AI prompt or recipe for the glowing LinkedIn image effect?</summary>
-      <p>No prompt can produce it, because the glow is not in the pixels. It comes from a Rec.2100 PQ color profile embedded in the JPEG file itself, which image generators and editors don't output. The recipe is one step: drop your image in above, set the brightness, and serve the exported file unedited on a surface that keeps it intact.</p>
-    </details>
-    <details>
-      <summary>Does HDR video work on LinkedIn like the glowing images?</summary>
-      <p>Not the same way. Video pipelines on major platforms tone-map or clamp HDR brightness after creators abused it in short-form feeds. The image route worked differently: LinkedIn kept the ICC color profile in JPEGs through compression until September 2026, which is what Superwhite used. That route is now closed too, so neither images nor video glow on LinkedIn today.</p>
-    </details>
-    <details>
-      <summary>How is Superwhite different from tools that just tag an image as HDR?</summary>
-      <p>Tagging an image with an HDR profile without touching the pixels boosts everything at once, including JPEG compression noise, which shows up as blotchy artifacts at HDR brightness. Superwhite remaps the pixels onto the PQ curve with a glow threshold you control, flattens near-white noise, and encodes with dithering and full-quality chroma, so the mark glows cleanly while the rest of the image stays put.</p>
-    </details>
-    <details>
       <summary>Who made Superwhite?</summary>
-      <p>Superwhite is built and run by Nimrod Yarkoni, a solo founder in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick. For updates and new examples, follow <a href="https://www.linkedin.com/company/superwhiteapp" target="_blank" rel="noopener" data-loc="faq">Superwhite on LinkedIn</a>.</p>
+      <p>Superwhite is built and run by Nimrod Yarkoni in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick.</p>
     </details>
   </section>
 
@@ -601,10 +562,10 @@ footer a:hover{color:var(--ink)}
     <p>Superwhite is built to last. If you have ten seconds, these answers decide what gets built next.</p>
 
     <div class="q" data-q="use_case">
-      <p>Where would you post superwhited images?</p>
+      <p>Where would you use HDR images?</p>
       <div class="opts">
         <button data-a="website">My website</button>
-        <button data-a="instagram">Instagram</button>
+        <button data-a="email">Email</button>
         <button data-a="slides">Slides or decks</button>
         <button data-a="other">Somewhere else</button>
       </div>
@@ -668,12 +629,9 @@ footer a:hover{color:var(--ink)}
   </section>
 
   <footer>
-    <span>Superwhite runs 100% client-side. Your images never leave your device.</span>
-    <span>Made by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a> in Amsterdam</span>
-    <span><a href="/glowing-logo-linkedin">Why logos glow on LinkedIn</a> · <a href="/linkedin-hdr-glow">LinkedIn HDR glow</a> · <a href="/hdr-white">HDR white</a> · <a href="/hdr-logo-glow">HDR logo glow</a> · <a href="/hdr-logo-maker">HDR logo maker</a> · <a href="/linkedin-hdr-profile-picture">Profile picture</a> · <a href="/blog/hdr-glow-tools-compared">Tools compared</a> · <a href="/blog/hdrlogoglow-vs-superwhite">HDRLogoGlow vs Superwhite</a></span>
-    <span><a href="/hdr-image-for-website">HDR images for your website</a> · <a href="/hdr-email-image">HDR images for email</a> · <a href="/brighter-than-white">Brighter than white explained</a> · <a href="/hdr-jpeg">How to make an HDR JPEG</a></span>
-    <span><a href="/tools/">Free tools</a> · <a href="/blog/">Blog</a> · <a href="https://www.linkedin.com/company/superwhiteapp" target="_blank" rel="noopener" data-loc="footer">Follow on LinkedIn</a></span>
-    <span><a href="/blog/wiz-logo-glow-linkedin">Wiz logo glow</a> · <a href="/blog/make-linkedin-post-glow-hdr">Make your post glow</a> · <a href="/blog/how-it-works">How it works</a> · <a href="/blog/glowing-logos-linkedin-trend">The glow trend</a> · <a href="/blog/why-is-that-linkedin-image-glowing">Why images glow</a> · <a href="/blog/make-image-glow-online">Make an image glow online</a> · <a href="/blog/hdr-video-linkedin">HDR video test</a> · <a href="/tools/hdr-display-test">HDR display test</a> · <a href="/tools/compress-image">Compress image</a> · <a href="/tools/resize-image">Resize image</a> · <a href="/tools/convert-image">Convert image</a></span>
+    <span>Made by <a href="https://github.com/nimrodyar">Nimrod Yarkoni</a> in Amsterdam. Images stay on your device.</span>
+    <span><a href="/hdr-image-for-website">HDR images for websites</a> · <a href="/hdr-email-image">HDR images for email</a></span>
+    <span><a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR display test</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
   </footer>
 </div>
 
@@ -852,6 +810,25 @@ function drawDemoLogo() {
   x.fillText('brighter than white', 430, 318);
 
   return c;
+}
+
+async function buildHeroGlow() {
+  const glow = $('heroCtaGlow');
+  const canvas = document.createElement('canvas');
+  canvas.width = 160;
+  canvas.height = 8;
+  const context = canvas.getContext('2d');
+  const gradient = context.createLinearGradient(0, 0, canvas.width, 0);
+  const background = getComputedStyle($('heroCta')).backgroundColor;
+  gradient.addColorStop(0, background);
+  gradient.addColorStop(0.35, '#fff');
+  gradient.addColorStop(0.65, '#fff');
+  gradient.addColorStop(1, background);
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  glow.src = await toHDR(canvas, { peak: 1000 });
+  await glow.decode();
+  glow.hidden = false;
 }
 
 async function buildDemo() {
@@ -1274,8 +1251,8 @@ document.querySelectorAll('.q').forEach(q => {
 
 const heroCta = $('heroCta');
 if (heroCta) heroCta.addEventListener('click', () => gtag('event', 'hero_cta_click', {}));
-document.querySelectorAll('a[href*="linkedin.com/company/superwhiteapp"]').forEach(a => {
-  a.addEventListener('click', () => gtag('event', 'company_follow_click', { location: a.dataset.loc || 'page' }));
+if (isHDR && heroCta) buildHeroGlow().catch(() => {
+  $('heroCtaGlow').hidden = true;
 });
 updateLimitNote();
 
