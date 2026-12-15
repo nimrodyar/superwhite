@@ -436,7 +436,7 @@ footer a:hover{color:var(--ink)}
 
     <div class="preview-offer" id="previewOffer" hidden>
       <a class="btn primary" id="previewCreator" data-tier="creator" href="https://nimrodian06.gumroad.com/l/awrzbf?wanted=true" target="_blank" rel="noopener">Export up to 1400 px · €5 one time</a>
-      <p id="previewCheckoutStatus" role="status">Unlimited Creator exports. Checkout opens in a new tab.</p>
+      <p id="previewCheckoutStatus" role="status">Unlimited Creator exports. Apple Pay where available at checkout. Opens in a new tab.</p>
       <button type="button" class="btn ghost redeem-shortcut" id="previewRedeem">Use a license key</button>
     </div>
 
@@ -641,7 +641,7 @@ footer a:hover{color:var(--ink)}
   <footer>
     <span>Made by <a href="https://github.com/nimrodyar">Nimrod Yarkoni</a> in Amsterdam. Images stay on your device.</span>
     <span><a href="/hdr-image-for-website">HDR images for websites</a> · <a href="/hdr-email-image">HDR images for email</a></span>
-    <span><a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR display test</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
+    <span><a href="/hdr-api">HDR API</a> · <a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR display test</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
   </footer>
 </div>
 
@@ -656,9 +656,10 @@ footer a:hover{color:var(--ink)}
     <button class="paywall-close" id="paywallClose" aria-label="Close">&times;</button>
     <h3>Unlock exports</h3>
     <p>Simple is &euro;3 one time and covers logos at 400px, unlimited. Choose Creator for larger web images or 4K export for maximum resolution, batch processing and saved presets.</p>
+    <p>Pay by card or choose Apple Pay when it appears at checkout.</p>
     <div class="tiers">
-      <div class="tier"><b>Simple, &euro;3 one time</b><span>Unlimited exports at 400px, sized for logos and avatars. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/gxfgak" target="_blank" rel="noopener" data-tier="basic">Get Simple</a></div>
-      <div class="tier"><b>Creator, &euro;5 one time</b><span>Unlimited exports at 1400px, sized for web hero images, email headers and social cards. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/awrzbf" target="_blank" rel="noopener" data-tier="creator">Get Creator</a></div>
+      <div class="tier"><b>Simple, &euro;3 one time</b><span>Unlimited exports at 400px, sized for logos and avatars. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/gxfgak?wanted=true" target="_blank" rel="noopener" data-tier="basic">Get Simple</a></div>
+      <div class="tier"><b>Creator, &euro;5 one time</b><span>Unlimited exports at 1400px, sized for web hero images, email headers and social cards. License key by email, paste it below.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/awrzbf?wanted=true" target="_blank" rel="noopener" data-tier="creator">Get Creator</a></div>
       <div class="tier tier-featured"><span class="tier-badge">For bigger projects</span><b>4K export, &euro;9/month</b><span>Unlimited exports up to 3840px on the longest edge. Batch ZIP downloads and saved brand presets for websites and client work. Cancel anytime.</span><a class="btn primary" href="https://nimrodian06.gumroad.com/l/xvdzcy" target="_blank" rel="noopener" data-tier="pro">Get 4K export &rarr;</a></div>
     </div>
     <label for="licenseInput" class="license-label">Already bought? Paste your license key</label>
@@ -1334,7 +1335,7 @@ async function swSaveDraft() {
 
 async function swClearDraft() {
   swCheckoutStarted = false;
-  $('previewCheckoutStatus').textContent = 'Unlimited Creator exports. Checkout opens in a new tab.';
+  $('previewCheckoutStatus').textContent = 'Unlimited Creator exports. Apple Pay where available at checkout. Opens in a new tab.';
   try {
     const id = sessionStorage.getItem(swDraftSessionKey);
     sessionStorage.removeItem(swDraftSessionKey);
@@ -1343,7 +1344,7 @@ async function swClearDraft() {
 }
 
 function swCheckoutInstructions() {
-  $('previewCheckoutStatus').textContent = 'After paying, return to this tab and use the license key from your Gumroad receipt.';
+  $('previewCheckoutStatus').textContent = 'After paying, return to this tab and use the license key from your receipt.';
 }
 
 async function swRestoreDraft() {
@@ -1550,7 +1551,7 @@ async function swRedeem(){
   const inp = $('licenseInput'); if (!inp) return;
   const key = (inp.value || '').trim();
   const msg = $('paywallMsg');
-  if (!key) { msg.textContent = 'Paste the license key from your Gumroad receipt.'; msg.className = 'paywall-msg'; return; }
+  if (!key) { msg.textContent = 'Paste the license key from your receipt.'; msg.className = 'paywall-msg'; return; }
   msg.textContent = 'Checking your key\u2026'; msg.className = 'paywall-msg';
   try {
     const idn = swClerkIdentity();
