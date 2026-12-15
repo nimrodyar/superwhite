@@ -850,12 +850,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildDemo)
 /* ================= main tool ================= */
 let srcCanvas = null, renderTimer = null, currentURL = null, fileBase = 'image';
 const drop = $('drop'), fileInput = $('file'), studio = $('studio');
-const swHdrWhite = new URLSearchParams(location.search).get('from') === 'hdr-white';
+const swPreviewSource = new URLSearchParams(location.search).get('from');
+const swPreviewFlow = ['hdr-white', 'hdr-jpeg'].includes(swPreviewSource);
+const swPreviewSurface = swPreviewSource === 'hdr-jpeg' ? 'hdr_jpeg_preview' : 'hdr_white_preview';
 let swPreviewReady = false, swPreviewReported = false, swCheckoutStarted = false;
 let swImageVersion = 0, swRenderVersion = 0;
 
 function swSyncPreviewOffer() {
-  $('previewOffer').hidden = !swHdrWhite || !swPreviewReady || isCreator() || isPro();
+  $('previewOffer').hidden = !swPreviewFlow || !swPreviewReady || isCreator() || isPro();
 }
 
 function swBeginPreview() {
@@ -875,7 +877,7 @@ function loadDemo({ reuse = false } = {}) {
   ++swImageVersion;
   swLastFile = null;
   if (!reuse) {
-    if (swHdrWhite) swClearDraft();
+    if (swPreviewFlow) swClearDraft();
     swBeginPreview();
     gtag('event', 'image_upload', { file_type: 'demo' });
   }
@@ -884,7 +886,7 @@ function loadDemo({ reuse = false } = {}) {
   srcCanvas = drawDemoLogo();
   $('before').src = srcCanvas.toDataURL('image/png');
   studio.classList.add('on');
-  studio.scrollIntoView({ behavior: swHdrWhite ? 'instant' : 'smooth', block: 'start' });
+  studio.scrollIntoView({ behavior: swPreviewFlow ? 'instant' : 'smooth', block: 'start' });
   render();
 }
 demoBtn.addEventListener('keydown', e => e.stopPropagation());
@@ -894,7 +896,7 @@ function load(file, { reuse = false } = {}) {
   const imageVersion = ++swImageVersion;
   swPreviewReady = false;
   if (!reuse) {
-    if (swHdrWhite) swClearDraft();
+    if (swPreviewFlow) swClearDraft();
     swBeginPreview();
     const n = (+sessionStorage.getItem('sw_session_imgs') || 0) + 1;
     sessionStorage.setItem('sw_session_imgs', n);
@@ -929,7 +931,7 @@ function load(file, { reuse = false } = {}) {
     swLastFile = file;
     hqCache.key = '';
     let w = img.naturalWidth, h = img.naturalHeight;
-    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.max(1, Math.round(w*s)); h = Math.max(1, Math.round(h*s)); if (!isPro() && !(swHdrWhite && !swPaid())) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
+    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.max(1, Math.round(w*s)); h = Math.max(1, Math.round(h*s)); if (!isPro() && !(swPreviewFlow && !swPaid())) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
     srcCanvas = document.createElement('canvas');
     srcCanvas.width = w; srcCanvas.height = h;
     const ctx = srcCanvas.getContext('2d');
@@ -938,7 +940,7 @@ function load(file, { reuse = false } = {}) {
     ctx.drawImage(img, 0, 0, w, h);
     $('before').src = srcCanvas.toDataURL('image/png');
     studio.classList.add('on');
-    studio.scrollIntoView({ behavior: swHdrWhite ? 'instant' : 'smooth', block: 'start' });
+    studio.scrollIntoView({ behavior: swPreviewFlow ? 'instant' : 'smooth', block: 'start' });
     render();
   };
   img.onerror = () => {
@@ -978,7 +980,7 @@ async function exportHQ() {
   a.href = hqCache.url || currentURL;
   a.download = fileBase + '-superwhite-' + $('nits').value + 'nit.jpg';
   document.body.appendChild(a); a.click(); a.remove();
-  if (swHdrWhite) swTrackPreviewDownload();
+  if (swPreviewFlow) swTrackPreviewDownload();
 }
 function paintFill(el){ el.style.setProperty('--fill', ((el.value-el.min)/(el.max-el.min)*100)+'%'); }
 let applyingPreset = false;
@@ -1038,7 +1040,7 @@ $('reset').addEventListener('click', () => {
   ++swImageVersion;
   studio.classList.remove('on');
   srcCanvas = swLastFile = null;
-  if (swHdrWhite) swClearDraft();
+  if (swPreviewFlow) swClearDraft();
   swBeginPreview();
   fileInput.value = '';
   $('postdl').hidden = true;
@@ -1084,9 +1086,9 @@ async function render() {
   $('busy').textContent = '';
   swPreviewReady = true;
   swSyncPreviewOffer();
-  if (swHdrWhite && !swPreviewReported) {
+  if (swPreviewFlow && !swPreviewReported) {
     swPreviewReported = true;
-    gtag('event', 'hdr_white_preview_ready', { image_source: swLastFile ? 'upload' : 'demo' });
+    gtag('event', swPreviewSurface + '_ready', { image_source: swLastFile ? 'upload' : 'demo' });
   }
 }
 
@@ -1176,7 +1178,7 @@ async function swResume(user) {
   sessionStorage.removeItem('sw_pending_dl');
   if (Date.now() - new Date(user.createdAt).getTime() < 120000) gtag('event', 'sign_up', { method: 'clerk' });
   await swLoadEnt();
-  if (swHdrWhite) await swDraftRestore;
+  if (swPreviewFlow) await swDraftRestore;
   if (srcCanvas) { setTimeout(() => $('download').click(), 400); }
   else { drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); swToast('Signed in. Drop your image again to download.'); }
 }
@@ -1189,8 +1191,8 @@ function swMountAccount() {
 function swSyncUI() {
   const dl = $('download');
   if (dl) {
-    dl.textContent = swHdrWhite && !swEntitled() ? 'Other export options' : ((swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download'));
-    if (swHdrWhite) {
+    dl.textContent = swPreviewFlow && !swEntitled() ? 'Other export options' : ((swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download'));
+    if (swPreviewFlow) {
       dl.classList.toggle('primary', swEntitled());
       dl.classList.toggle('ghost', !swEntitled());
       $('dlbarBtn').textContent = swEntitled() ? 'Download HDR JPEG' : 'View export options';
@@ -1253,10 +1255,10 @@ function swClerkLoad(){
 })();
 
 $('download').addEventListener('click', (e) => {
-  if (swHdrWhite && !swPreviewReady) { e.preventDefault(); return; }
-  if (swHdrWhite && !swEntitled()) {
+  if (swPreviewFlow && !swPreviewReady) { e.preventDefault(); return; }
+  if (swPreviewFlow && !swEntitled()) {
     e.preventDefault();
-    gtag('event', 'export_paywall_shown', { tier: swEnt.type || 'none', surface: 'hdr_white_preview' });
+    gtag('event', 'export_paywall_shown', { tier: swEnt.type || 'none', surface: swPreviewSurface });
     openPaywall();
     return;
   }
@@ -1264,7 +1266,7 @@ $('download').addEventListener('click', (e) => {
     e.preventDefault();
     sessionStorage.setItem('sw_pending_dl', '1');
     gtag('event', 'signup_gate_shown', {});
-    if (swHdrWhite) swSaveDraft().then(() => Clerk.openSignIn());
+    if (swPreviewFlow) swSaveDraft().then(() => Clerk.openSignIn());
     else Clerk.openSignIn();
     return;
   }
@@ -1277,16 +1279,16 @@ $('download').addEventListener('click', (e) => {
   if (!swPaid()) bumpDlCount();
   updateLimitNote();
   showPostDl();
-  if (!swHdrWhite) gtag('event', 'image_download', { peak_nits: +$('nits').value });
+  if (!swPreviewFlow) gtag('event', 'image_download', { peak_nits: +$('nits').value });
   proUpsellPostDl();
   if (window.SWJPEG && srcCanvas) {
     e.preventDefault();
     exportHQ();
-  } else if (swHdrWhite && currentURL) swTrackPreviewDownload();
+  } else if (swPreviewFlow && currentURL) swTrackPreviewDownload();
 });
 
 /* Preserve the original and settings locally across the export sign-in or checkout. */
-const swDraftSessionKey = 'sw_hdr_white_draft';
+const swDraftSessionKey = swPreviewSource === 'hdr-jpeg' ? 'sw_hdr_jpeg_draft' : 'sw_hdr_white_draft';
 let swDraftDB;
 const swDraftTTL = 24 * 60 * 60 * 1000;
 
@@ -1366,7 +1368,7 @@ async function swRestoreDraft() {
 }
 
 function swTrackPreviewDownload() {
-  gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: 'hdr_white_preview' });
+  gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: swPreviewSurface });
   swClearDraft();
 }
 const waitlistForm = $('waitlistForm');
@@ -1521,7 +1523,7 @@ async function swLoadEnt(){
   await proBalance();
   updateLimitNote();
   swSyncUI();
-  if (swHdrWhite && swLastFile && swCapPx() !== previousCap) load(swLastFile, { reuse: true });
+  if (swPreviewFlow && swLastFile && swCapPx() !== previousCap) load(swLastFile, { reuse: true });
 }
 async function proSpend(){
   const k = proKey(); if (!k) return { ok:false, credits:0 };
@@ -1557,15 +1559,15 @@ async function swRedeem(){
     if (!r.ok || !d.ok) { msg.textContent = d.error === 'Subscription inactive' ? 'That subscription is not active.' : 'Key not recognized. Check for typos and try again.'; return; }
     proKeyStore(key.toUpperCase());
     swEnt = { type: d.type, credits: d.credits || 0 };
-    gtag('event', 'license_redeemed', swHdrWhite ? { type: d.type, surface: 'hdr_white_preview' } : { type: d.type });
+    gtag('event', 'license_redeemed', swPreviewFlow ? { type: d.type, surface: swPreviewSurface } : { type: d.type });
     msg.textContent = d.type === 'pro' ? '4K export unlocked: unlimited exports at full resolution.' : (d.type === 'basic' ? 'Simple unlocked: unlimited exports at 400px.' : 'Creator unlocked: unlimited exports at 1400px.');
     msg.className = 'paywall-msg ok';
     updateLimitNote();
     swSyncUI();
-    if (swLastFile) load(swLastFile, { reuse: swHdrWhite });
+    if (swLastFile) load(swLastFile, { reuse: swPreviewFlow });
     setTimeout(() => {
       closePaywall();
-      if (swHdrWhite && srcCanvas) $('download').focus();
+      if (swPreviewFlow && srcCanvas) $('download').focus();
     }, 1600);
   } catch(e){ msg.textContent = 'Could not reach the license server, try again in a minute.'; }
 }
@@ -1575,25 +1577,25 @@ $('previewRedeem').addEventListener('click', () => {
   openPaywall();
   $('licenseInput').focus();
 });
-if (swHdrWhite) {
+if (swPreviewFlow) {
   $('licenseInput').addEventListener('keydown', e => { if (e.key === 'Enter') swRedeem(); });
-  gtag('event', 'hdr_white_editor_entered');
+  gtag('event', swPreviewSource === 'hdr-jpeg' ? 'hdr_jpeg_editor_entered' : 'hdr_white_editor_entered');
 }
 document.querySelectorAll('a[data-tier]').forEach(a => {
   const isPreview = a.id === 'previewCreator';
-  const fromPreview = swHdrWhite && (isPreview || a.closest('#paywall'));
+  const fromPreview = swPreviewFlow && (isPreview || a.closest('#paywall'));
   if (fromPreview) {
     const url = new URL(a.href);
     url.searchParams.set('utm_source', 'superwhite');
     url.searchParams.set('utm_medium', 'website');
-    url.searchParams.set('utm_campaign', 'hdr_white_preview');
+    url.searchParams.set('utm_campaign', swPreviewSurface);
     url.searchParams.set('utm_content', isPreview ? 'creator_export' : a.dataset.tier + '_options');
     a.href = url.href;
   }
   a.addEventListener('click', e => {
     if (isPreview && swAuthReady && !swSignedIn()) {
       e.preventDefault();
-      gtag('event', 'signup_gate_shown', { surface: 'hdr_white_preview' });
+      gtag('event', 'signup_gate_shown', { surface: swPreviewSurface });
       swSaveDraft().then(() => Clerk.openSignIn());
       return;
     }
@@ -1602,7 +1604,7 @@ document.querySelectorAll('a[data-tier]').forEach(a => {
       swCheckoutInstructions();
       swSaveDraft();
     }
-    gtag('event', 'tier_checkout_click', fromPreview ? { tier: a.dataset.tier, surface: 'hdr_white_preview', placement: isPreview ? 'preview' : 'export_options' } : { tier: a.dataset.tier });
+    gtag('event', 'tier_checkout_click', fromPreview ? { tier: a.dataset.tier, surface: swPreviewSurface, placement: isPreview ? 'preview' : 'export_options' } : { tier: a.dataset.tier });
     // The existing abandoned-checkout email promotes the 4K subscription.
     if (fromPreview && a.dataset.tier !== 'pro') return;
     const idn = swClerkIdentity();
@@ -1614,7 +1616,7 @@ document.querySelectorAll('a[data-tier]').forEach(a => {
     }
   });
 });
-const swDraftRestore = swLoadEnt().then(() => { if (swHdrWhite) return swRestoreDraft(); });
+const swDraftRestore = swLoadEnt().then(() => { if (swPreviewFlow) return swRestoreDraft(); });
 
 /* ---- zip (STORE mode, no compression: JPEGs are already compressed) ---- */
 function swCRC(buf){
