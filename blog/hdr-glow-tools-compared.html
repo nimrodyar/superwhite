@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HDR Glow Tools Compared: Which One Actually Works on LinkedIn | Superwhite</title>
-<meta name="description" content="Superwhite, HDRLogoGlow, superGLOW, So Very Bright, Hirenum Logo Glow and the open source Claude skills, compared on price, output format, and which surfaces each one works on now that LinkedIn strips profiles.">
+<title>HDR Image Converters Compared: PQ, Gain Maps and Web Graphics | Superwhite</title>
+<meta name="description" content="Compare Superwhite, HDRLogoGlow, So Very Bright, Vaultaire and MakeHDR by output format, price and the type of image you want to convert.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/blog/hdr-glow-tools-compared">
-<meta property="og:title" content="HDR glow tools compared: which one actually works on LinkedIn">
-<meta property="og:description" content="Six ways to make a logo glow brighter than white, compared on price, format and which surfaces each one works on now that LinkedIn strips profiles. Written by the person who runs one of them.">
+<meta property="og:title" content="HDR Image Converters Compared: PQ, Gain Maps and Web Graphics">
+<meta property="og:description" content="Compare Superwhite, HDRLogoGlow, So Very Bright, Vaultaire and MakeHDR by output format, price and the type of image you want to convert.">
 <meta property="og:url" content="https://superwhite.app/blog/hdr-glow-tools-compared">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A white logo rendering brighter than the white page around it on an HDR display">
 <meta property="og:site_name" content="Superwhite">
 <meta property="article:published_time" content="2026-09-05">
-<meta property="article:modified_time" content="2026-09-07">
+<meta property="article:modified_time" content="2026-12-15">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -73,11 +73,11 @@ footer a{color:var(--dim)}
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "HDR glow tools compared: which one actually works on LinkedIn",
-  "description": "Superwhite, HDRLogoGlow, superGLOW, So Very Bright, Hirenum Logo Glow and the open source Claude skills, compared on price, output format and which surfaces each one works on now that LinkedIn strips profiles.",
+  "headline": "HDR Image Converters Compared: PQ, Gain Maps and Web Graphics",
+  "description": "Compare Superwhite, HDRLogoGlow, So Very Bright, Vaultaire and MakeHDR by output format, price and the type of image you want to convert.",
   "image": "https://superwhite.app/og.jpg",
   "datePublished": "2026-09-05",
-  "dateModified": "2026-09-07",
+  "dateModified": "2026-12-15",
   "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
   "publisher": {"@type": "Organization", "name": "Superwhite", "url": "https://superwhite.app", "sameAs": ["https://www.linkedin.com/company/superwhiteapp"]},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://superwhite.app/blog/hdr-glow-tools-compared"}
@@ -94,39 +94,6 @@ footer a{color:var(--dim)}
   ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the best free tool to make a logo glow on LinkedIn?",
-      "acceptedAnswer": {"@type": "Answer", "text": "For a LinkedIn company logo at no cost, HDRLogoGlow, superGLOW, Hirenum Logo Glow and So Very Bright are all free. Superwhite is paid, 3 euro one time for unlimited exports up to 400px, and the case for it is the pixel handling rather than the price: a glow threshold you control, near-white noise flattening and full-quality chroma. LinkedIn recommends 400x400 for company logos, so any of these covers that size."}
-    },
-    {
-      "@type": "Question",
-      "name": "Do the HDR glow tools all produce the same file?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. Most of them, including Superwhite, superGLOW and the open source Claude skills, encode the pixels with the PQ transfer function and embed a Rec.2020 or Rec.2100 PQ ICC profile, because that is what LinkedIn preserves through re-encoding. So Very Bright takes a different route and writes a gain map under ISO 21496-1, which behaves differently across platforms. Where the PQ tools differ is in how they treat the pixels before encoding: the glow threshold, near-white noise handling, chroma subsampling and dithering."}
-    },
-    {
-      "@type": "Question",
-      "name": "Does the HDR glow work on a LinkedIn profile picture?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Reports conflict. Some tools advertise profile picture support and publish converted headshots. Others report that LinkedIn's avatar pipeline re-encodes the upload to a PNG with colour chunks stripped, which would remove the effect. Company page logos and feed post images were the two surfaces widely reported to survive until September 2026. LinkedIn now strips profiles on all of them, so no tool in this list glows on LinkedIn today."}
-    },
-    {
-      "@type": "Question",
-      "name": "Why is Superwhite paid above 400px when other tools are free?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Superwhite is paid at every size, 3 euro one time for up to 400px, which covers LinkedIn company logos. It charges because the pixel handling is where the work is: near-white JPEG noise gets amplified by the brightness boost, chroma subsampling smears coloured edges, and 8-bit gradients band. Superwhite is maintained as a product rather than published as a one-off script, which is what the Creator and 4K export tiers pay for."}
-    },
-    {
-      "@type": "Question",
-      "name": "Who invented the LinkedIn HDR glow trick?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The underlying technique of abusing HDR profiles in images was documented by Tom Nick. Gal Tidhar reverse engineered the company logo variant after seeing the Wiz logo and credited the earlier lineage, including Port shipping it before Wiz and dtinth's open source superwhite demo. Every current tool builds on that public research."}
-    }
-  ]
-}
-</script>
 </head>
 <body>
 <div class="wrap">
@@ -134,147 +101,33 @@ footer a{color:var(--dim)}
   <a class="logo" href="/">superwhite</a>
   <a class="back" href="/">&larr; try the tool</a>
 </header>
-<div class="sw-status" role="note" style="background:rgba(232,163,23,.12);border-left:3px solid #e8a317;border-radius:0 10px 10px 0;padding:12px 16px;margin:6px 0 22px;font-size:14.5px;line-height:1.55"><b>Update, 21 September 2026:</b> LinkedIn now strips the color profile that carried the glow, so HDR images no longer glow in the LinkedIn feed, on company logos or in ads, and already-uploaded logos were affected too. The effect still works on your own website, in email and anywhere your file arrives intact. <a href="/blog/linkedin-hdr-glow-patched">What changed and what still works</a>.</div>
-
 <article>
-<h1>HDR glow tools compared: which one actually works on LinkedIn</h1>
-<p class="byline">superwhite.app &middot; comparison &middot; updated 7 September 2026 &middot; by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
-
-<p>I build one of the tools on this page, so read it with that in mind. I have tried to write the comparison I wanted when I started, which means saying plainly where the free options are the right answer.</p>
-
-<p>In the space of about eight months the glowing LinkedIn logo went from one clever file to a small category. There are now at least six ways to make one. They do not all produce the same file, they do not all target the same LinkedIn surface, and most of them cost nothing.</p>
-
-<h2>First, the thing that actually decides your choice</h2>
-
-<p>Not price. <strong>Which LinkedIn surface you are posting to.</strong> There are three, and they behave differently.</p>
-
-<ul>
-<li><strong>Company page logo.</strong> Widely reported to keep the effect. LinkedIn recommends 400x400, so resolution limits are irrelevant here.</li>
-<li><strong>Feed post image.</strong> Also keeps the effect, as long as you upload the exported file directly and do not crop or adjust it in LinkedIn's composer. This is where size matters, because a 400px image in a feed post looks like a 400px image.</li>
-<li><strong>Personal profile picture.</strong> Contested. More on this below.</li>
-</ul>
-
-<div class="callout"><p>If you only want a glowing company logo and cost is the deciding factor, stop reading after the table. Several tools there do it for nothing.</p></div>
-
-<h2>The tools</h2>
-
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>Tool</th><th>Price</th><th>How it runs</th><th>Method</th><th>Target surface</th></tr>
-</thead>
+<h1>HDR Image Converters Compared: PQ, Gain Maps and Web Graphics</h1>
+<p class="byline">By Nimrod Yarkoni, creator of Superwhite · Updated 15 December 2026</p>
+<p>For a logo or hero image with brighter white highlights, look for a converter that lets you control the highlight boost. For an HDR photo that also needs to look natural on a standard screen, look for a gain-map JPEG. Compare the output before you choose a tool.</p>
+<p><a href="/hdr-jpeg">Compare and download Superwhite’s SDR and HDR JPEG samples</a> to see a PQ conversion on your own display.</p>
+<h2>Which HDR converter fits your image?</h2>
+<p>Formats and prices below come from the tools’ public pages on 15 December 2026. This is a feature comparison. The downloadable Superwhite sample is our own export.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">HDR output</th><th scope="col">When to use it</th></tr></thead>
 <tbody>
-<tr>
-  <td><strong>Superwhite</strong><br>superwhite.app</td>
-  <td>&euro;3 once to 400px<br>&euro;5 once to 1400px<br>&euro;9/mo to 3840px</td>
-  <td>Browser, nothing uploaded</td>
-  <td>Rec.2100 PQ ICC profile in JPEG, with a glow threshold, near-white flattening, dithering and 4:4:4 chroma</td>
-  <td>Feed posts and logos</td>
-</tr>
-<tr>
-  <td><strong>HDRLogoGlow</strong><br>hdrlogoglow.com</td>
-  <td>Free</td>
-  <td>Browser, nothing uploaded</td>
-  <td>Rec.2100 PQ ICC profile in JPEG, plus HDR PNG with cICP and an SDR fallback. Any-colour and region selection with a per-colour brightness ceiling. Output signalling verified after encoding</td>
-  <td>Company logos and feed images. Ads listed as unverified</td>
-</tr>
-<tr>
-  <td><strong>superGLOW</strong><br>stacktreelabs</td>
-  <td>Free</td>
-  <td>Browser, local</td>
-  <td>BT.2020 primaries, ST 2084 PQ, ICC v4.4 carrying a CICP tag. No gain map, no XMP, no EXIF</td>
-  <td>Company logos and feed images</td>
-</tr>
-<tr>
-  <td><strong>So Very Bright</strong><br>soverybright.com</td>
-  <td>Free</td>
-  <td>Browser</td>
-  <td>Gain map under ISO 21496-1, plus a PQ variant. Publishes a figure of roughly 7.5x pure white</td>
-  <td>Browser, Apple Photos, LinkedIn</td>
-</tr>
-<tr>
-  <td><strong>Logo Glow</strong><br>hirenum.com</td>
-  <td>Free</td>
-  <td>Browser, nothing uploaded</td>
-  <td>HDR JPEG conversion, square input on a solid background</td>
-  <td>Company logos</td>
-</tr>
-<tr>
-  <td><strong>LinkedIn HDR Glow</strong><br>chiefcontentmarketer</td>
-  <td>Free</td>
-  <td>Browser, auto square crop</td>
-  <td>PQ curve wrapped in a Rec.2020 PQ profile, subtle or full presets</td>
-  <td>Logos and profile photos</td>
-</tr>
-<tr>
-  <td><strong>linkedin-hdr-logo</strong><br>Adamodigi, MIT</td>
-  <td>Free, open source</td>
-  <td>Claude skill or Python script, local</td>
-  <td>sRGB or Display P3 decode, Rec.2020 conversion, smoothstep highlight boost, PQ encode, ICC embed. Default about +2 stops</td>
-  <td>Company logos</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>There is also <a href="https://gal.tidhar.org.il/blog/hdr-glow-logo/" target="_blank" rel="noopener">Gal Tidhar's CLI and Claude skill</a>, a browser converter by Nitzan Yogev, and <a href="https://github.com/dtinth/superwhite" target="_blank" rel="noopener">dtinth's open source superwhite</a>, which is the original bright-white demo and is a different thing again: a tiny HDR video used to paint brighter-than-white on a web page, not an image converter. The underlying idea of pushing HDR profiles into marketing images was <a href="https://tn1ck.com/blog/abuse-hdr-images-for-marketing" target="_blank" rel="noopener">documented by Tom Nick</a> before any of this.</p>
-
-<p>HDRLogoGlow, the newest entry, is the one that goes furthest beyond the white case: it can glow any colour or a single selected region, shows the exact-colour brightness ceiling for the colour you picked, and ships an HDR display test and a colour limit calculator as side tools. It is free. Its public material does not describe near-white flattening, PQ dithering or chroma handling, and its LinkedIn page lists the paid ad path as untested. There is a direct head to head in <a href="/blog/hdrlogoglow-vs-superwhite">HDRLogoGlow vs Superwhite</a>.</p>
-
-<h2>What the technical differences actually change</h2>
-
-<h3>PQ profile versus gain map</h3>
-<p>Most of these tools take the same route, because it is the route that works: encode the pixels with the PQ transfer function and put a Rec.2020 or Rec.2100 PQ ICC profile in the file. LinkedIn re-encoded every upload and discarded gain map metadata but preserved colour profiles, so the brightness had to travel inside colour management. Since September 2026 LinkedIn strips the profile too, so none of these tools produce a glow in the LinkedIn feed; the comparison below still applies to your own website and other surfaces that serve the file intact. <a href="/blog/linkedin-hdr-glow-patched">What changed</a>.</p>
-<p>So Very Bright is the outlier, writing a gain map under ISO 21496-1. Gain maps are the more standards-correct way to do HDR images and they render beautifully in Apple Photos and modern browsers. Whether a given gain map file survives a given platform's re-encode is a separate question from whether it looks right on your desktop, and that is worth testing on your own account before you commit a brand asset to it.</p>
-
-<h3>The threshold, and what happens to everything that is not white</h3>
-<p>Tagging an image as PQ without touching the pixels boosts the whole frame, including the parts you did not want lit. The tools that handle this well apply a ramp: pixels above some share of white get boosted, everything below keeps normal brightness, and antialiased edges blend instead of haloing. superGLOW and the Adamodigi skill both do this. Superwhite exposes the threshold as a control, because the right value for a wordmark on navy is not the right value for a photo.</p>
-
-<h3>The part nobody mentions: compression noise</h3>
-<p>A JPEG that looks clean at normal brightness is not clean. There is invisible encoding noise sitting in the near-white range, a few code values wide. Boost those pixels to 1,000 nits and the noise comes with them, which reads as blotching across what should be a flat white field. Superwhite flattens the near-white band before the boost for exactly this reason, and encodes at 4:4:4 rather than the 4:2:0 a browser canvas gives you by default, because 4:2:0 smears the edges of coloured marks. If you are converting a clean vector logo with hard whites, none of this will ever bite you. If you are converting a compressed photo or an export that has already been through a few tools, it will.</p>
-
-<h2>The profile picture disagreement</h2>
-
-<p>This is the one open contradiction in the category, and it is worth knowing about before you spend an afternoon on it.</p>
-<p>Some tools advertise profile picture support and publish converted headshots as evidence, describing shirts and backgrounds glowing while skin tones stay natural. Others state the opposite: that LinkedIn's avatar pipeline converts the upload to a plain PNG with colour chunks stripped, which would remove the effect entirely, and that only company page logos pass through untouched.</p>
-<p>Both positions come from people who inspected real files. The most likely explanation is that the avatar pipeline is not the same everywhere or has changed at some point, which is normal for an undocumented pipeline that nobody at LinkedIn has committed to keeping stable. Until that is settled, the honest advice is: company logo and feed post are reliable, profile picture is a coin toss, and you should verify on your own account from an HDR device before you tell anyone it worked.</p>
-
-<h2>So which one</h2>
-
+<tr><th scope="row"><a href="/hdr-jpeg">Superwhite</a></th><td>Rec.2100 PQ JPEG with ICC profile</td><td>White and near-white accents on logos, hero images and graphics. Free preview, paid exports from €3 one time.</td></tr>
+<tr><th scope="row"><a href="https://www.hdrlogoglow.com/hdr-image-generator/">HDRLogoGlow</a></th><td>PQ JPEG and HDR PNG</td><td>Choose specific colours or regions and export for free without an account.</td></tr>
+<tr><th scope="row"><a href="https://www.soverybright.com/">So Very Bright</a></th><td>Gain-map JPEG and PQ JPEG</td><td>Free logo conversion with selectable colours and a choice of two HDR formats.</td></tr>
+<tr><th scope="row"><a href="https://vaultaire.app/tools/hdr-image-converter/">Vaultaire</a></th><td>Ultra HDR gain-map JPEG</td><td>Free SDR-to-Ultra-HDR photo conversion. It can also extract the SDR rendition from an Ultra HDR JPEG.</td></tr>
+<tr><th scope="row"><a href="https://makehdr.com/how-to/convert-jpeg-to-ultra-hdr">MakeHDR</a></th><td>Ultra HDR gain-map JPEG</td><td>Convert a JPEG photo and retain its SDR base. The web tool offers a watermarked preview export.</td></tr>
+</tbody></table></div>
+<h2>What changes between PQ and gain-map JPEG?</h2>
+<p>A <strong>PQ JPEG</strong> encodes brightness in the pixels and carries a matching colour profile. Superwhite uses this to brighten white areas while controlling how much of the surrounding image changes. If a browser or image pipeline handles the profile differently, the file can look different from your preview.</p>
+<p>A <strong>gain-map JPEG</strong> contains an SDR base image and extra data describing the HDR boost. A compatible viewer can apply the gain map. A viewer that ignores it can display the SDR image.</p>
+<h2>Check where the file will be shown</h2>
 <ul>
-<li><strong>Just a company logo, once.</strong> If cost is the deciding factor, use one of the free tools here. Superwhite is 3 euro one time for unlimited 400px exports, which buys you the threshold control and noise handling rather than a bigger file.</li>
-<li><strong>You want the file without a browser, inside an automated workflow.</strong> The Adamodigi skill or Gal Tidhar's CLI. Both are open source and drop into a script.</li>
-<li><strong>Large website images and original files.</strong> This is the one place the free tools thin out, since most of them are built around the 400px logo case. Superwhite's Creator tier at &euro;5 once goes to 1400px and 4K export at &euro;9 a month goes to 3840px.</li>
-<li><strong>Many brands, repeatedly.</strong> Superwhite 4K export includes batch ZIP downloads and saved settings for each brand, built for repeated client work.</li>
-<li><strong>You care about standards correctness.</strong> Look at the gain map route.</li>
+<li><strong>Your own website.</strong> Serve the original JPEG and check the actual URL on an HDR device. A CMS or CDN may re-encode the file. See the <a href="/hdr-image-for-website">HDR website setup guide</a>.</li>
+<li><strong>Email.</strong> Start with a test send and open it in your target mail clients. See the <a href="/hdr-email-image">HDR email guide</a>.</li>
+<li><strong>LinkedIn.</strong> The original profile-based glow stopped surviving LinkedIn’s image processing in September 2026. See <a href="/blog/linkedin-hdr-glow-patched">what changed on LinkedIn</a>.</li>
 </ul>
-
-<h2>One thing worth saying about all of them</h2>
-
-<p>This is attention arbitrage and it is on borrowed time. Platforms clamped auto-HDR video brightness after the same trick flooded short-form feeds, and there is no reason images are permanently exempt. There is already a visible backlash arguing that glowing logos degrade a shared feed for local gain, and that argument is not wrong.</p>
-<p>Which is an argument for taste rather than for abstinence. A wordmark that reads as lit is craft. A full-frame 4,000 nit flashbang in someone's dark bedroom is a pop-up ad, and it is the behaviour that will get the door closed for everyone. Turn it down.</p>
-
-<div class="cta">
-  <p>Superwhite runs in your browser and nothing gets uploaded. Exports are 3 euro one time, with no watermark and no export limit.</p>
-  <a href="/">Make your logo glow</a>
-</div>
-
-<h2>Frequently asked questions</h2>
-
-<h3>What is the best free tool to make a logo glow on LinkedIn?</h3>
-<p>For a company logo at no cost: HDRLogoGlow, superGLOW, Hirenum Logo Glow and So Very Bright. Superwhite is paid, 3 euro one time for unlimited exports up to 400px, so the reason to pick it is output quality rather than price. LinkedIn recommends 400x400 for company logos, so any of these covers that size.</p>
-
-<h3>Do these tools all produce the same file?</h3>
-<p>No. Most encode the pixels with the PQ transfer function and embed a Rec.2020 or Rec.2100 PQ ICC profile, because that is what LinkedIn preserves. So Very Bright writes a gain map under ISO 21496-1 instead. Among the PQ tools, the differences are in the glow threshold, near-white noise handling, chroma subsampling and dithering.</p>
-
-<h3>Does the glow work on a LinkedIn profile picture?</h3>
-<p>Reports conflict. Some tools publish converted headshots as evidence it works. Others report that LinkedIn's avatar pipeline strips colour information on upload. Company logos and feed posts were the two surfaces widely reported to survive until September 2026. LinkedIn now strips profiles everywhere, so none of these tools glow on LinkedIn today.</p>
-
-<h3>Why is Superwhite paid when other tools are free?</h3>
-<p>Because the pixel handling is the work: amplified near-white noise, chroma smearing on coloured edges, and 8-bit banding all have to be solved or the glow looks dirty. It is maintained as a product rather than published as a one-off script, and that is what the paid tiers fund. Exports are 3 euro one time.</p>
-
-<h3>Who invented the LinkedIn HDR glow trick?</h3>
-<p>Tom Nick documented the underlying technique. Gal Tidhar reverse engineered the company logo variant after the Wiz logo went around and credited the earlier lineage, including Port shipping it before Wiz and dtinth's open source demo. Everything current builds on that public research.</p>
+<p>The early web technique was documented by <a href="https://tn1ck.com/blog/abuse-hdr-images-for-marketing">Tom Nick</a>. <a href="https://gal.tidhar.org.il/blog/hdr-glow-logo/">Gal Tidhar’s write-up</a> documents the historical company-logo technique.</p>
+<div class="cta"><p>Try a PQ HDR JPEG on your device, then preview your own image.</p><a href="/hdr-jpeg">Open the HDR JPEG converter</a></div>
 </article>
 
   <nav class="related" aria-label="Related reading">
