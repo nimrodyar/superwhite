@@ -124,6 +124,9 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ac
 .mode button{font:500 13px/1 'Inter',sans-serif;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--dim);cursor:pointer}
 .mode button.on{border-color:var(--ink);color:var(--ink)}
 .actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.preview-offer{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:var(--radius)}
+.preview-offer p{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.preview-offer .redeem-shortcut{margin-top:10px}
 .btn{display:inline-block;font:600 15px/1 'Inter',sans-serif;padding:13px 20px;border-radius:99px;text-decoration:none;cursor:pointer;border:1px solid transparent}
 .btn.primary{background:var(--ink);color:#fff}
 .btn.primary:hover{background:#000}
@@ -429,6 +432,12 @@ footer a:hover{color:var(--ink)}
       <div class="pane"><span class="tag">Original · SDR</span><img id="before" draggable="false" alt="Original image"></div>
       <div class="pane"><span class="tag">Superwhite · HDR</span><img id="after" draggable="false" alt="HDR result"></div>
       <p class="stage-note">On an HDR screen the right image should clearly out-glow this white page.</p>
+    </div>
+
+    <div class="preview-offer" id="previewOffer" hidden>
+      <a class="btn primary" id="previewCreator" data-tier="creator" href="https://nimrodian06.gumroad.com/l/awrzbf?wanted=true" target="_blank" rel="noopener">Export up to 1400 px · €5 one time</a>
+      <p id="previewCheckoutStatus" role="status">Unlimited Creator exports. Checkout opens in a new tab.</p>
+      <button type="button" class="btn ghost redeem-shortcut" id="previewRedeem">Use a license key</button>
     </div>
 
     <div class="presets" role="group" aria-label="Glow presets">
@@ -841,6 +850,19 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildDemo)
 /* ================= main tool ================= */
 let srcCanvas = null, renderTimer = null, currentURL = null, fileBase = 'image';
 const drop = $('drop'), fileInput = $('file'), studio = $('studio');
+const swHdrWhite = new URLSearchParams(location.search).get('from') === 'hdr-white';
+let swPreviewReady = false, swPreviewReported = false, swCheckoutStarted = false;
+let swImageVersion = 0, swRenderVersion = 0;
+
+function swSyncPreviewOffer() {
+  $('previewOffer').hidden = !swHdrWhite || !swPreviewReady || isCreator() || isPro();
+}
+
+function swBeginPreview() {
+  swPreviewReady = false;
+  swPreviewReported = false;
+  swSyncPreviewOffer();
+}
 
 drop.addEventListener('click', () => fileInput.click());
 drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
@@ -849,36 +871,40 @@ drop.addEventListener('dragleave', () => drop.classList.remove('over'));
 drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
 fileInput.addEventListener('change', () => { if (fileInput.files[0]) load(fileInput.files[0]); });
 const demoBtn = $('demoTry');
-if (demoBtn) {
-  demoBtn.addEventListener('keydown', e => e.stopPropagation());
-  demoBtn.addEventListener('click', e => {
-    e.stopPropagation();
+function loadDemo({ reuse = false } = {}) {
+  ++swImageVersion;
+  swLastFile = null;
+  if (!reuse) {
+    if (swHdrWhite) swClearDraft();
+    swBeginPreview();
     gtag('event', 'image_upload', { file_type: 'demo' });
-    fileBase = 'superwhite-demo';
-    hqCache.key = '';
-    const c = drawDemoLogo();
-    srcCanvas = document.createElement('canvas');
-    srcCanvas.width = c.width; srcCanvas.height = c.height;
-    srcCanvas.getContext('2d').drawImage(c, 0, 0);
-    $('before').src = srcCanvas.toDataURL('image/png');
-    studio.classList.add('on');
-    studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    render();
-  });
-}
-
-function load(file) {
-  const n = (+sessionStorage.getItem('sw_session_imgs') || 0) + 1;
-  sessionStorage.setItem('sw_session_imgs', n);
-  if (n === 2) { // second image this session: this person needs batch
-    const bb = $('batchBtn');
-    if (bb && studio.classList.contains('on')) { bb.classList.add('pulse'); setTimeout(() => bb.classList.remove('pulse'), 2600); }
-    gtag('event', 'pro_upsell_shown', { trigger: 'second_image', surface: 'batch_button_pulse' });
   }
-  fileBase = file.name.replace(/\.[^.]+$/, '') || 'image';
-  swLastFile = file;
+  fileBase = 'superwhite-demo';
   hqCache.key = '';
-  gtag('event', 'image_upload', { file_type: file.type || 'unknown' });
+  srcCanvas = drawDemoLogo();
+  $('before').src = srcCanvas.toDataURL('image/png');
+  studio.classList.add('on');
+  studio.scrollIntoView({ behavior: swHdrWhite ? 'instant' : 'smooth', block: 'start' });
+  render();
+}
+demoBtn.addEventListener('keydown', e => e.stopPropagation());
+demoBtn.addEventListener('click', e => { e.stopPropagation(); loadDemo(); });
+
+function load(file, { reuse = false } = {}) {
+  const imageVersion = ++swImageVersion;
+  swPreviewReady = false;
+  if (!reuse) {
+    if (swHdrWhite) swClearDraft();
+    swBeginPreview();
+    const n = (+sessionStorage.getItem('sw_session_imgs') || 0) + 1;
+    sessionStorage.setItem('sw_session_imgs', n);
+    if (n === 2) { // second image this session: this person needs batch
+      const bb = $('batchBtn');
+      if (bb && studio.classList.contains('on')) { bb.classList.add('pulse'); setTimeout(() => bb.classList.remove('pulse'), 2600); }
+      gtag('event', 'pro_upsell_shown', { trigger: 'second_image', surface: 'batch_button_pulse' });
+    }
+    gtag('event', 'image_upload', { file_type: file.type || 'unknown' });
+  }
   // guard: warn when re-processing a superwhite output (double PQ = mushy result)
   (async () => {
     try {
@@ -897,8 +923,13 @@ function load(file) {
   })();
   const img = new Image();
   img.onload = () => {
+    URL.revokeObjectURL(img.src);
+    if (imageVersion !== swImageVersion) return;
+    fileBase = file.name.replace(/\.[^.]+$/, '') || 'image';
+    swLastFile = file;
+    hqCache.key = '';
     let w = img.naturalWidth, h = img.naturalHeight;
-    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.round(w*s); h = Math.round(h*s); if (!isPro()) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
+    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.max(1, Math.round(w*s)); h = Math.max(1, Math.round(h*s)); if (!isPro() && !(swHdrWhite && !swPaid())) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
     srcCanvas = document.createElement('canvas');
     srcCanvas.width = w; srcCanvas.height = h;
     const ctx = srcCanvas.getContext('2d');
@@ -907,9 +938,15 @@ function load(file) {
     ctx.drawImage(img, 0, 0, w, h);
     $('before').src = srcCanvas.toDataURL('image/png');
     studio.classList.add('on');
-    studio.scrollIntoView({ behavior:'smooth', block:'start' });
+    studio.scrollIntoView({ behavior: swHdrWhite ? 'instant' : 'smooth', block: 'start' });
     render();
+  };
+  img.onerror = () => {
     URL.revokeObjectURL(img.src);
+    if (imageVersion === swImageVersion) {
+      if (srcCanvas) render();
+      swToast('Could not open this image. Try a PNG, JPEG or WebP.');
+    }
   };
   img.src = URL.createObjectURL(file);
 }
@@ -920,10 +957,12 @@ let hqCache = { key: '', url: '' };
 function hqKey(){ return $('nits').value + '|' + $('thresh').value + '|' + mode + '|' + fileBase; }
 
 async function exportHQ() {
+  const imageVersion = swImageVersion;
   const key = hqKey();
   if (hqCache.key !== key) {
     swToast('Preparing full-quality file…');
     await new Promise(r => setTimeout(r, 30));
+    if (imageVersion !== swImageVersion) return;
     try {
       const { imgData } = toHDRData(srcCanvas, {
         peak: +$('nits').value, threshold: +$('thresh').value / 100, mode
@@ -939,6 +978,7 @@ async function exportHQ() {
   a.href = hqCache.url || currentURL;
   a.download = fileBase + '-superwhite-' + $('nits').value + 'nit.jpg';
   document.body.appendChild(a); a.click(); a.remove();
+  if (swHdrWhite) swTrackPreviewDownload();
 }
 function paintFill(el){ el.style.setProperty('--fill', ((el.value-el.min)/(el.max-el.min)*100)+'%'); }
 let applyingPreset = false;
@@ -974,7 +1014,13 @@ presetBtns.forEach(b => b.addEventListener('click', () => {
   const sync = () => { const on = studio.classList.contains('on') && !dlOnScreen; if (on && !bar.classList.contains('on')) gtag('event', 'dlbar_shown', {}); bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); };
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { dlOnScreen = es[0].isIntersecting && es[0].intersectionRatio >= 0.4; sync(); }, { threshold: 0.4 }).observe(dl);
   new MutationObserver(sync).observe(studio, { attributes: true, attributeFilter: ['class'] });
-  btn.addEventListener('click', () => { gtag('event', 'dlbar_click', {}); dl.click(); });
+  btn.addEventListener('click', () => {
+    gtag('event', 'dlbar_click', {});
+    if (!$('previewOffer').hidden) {
+      $('previewCreator').focus({ preventScroll: true });
+      $('previewOffer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else dl.click();
+  });
 })();
 $('modeHi').addEventListener('click', () => setMode('hi'));
 $('modeAll').addEventListener('click', () => setMode('all'));
@@ -988,7 +1034,17 @@ function setMode(m) {
   if (!applyingPreset) clearPresetOn();
   schedule();
 }
-$('reset').addEventListener('click', () => { studio.classList.remove('on'); srcCanvas = null; fileInput.value=''; $('postdl').hidden = true; $('postdlMsg').textContent = ''; window.scrollTo({top:0,behavior:'smooth'}); });
+$('reset').addEventListener('click', () => {
+  ++swImageVersion;
+  studio.classList.remove('on');
+  srcCanvas = swLastFile = null;
+  if (swHdrWhite) swClearDraft();
+  swBeginPreview();
+  fileInput.value = '';
+  $('postdl').hidden = true;
+  $('postdlMsg').textContent = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 
 /* block right-click / drag save on previews */
 document.addEventListener('contextmenu', e => { if (e.target.closest('.sample,.pane')) e.preventDefault(); });
@@ -998,14 +1054,16 @@ function schedule(){ clearTimeout(renderTimer); renderTimer = setTimeout(render,
 
 async function render() {
   if (!srcCanvas) return;
+  const canvas = srcCanvas, imageVersion = swImageVersion, renderVersion = ++swRenderVersion;
   $('busy').textContent = 'rendering…';
   await new Promise(r => setTimeout(r, 10));
+  if (imageVersion !== swImageVersion || renderVersion !== swRenderVersion) return;
   const opts = {
     peak: +$('nits').value,
     threshold: +$('thresh').value / 100,
     mode
   };
-  const { work } = toHDRData(srcCanvas, opts);
+  const { work } = toHDRData(canvas, opts);
   hqCache.key = '';
   const url = await new Promise(resolve => {
     work.toBlob(blob => blob.arrayBuffer().then(buf => {
@@ -1013,6 +1071,10 @@ async function render() {
       resolve(URL.createObjectURL(new Blob([jpeg], { type:'image/jpeg' })));
     }), 'image/jpeg', 0.95);
   });
+  if (imageVersion !== swImageVersion || renderVersion !== swRenderVersion) {
+    URL.revokeObjectURL(url);
+    return;
+  }
   if (currentURL) URL.revokeObjectURL(currentURL);
   currentURL = url;
   $('after').src = url;
@@ -1020,6 +1082,12 @@ async function render() {
   dl.href = url;
   dl.download = fileBase + '-superwhite-' + $('nits').value + 'nit.jpg';
   $('busy').textContent = '';
+  swPreviewReady = true;
+  swSyncPreviewOffer();
+  if (swHdrWhite && !swPreviewReported) {
+    swPreviewReported = true;
+    gtag('event', 'hdr_white_preview_ready', { image_source: swLastFile ? 'upload' : 'demo' });
+  }
 }
 
 /* ================= tiers ================= */
@@ -1108,6 +1176,7 @@ async function swResume(user) {
   sessionStorage.removeItem('sw_pending_dl');
   if (Date.now() - new Date(user.createdAt).getTime() < 120000) gtag('event', 'sign_up', { method: 'clerk' });
   await swLoadEnt();
+  if (swHdrWhite) await swDraftRestore;
   if (srcCanvas) { setTimeout(() => $('download').click(), 400); }
   else { drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); swToast('Signed in. Drop your image again to download.'); }
 }
@@ -1119,7 +1188,15 @@ function swMountAccount() {
 }
 function swSyncUI() {
   const dl = $('download');
-  if (dl) dl.textContent = (swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download');
+  if (dl) {
+    dl.textContent = swHdrWhite && !swEntitled() ? 'Other export options' : ((swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download'));
+    if (swHdrWhite) {
+      dl.classList.toggle('primary', swEntitled());
+      dl.classList.toggle('ghost', !swEntitled());
+      $('dlbarBtn').textContent = swEntitled() ? 'Download HDR JPEG' : 'View export options';
+      swSyncPreviewOffer();
+    }
+  }
   const si = $('hdrSignIn');
   if (si) si.hidden = !swAuthReady || swSignedIn();
   updateLimitNote();
@@ -1176,11 +1253,19 @@ function swClerkLoad(){
 })();
 
 $('download').addEventListener('click', (e) => {
+  if (swHdrWhite && !swPreviewReady) { e.preventDefault(); return; }
+  if (swHdrWhite && !swEntitled()) {
+    e.preventDefault();
+    gtag('event', 'export_paywall_shown', { tier: swEnt.type || 'none', surface: 'hdr_white_preview' });
+    openPaywall();
+    return;
+  }
   if (swAuthReady && !swSignedIn()) {
     e.preventDefault();
     sessionStorage.setItem('sw_pending_dl', '1');
     gtag('event', 'signup_gate_shown', {});
-    Clerk.openSignIn();
+    if (swHdrWhite) swSaveDraft().then(() => Clerk.openSignIn());
+    else Clerk.openSignIn();
     return;
   }
   if (!swEntitled()) {
@@ -1192,13 +1277,98 @@ $('download').addEventListener('click', (e) => {
   if (!swPaid()) bumpDlCount();
   updateLimitNote();
   showPostDl();
-  gtag('event', 'image_download', { peak_nits: +$('nits').value });
+  if (!swHdrWhite) gtag('event', 'image_download', { peak_nits: +$('nits').value });
   proUpsellPostDl();
   if (window.SWJPEG && srcCanvas) {
     e.preventDefault();
     exportHQ();
-  }
+  } else if (swHdrWhite && currentURL) swTrackPreviewDownload();
 });
+
+/* Preserve the original and settings locally across the export sign-in or checkout. */
+const swDraftSessionKey = 'sw_hdr_white_draft';
+let swDraftDB;
+const swDraftTTL = 24 * 60 * 60 * 1000;
+
+function swOpenDraftDB() {
+  if (!swDraftDB) swDraftDB = new Promise((resolve, reject) => {
+    const request = indexedDB.open('superwhite-editor', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Draft storage unavailable'));
+  });
+  return swDraftDB;
+}
+
+async function swSaveDraft() {
+  if (!srcCanvas) return;
+  const draft = { file: swLastFile, settings: proSettings(), checkout: swCheckoutStarted, expires: Date.now() + swDraftTTL };
+  try {
+    let id = sessionStorage.getItem(swDraftSessionKey);
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem(swDraftSessionKey, id);
+    }
+    const db = await swOpenDraftDB();
+    if (sessionStorage.getItem(swDraftSessionKey) !== id) return;
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('drafts', 'readwrite');
+      tx.oncomplete = resolve;
+      tx.onerror = tx.onabort = () => reject(tx.error);
+      const drafts = tx.objectStore('drafts');
+      drafts.put(draft, id);
+      drafts.openCursor().onsuccess = e => {
+        const cursor = e.target.result;
+        if (!cursor) return;
+        if (cursor.value.expires <= Date.now()) cursor.delete();
+        cursor.continue();
+      };
+    });
+  } catch (err) {
+    // The preview stays in the current tab if local draft storage is unavailable.
+  }
+}
+
+async function swClearDraft() {
+  swCheckoutStarted = false;
+  $('previewCheckoutStatus').textContent = 'Unlimited Creator exports. Checkout opens in a new tab.';
+  try {
+    const id = sessionStorage.getItem(swDraftSessionKey);
+    sessionStorage.removeItem(swDraftSessionKey);
+    if (id) (await swOpenDraftDB()).transaction('drafts', 'readwrite').objectStore('drafts').delete(id);
+  } catch (err) {}
+}
+
+function swCheckoutInstructions() {
+  $('previewCheckoutStatus').textContent = 'After paying, return to this tab and use the license key from your Gumroad receipt.';
+}
+
+async function swRestoreDraft() {
+  try {
+    const id = sessionStorage.getItem(swDraftSessionKey);
+    if (!id) return;
+    const db = await swOpenDraftDB();
+    const draft = await new Promise((resolve, reject) => {
+      const req = db.transaction('drafts').objectStore('drafts').get(id);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    if (srcCanvas || sessionStorage.getItem(swDraftSessionKey) !== id) return;
+    if (!draft || draft.expires <= Date.now()) { swClearDraft(); return; }
+    swCheckoutStarted = draft.checkout;
+    if (swCheckoutStarted) swCheckoutInstructions();
+    if (draft.file) load(draft.file, { reuse: true });
+    else loadDemo({ reuse: true });
+    proApplySettings(draft.settings);
+    swPreviewReported = true;
+  } catch (err) {}
+}
+
+function swTrackPreviewDownload() {
+  gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: 'hdr_white_preview' });
+  swClearDraft();
+}
 const waitlistForm = $('waitlistForm');
 if (waitlistForm) {
   waitlistForm.addEventListener('submit', async e => {
@@ -1347,9 +1517,11 @@ async function proBalance(){
 }
 async function swLoadEnt(){
   const k = proKey(); if (!k) { updateLimitNote(); swSyncUI(); return; }
+  const previousCap = swCapPx();
   await proBalance();
   updateLimitNote();
   swSyncUI();
+  if (swHdrWhite && swLastFile && swCapPx() !== previousCap) load(swLastFile, { reuse: true });
 }
 async function proSpend(){
   const k = proKey(); if (!k) return { ok:false, credits:0 };
@@ -1385,28 +1557,64 @@ async function swRedeem(){
     if (!r.ok || !d.ok) { msg.textContent = d.error === 'Subscription inactive' ? 'That subscription is not active.' : 'Key not recognized. Check for typos and try again.'; return; }
     proKeyStore(key.toUpperCase());
     swEnt = { type: d.type, credits: d.credits || 0 };
-    gtag('event', 'license_redeemed', { type: d.type });
+    gtag('event', 'license_redeemed', swHdrWhite ? { type: d.type, surface: 'hdr_white_preview' } : { type: d.type });
     msg.textContent = d.type === 'pro' ? '4K export unlocked: unlimited exports at full resolution.' : (d.type === 'basic' ? 'Simple unlocked: unlimited exports at 400px.' : 'Creator unlocked: unlimited exports at 1400px.');
     msg.className = 'paywall-msg ok';
     updateLimitNote();
     swSyncUI();
-    if (swLastFile) load(swLastFile);
-    setTimeout(closePaywall, 1600);
+    if (swLastFile) load(swLastFile, { reuse: swHdrWhite });
+    setTimeout(() => {
+      closePaywall();
+      if (swHdrWhite && srcCanvas) $('download').focus();
+    }, 1600);
   } catch(e){ msg.textContent = 'Could not reach the license server, try again in a minute.'; }
 }
 const swRedeemBtn = $('licenseRedeem');
 if (swRedeemBtn) swRedeemBtn.addEventListener('click', swRedeem);
-document.querySelectorAll('a[data-tier]').forEach(a => a.addEventListener('click', () => {
-  gtag('event', 'tier_checkout_click', { tier: a.dataset.tier });
-  const idn = swClerkIdentity();
-  if (idn) {
-    fetch(SW_API + '/checkout-attempt', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ clerkUserId: idn.id, email: idn.email, tier: a.dataset.tier })
-    }).catch(() => {});
+$('previewRedeem').addEventListener('click', () => {
+  openPaywall();
+  $('licenseInput').focus();
+});
+if (swHdrWhite) {
+  $('licenseInput').addEventListener('keydown', e => { if (e.key === 'Enter') swRedeem(); });
+  gtag('event', 'hdr_white_editor_entered');
+}
+document.querySelectorAll('a[data-tier]').forEach(a => {
+  const isPreview = a.id === 'previewCreator';
+  const fromPreview = swHdrWhite && (isPreview || a.closest('#paywall'));
+  if (fromPreview) {
+    const url = new URL(a.href);
+    url.searchParams.set('utm_source', 'superwhite');
+    url.searchParams.set('utm_medium', 'website');
+    url.searchParams.set('utm_campaign', 'hdr_white_preview');
+    url.searchParams.set('utm_content', isPreview ? 'creator_export' : a.dataset.tier + '_options');
+    a.href = url.href;
   }
-}));
-swLoadEnt();
+  a.addEventListener('click', e => {
+    if (isPreview && swAuthReady && !swSignedIn()) {
+      e.preventDefault();
+      gtag('event', 'signup_gate_shown', { surface: 'hdr_white_preview' });
+      swSaveDraft().then(() => Clerk.openSignIn());
+      return;
+    }
+    if (fromPreview) {
+      swCheckoutStarted = true;
+      swCheckoutInstructions();
+      swSaveDraft();
+    }
+    gtag('event', 'tier_checkout_click', fromPreview ? { tier: a.dataset.tier, surface: 'hdr_white_preview', placement: isPreview ? 'preview' : 'export_options' } : { tier: a.dataset.tier });
+    // The existing abandoned-checkout email promotes the 4K subscription.
+    if (fromPreview && a.dataset.tier !== 'pro') return;
+    const idn = swClerkIdentity();
+    if (idn) {
+      fetch(SW_API + '/checkout-attempt', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clerkUserId: idn.id, email: idn.email, tier: a.dataset.tier })
+      }).catch(() => {});
+    }
+  });
+});
+const swDraftRestore = swLoadEnt().then(() => { if (swHdrWhite) return swRestoreDraft(); });
 
 /* ---- zip (STORE mode, no compression: JPEGs are already compressed) ---- */
 function swCRC(buf){
