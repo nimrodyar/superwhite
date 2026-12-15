@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDR to HDR JPEG API for Claude and OpenAI | Superwhite</title>
+<meta name="description" content="Convert sRGB JPEGs to Rec.2100 PQ HDR with Superwhite. Compare limits, check pricing, test the MCP server and integrate prepaid image exports.">
+<link rel="canonical" href="https://superwhite.app/hdr-api">
+<link rel="service-desc" type="application/json" href="/api/openapi.json">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:32px 6% 80px;background:#101115;color:#eef1f7;font:17px/1.6 system-ui}a{color:#a6d9ff}nav{display:flex;justify-content:space-between}h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.05em;margin:65px 0 24px}h2{margin:44px 0 12px;line-height:1.2;letter-spacing:-.03em}p{color:#ccd2dc}pre{padding:18px;border-radius:12px;background:#20232b;overflow:auto;font-size:14px}code{overflow-wrap:anywhere;color:#c6e8ff}button,.cta{display:inline-block;background:white;color:#101115;padding:12px 17px;border-radius:24px;border:0;text-decoration:none;font:600 15px system-ui;cursor:pointer;margin:6px 6px 6px 0}li{margin:9px 0}strong{color:white}#results{white-space:pre-wrap}small{display:block;color:#abc;line-height:1.5}
+</style></head>
+<body><nav><a href="/">Superwhite</a><a href="/api/openapi.json">OpenAPI 3.1 ↗</a></nav>
+<main><h1>SDR to HDR JPEG API</h1>
+<p>Make white logos and highlights brighter on compatible HDR displays. Superwhite converts a single upright sRGB JPEG into a JPEG with a Rec.2100 PQ ICC profile. It preserves pixel dimensions and boosts bright areas using a luminance mask.</p>
+<p><strong>€5 for 50 exports</strong> · €0.10 per unique image and brightness setting when you use all 50. One payment, no automatic renewal. Repeating identical bytes at the same peak on the same pack costs zero additional credits.</p>
+<a href="/api/v1/quote">Check the current offer</a> · <a href="#integration">Integration</a> · <a href="/hdr-jpeg">HDR JPEG guide</a>
+<h2>Is it a fit?</h2>
+<p>Use this API for JPEG graphics on websites and other surfaces that retain ICC profiles. Input must be at most 2,000,000 bytes and 2,000,000 pixels. A 1920 × 1000 JPEG fits the pixel limit. A 1920 × 1080 JPEG exceeds it.</p>
+<p>Choose 600 nits for subtle highlights, 1000 for the default or 1500 for stronger highlights. Actual brightness depends on the display and viewer. Avoid this API for video, PNG transparency, resizing, bracketed exposures or guaranteed LinkedIn rendering.</p>
+<h2>Test the connection for free</h2>
+<button id="check">Run public API and MCP checks</button>
+<small>No license, image upload or credit required.</small><pre id="results" role="status">Ready to test</pre>
+<h2 id="integration">Connect Claude or OpenAI</h2>
+<p>Remote MCP endpoint <code>https://superwhite.app/api/mcp</code></p>
+<p>Let the agent call <code>quote_hdr</code> for free. Your application handles the license, binary upload and download outside the model context. Keep the bearer token secret. It grants access to the remaining pack for an hour. Enforce a total spending limit in your application.</p>
+<pre>/* OpenAI Responses API tool */
+{ type: "mcp", server_label: "superwhite",
+  server_url: "https://superwhite.app/api/mcp",
+  allowed_tools: ["quote_hdr","get_balance","convert_hdr"],
+  authorization: token, require_approval: "always" }
+
+/* Claude Messages API with the MCP connector */
+mcp_servers: [{ type: "url", name: "superwhite",
+  url: "https://superwhite.app/api/mcp",
+  authorization_token: token }],
+tools: [{ type: "mcp_toolset", mcp_server_name: "superwhite" }]</pre>
+<p>See <a href="https://developers.openai.com/api/docs/guides/tools-connectors-mcp">OpenAI’s MCP guide</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector">Anthropic’s connector guide</a> for current model and beta header support.</p>
+<h2>Run one conversion</h2>
+<p>Buy one pack, then set SW_LICENSE in your host’s secret manager. Use the same token for upload, conversion and download. This example requires curl and jq. Run it only if you authorize one credit.</p>
+<pre>set -eu
+api=https://superwhite.app/api/v1
+token=$(jq -n '{license_key:env.SW_LICENSE}' |
+  curl -fsS "$api/redeem" -H 'Content-Type: application/json' --data-binary @- |
+  jq -er .token)
+auth="Authorization: Bearer $token"
+id=$(curl -fsS "$api/images" -H "$auth" -H 'Content-Type: image/jpeg' \
+  --data-binary @input.jpg | jq -er .image_id)
+job=$(jq -n --arg id "$id" '{image_id:$id,peak:1000,max_credits:1}' |
+  curl -fsS "$api/convert" -H "$auth" -H 'Content-Type: application/json' \
+  --data-binary @- | jq -er .job)
+curl -fsS "$api/results/$job" -H "$auth" -o hdr.jpg</pre>
+<p>Files are processed on the server and expire after one hour. Re-upload identical bytes and reuse the same peak to recover an expired result. For 401, renew your token. For 402, stop until another pack is authorized. For 422, check the JPEG and dimensions.</p>
+<a class="cta" href="https://nimrodian06.gumroad.com/l/wwttvo?wanted=true" rel="noopener">Get 50 exports for €5</a>
+<small>Apple Pay is available when offered at checkout. API credits are separate from website exports.</small>
+</main>
+<script>
+const statusBox=document.querySelector('#results')
+document.querySelector('#check').onclick=async function(){
+ this.disabled=true
+ statusBox.textContent=''
+ const test=(label,ok)=>{statusBox.textContent+=(ok?'PASS  ':'FAIL  ')+label+'\n'}
+ const get=async p=>(await fetch('/api/'+p,{cache:'no-store'})).json()
+ let id=0
+ const call=async(method,params={})=>(await (await fetch('/api/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params})})).json()).result
+ try{
+ const h=await get('health')
+ test('HDR JPEG encoder and storage bindings',h.db&&h.storage&&h.icc_jpeg)
+ const q=await get('v1/quote')
+ test('Price and export count',q.eur_cents===500&&q.pack_credits===50&&q.credits_per_export===1)
+ test('Six REST operations',Object.keys((await get('openapi.json')).paths).length===6)
+ test('MCP initialization',(await call('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'Superwhite checker',version:'1'}})).protocolVersion==='2025-06-18')
+ const ts=(await call('tools/list')).tools
+ test('Tool discovery and output schemas',ts.length===3&&ts.every(t=>t.outputSchema&&t.inputSchema))
+ const quote=(await call('tools/call',{name:'quote_hdr',arguments:{}})).structuredContent
+ test('MCP and REST prices agree',quote.eur_cents===q.eur_cents&&quote.pack_credits===q.pack_credits)
+ test('Unauthenticated balance denied',(await fetch('/api/v1/balance')).status===401)
+ test('Unauthenticated export denied',(await call('tools/call',{name:'convert_hdr',arguments:{image_id:'0'.repeat(64),max_credits:1}})).isError===true)
+ }catch(e){statusBox.textContent+='Check interrupted. Please retry.'}
+ finally{this.disabled=false}
+}
+</script></body></html>
