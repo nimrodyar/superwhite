@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free HDR Image Checker for JPEG, PNG and WebP | Superwhite</title>
+<meta name="description" content="Check HDR metadata, image dimensions and bright areas in your browser. No sign-in or upload required.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://superwhite.app/hdr-image-checker">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --ink:#141317;
+  --dim:#5F5C66;
+  --faint:#8B8894;
+  --line:#E7E5EC;
+  --accent:#4316B8;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+::selection{background:var(--accent);color:#fff}
+
+header{padding:28px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.logo{font:800 20px/1 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.hdr-badge{font:500 12px/1 'JetBrains Mono',monospace;color:var(--faint)}
+.hdr-badge.ok{color:#1a7f4e}
+.hdr-badge.no{color:var(--faint)}
+.hdr-right{display:flex;align-items:center;gap:14px}
+
+/* ================= hero ================= */
+.hero{padding:56px 0 36px}
+.kicker{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font:800 clamp(34px,6vw,58px)/1.04 'Inter Tight',sans-serif;letter-spacing:-.035em;max-width:760px}
+.sub{margin-top:16px;max-width:600px;color:var(--dim);font-size:17px}
+.hero-cta{margin-top:26px}
+.btn.primary.hdr-cta{position:relative;background:#eee4ff;color:#24113f;border-color:#7956cd;box-shadow:0 3px 20px rgba(108,69,219,.28)}
+.btn.primary.hdr-cta:hover{background:#e8d9ff;box-shadow:0 3px 24px rgba(108,69,219,.4)}
+.hdr-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hdr-cta-glow{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.hdr-cta span{position:relative}
+.hdr-signin{font:600 13px/1 'Inter',sans-serif;color:var(--accent);background:none;border:none;cursor:pointer;padding:0}
+.hdr-signin:hover{text-decoration:underline}
+
+/* ================= samples ================= */
+.samples{padding:8px 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.pair{gap:10px}}
+.sample{min-width:0}
+.sample img{width:100%;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+.slabel{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;
+  font:500 12px/1 'JetBrains Mono',monospace;color:var(--faint)}
+.slabel b{font-weight:500;color:var(--ink)}
+.sample.glow .slabel b{color:var(--accent)}
+.pair-cap{margin-top:14px;font-size:14px;color:var(--dim);max-width:620px}
+body.sdr .pair-cap .hdr-only{display:none}
+body:not(.sdr) .pair-cap .sdr-only{display:none}
+/* simulated glow on SDR displays only: whites are already at max on SDR,
+   so dim the original instead so the superwhite one reads as glowing */
+body.sdr .sample:not(.glow) img{filter:brightness(.82) saturate(.97)}
+
+/* ================= drop zone ================= */
+.cta-row{padding:36px 0 8px}
+.drop{border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop:focus-visible,.drop.over{border-color:var(--accent);background:#FAF9FE;outline:none}
+.drop .big{font:700 19px/1.3 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.drop .small{margin-top:6px;font-size:13px;color:var(--faint)}
+.demo-btn{margin-top:14px;font:600 13px/1 'Inter',sans-serif;color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.demo-btn:hover,.demo-btn:focus-visible{border-color:var(--accent);background:#FAF9FE;outline:none}
+#file{display:none}
+
+.btn{display:inline-block;font:600 15px/1 'Inter',sans-serif;padding:13px 20px;border-radius:99px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+
+.logo{text-decoration:none;color:var(--ink)}
+button.drop{width:100%;font:inherit;color:inherit}
+.box{padding:24px;border:1px solid var(--line);border-radius:var(--radius);margin:22px 0}
+.box p{margin:8px 0 16px;color:var(--dim)}
+.box img{display:block;max-width:100%;max-height:180px;margin-bottom:16px}
+h2{font:700 23px/1.2 'Inter Tight',sans-serif}
+main{padding-bottom:64px}
+#status{margin-top:16px}
+</style></head>
+<body><main class="wrap"><header><a class="logo" href="/">superwhite</a><a href="/tools/">Free tools</a></header>
+
+<section class="hero"><p class="kicker">Free HDR image checker</p><h1>Is your image HDR?</h1>
+<p class="sub">Check the file for HDR signals and see how much of the image could glow. Your image stays in this browser.</p></section>
+<button class="drop" id="drop"><span class="big">Drop an image or choose a file</span><br><span class="small">JPEG, PNG or WebP · up to 40 MB</span></button>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<p id="status" role="status"></p>
+<section class="box" id="result" hidden><img id="thumb" alt="Preview of your file"><h2 id="signal"></h2>
+<p id="stats"></p><button class="btn primary" id="convert">Preview in Superwhite</button></section>
+<section class="box"><h2>What does this check?</h2>
+<p>We look for PQ or HLG transfer labels in PNG and supported ICC profiles, plus gain map markers in JPEG. Missing metadata is inconclusive. A wide colour gamut alone doesn’t establish HDR.</p>
+<p>The brightness estimate uses a small browser preview on white. It can’t measure physical screen brightness or verify a gain map. For images already encoded in HDR, start your conversion from the original SDR file.</p>
+<a href="/tools/hdr-display-test">Test your display</a> · <a href="/#try">Open the HDR converter</a></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const transfer=t=>t===16?'HDR signal detected · PQ':t===18?'HDR signal detected · HLG':'';
+const ascii=b=>new TextDecoder('latin1').decode(b);
+function profile(b){
+  if(b.length<132||ascii(b.slice(36,40))!=='acsp')return '';
+  const v=new DataView(b.buffer,b.byteOffset,b.length);
+  for(let i=132;i+12<=b.length&&i<132+12*Math.min(512,v.getUint32(128));i+=12){
+    if(v.getUint32(i)!==0x63696370)continue;
+    const j=v.getUint32(i+4);
+    if(j+12<=b.length&&v.getUint32(j)===0x63696370)return transfer(b[j+9]);
+  }
+  return '';
+}
+function signal(b){
+  const v=new DataView(b.buffer);
+  if(b.length<12)throw Error();
+  if(v.getUint32(0)===0x89504e47){
+    for(let i=8;i+12<=b.length;){
+      const size=v.getUint32(i),type=ascii(b.slice(i+4,i+8));
+      if(type==='IDAT'||i+12+size>b.length)break;
+      if(type==='cICP'&&size===4)return transfer(b[i+9]);
+      i+=12+size;
+    }
+  }else if(v.getUint16(0)===0xffd8){
+    for(let i=2;i+4<=b.length&&b[i]===255;){
+      const type=b[i+1],size=v.getUint16(i+2);
+      if(type===218||size<2||i+2+size>b.length)break;
+      const d=b.subarray(i+4,i+2+size);
+      if(type===226&&ascii(d.slice(0,12))==='ICC_PROFILE\0'){
+        const label=profile(d.subarray(14));if(label)return label;
+      }
+      if((type===225&&/hdrgm:Version|Item:Semantic=["']GainMap/.test(ascii(d)))||
+         (type===226&&ascii(d.slice(0,32)).startsWith('urn:iso:std:iso:ts:21496:-1')))return 'HDR gain map metadata detected';
+      i+=2+size;
+    }
+  }else if(ascii(b.slice(0,4))==='RIFF'&&ascii(b.slice(8,12))==='WEBP'){
+    for(let i=12;i+8<=b.length;){
+      const n=v.getUint32(i+4,true);
+      if(ascii(b.slice(i,i+4))==='ICCP')return profile(b.subarray(i+8,i+8+n));
+      i+=8+n+(n%2);
+    }
+  }else throw Error();
+  return '';
+}
+let version=0,selected;
+async function inspect(file){
+  if(!file)return;
+  const id=++version;
+  selected=null;
+  $('result').hidden=true;$('status').textContent='Checking…';
+  let url;
+  try{
+    if(file.size>40000000)throw Error();
+    const label=signal(new Uint8Array(await file.slice(0,2097152).arrayBuffer()));
+    const img=new Image();
+    img.src=url=URL.createObjectURL(file);await img.decode();
+    if(id!==version)return;
+    const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(img.width,img.height));
+    c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+    const d=ctx.getImageData(0,0,c.width,c.height).data;
+    let count=0;
+    for(let i=0;i<d.length;i+=4)if(Math.min(d[i],d[i+1],d[i+2])>178.5)count++;
+    $('thumb').src=c.toDataURL();
+    $('signal').textContent=label||'No recognised HDR signal found';
+    $('stats').textContent=img.width+' × '+img.height+' px · '+(100*count/(c.width*c.height)).toFixed(1)+'% of the preview exceeds the standard 70% glow threshold in all three colour channels.';
+    $('status').textContent=label?'HDR metadata found. Use an SDR original to avoid applying HDR twice.':'Checked the first 2 MB for HDR metadata.';
+    selected=file;$('result').hidden=false;
+  }catch{if(id===version)$('status').textContent='Could not read this file. Choose a valid JPEG, PNG or WebP up to 40 MB.'}
+  finally{if(url)URL.revokeObjectURL(url)}
+}
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=e=>{inspect(e.target.files[0]);e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');inspect(e.dataTransfer.files[0])};
+$('convert').onclick=()=>{
+  const file=selected;
+  if(!file)return;
+  const editor=window.open('/?from=checker#try','_blank');
+  if(!editor){$('status').textContent='Allow pop-ups or open the converter below and choose the same file.';return}
+  function ready(e){
+    if(e.origin!==location.origin||e.source!==editor||e.data!=='sw-checker-ready')return;
+    editor.postMessage(file,location.origin);
+    window.removeEventListener('message',ready);
+  }
+  window.addEventListener('message',ready);
+  setTimeout(()=>window.removeEventListener('message',ready),30000);
+};
+
+</script></body></html>
