@@ -213,6 +213,10 @@ footer a:hover{color:var(--ink)}
   background:var(--accent);color:#fff;border-radius:99px;padding:4px 6px 3px;vertical-align:2px}
 @media(dynamic-range:high){@supports(color:color(rec2100-pq 1 1 1)){
   .bp-tag{color:color(rec2100-pq .75 .75 .75)}}}
+#sharePanel{margin:16px auto;padding:16px;border:1px solid var(--line);border-radius:var(--radius);font-size:14px;color:var(--dim)}
+#shareURL{padding:10px;border:1px solid var(--line);border-radius:var(--radius);width:min(100%,360px);margin:10px 6px 10px 0}
+#batchNote{overflow-wrap:anywhere;color:var(--dim)}
+.actions{flex-wrap:wrap}
 .batch-note{font-size:12.5px;color:var(--faint);margin-top:8px}
 .postdl-pro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;
   border:1px solid var(--accent);border-radius:10px}
@@ -401,7 +405,7 @@ footer a:hover{color:var(--ink)}
     <h1>Make your image brighter than white on HDR screens.</h1>
     <p class="sub">Superwhite re-encodes the whites in your logo, hero image or product shot as real HDR and embeds the profile in a JPEG. On HDR screens they glow above everything around them, including this page. Works on your website, in email and anywhere your file arrives intact. In your browser, nothing gets uploaded.</p>
     <div class="hero-cta"><a class="btn primary hdr-cta" href="#try" id="heroCta"><img class="hdr-cta-glow" alt="" hidden><span>Try it now</span></a></div>
-    <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
+    <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-image-checker">Free HDR image checker</a><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
   </section>
 
   <section class="samples" aria-label="Before and after sample">
@@ -420,11 +424,11 @@ footer a:hover{color:var(--ink)}
 
   <section class="cta-row" id="try">
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload an image">
-      <p class="big">Drop your image here</p>
-      <p class="small">or click to choose · PNG or JPEG · nothing leaves your device</p>
+      <p class="big">Drop one or more images here</p>
+      <p class="small">Choose JPEG, PNG or WebP · Batch up to 60 with 4K credits · Processed locally</p>
       <button type="button" class="demo-btn" id="demoTry">No image handy? Try the demo</button>
     </div>
-    <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+    <input type="file" id="file" multiple accept="image/png,image/jpeg,image/webp">
   </section>
 
   <section class="studio" id="studio">
@@ -470,7 +474,14 @@ footer a:hover{color:var(--ink)}
     <div class="actions">
       <a class="btn primary" id="download" download>Download HDR JPEG</a>
       <button class="btn ghost" id="batchBtn">Batch export <span class="bp-tag">4K export</span></button>
+      <button class="btn ghost" id="shareBtn">Share comparison</button>
       <button class="btn ghost" id="reset">Start over</button>
+    </div>
+    <div id="sharePanel" hidden>
+      <p>Anyone with this link can see a compressed thumbnail. Links can’t be revoked. Some apps shorten long links.</p>
+      <input id="shareURL" aria-label="Comparison link" readonly data-clarity-mask="true">
+      <button class="btn ghost" id="shareCopy">Copy link</button>
+      <span role="status" id="shareStatus"></span>
     </div>
     <input type="file" id="batchFiles" accept="image/png,image/jpeg,image/webp" multiple hidden>
     <p class="batch-note" id="batchNote" hidden></p>
@@ -871,10 +882,11 @@ drop.addEventListener('click', () => fileInput.click());
 drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
-fileInput.addEventListener('change', () => { if (fileInput.files[0]) load(fileInput.files[0]); });
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); chooseImages(e.dataTransfer.files); });
+fileInput.addEventListener('change', () => { chooseImages(fileInput.files);fileInput.value=""; });
 const demoBtn = $('demoTry');
 function loadDemo({ reuse = false } = {}) {
+  queueBatch([]);clearShare();
   ++swImageVersion;
   swLastFile = null;
   if (!reuse) {
@@ -894,6 +906,7 @@ demoBtn.addEventListener('keydown', e => e.stopPropagation());
 demoBtn.addEventListener('click', e => { e.stopPropagation(); loadDemo(); });
 
 function load(file, { reuse = false } = {}) {
+  clearShare();
   const imageVersion = ++swImageVersion;
   swPreviewReady = false;
   if (!reuse) {
@@ -947,7 +960,7 @@ function load(file, { reuse = false } = {}) {
   img.onerror = () => {
     URL.revokeObjectURL(img.src);
     if (imageVersion === swImageVersion) {
-      if (srcCanvas) render();
+      queueBatch([]);if (srcCanvas) render();
       swToast('Could not open this image. Try a PNG, JPEG or WebP.');
     }
   };
@@ -1039,7 +1052,7 @@ function setMode(m) {
 }
 $('reset').addEventListener('click', () => {
   ++swImageVersion;
-  studio.classList.remove('on');
+  queueBatch([]);clearShare();studio.classList.remove('on');
   srcCanvas = swLastFile = null;
   if (swPreviewFlow) swClearDraft();
   swBeginPreview();
@@ -1053,7 +1066,7 @@ $('reset').addEventListener('click', () => {
 document.addEventListener('contextmenu', e => { if (e.target.closest('.sample,.pane')) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (e.target.closest('.sample,.pane')) e.preventDefault(); });
 
-function schedule(){ clearTimeout(renderTimer); renderTimer = setTimeout(render, 120); }
+function schedule(){ clearShare(); clearTimeout(renderTimer); renderTimer = setTimeout(render, 120); }
 
 async function render() {
   if (!srcCanvas) return;
@@ -1659,7 +1672,7 @@ async function batchDecode(file){
     const img = new Image();
     img.onload = () => {
       let w = img.naturalWidth, h = img.naturalHeight;
-      const cap = swCapPx(); if (Math.max(w,h) > cap) { const sc = cap/Math.max(w,h); w = Math.round(w*sc); h = Math.round(h*sc); }
+      const cap = swCapPx(); if (Math.max(w,h) > cap) { const sc = cap/Math.max(w,h); w = Math.max(1,Math.round(w*sc)); h = Math.max(1,Math.round(h*sc)); }
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -1670,59 +1683,117 @@ async function batchDecode(file){
     img.src = URL.createObjectURL(file);
   });
 }
-let batchBusy = false;
-$('batchBtn').addEventListener('click', async () => {
-  gtag('event', 'batch_click', {});
-  if (batchBusy) return;
-  if (!(await requireProPaid('batch'))) return;
-  $('batchFiles').click();
-});
-$('batchFiles').addEventListener('change', async e => {
-  const files = [...e.target.files].filter(f => /^image\//.test(f.type)).slice(0, 60);
-  e.target.value = '';
-  if (!files.length) return;
-  if (files.length === 1) { load(files[0]); return; }
-  const bal = await proBalance();
-  if (bal === null || bal < files.length) {
-    proBuyPanel({ feature: 'batch', reason: 'insufficient',
-      title: 'Not enough credits',
-      msg: files.length + ' images needs ' + files.length + ' credits, you have ' + (bal || 0) + '. Top up to run the batch.' });
-    return;
+if(swPreviewSource==='checker'&&window.opener){
+  function receiveFile(e){
+    if(e.origin!==location.origin||e.source!==window.opener||!(e.data instanceof File))return;
+    window.removeEventListener('message',receiveFile);
+    chooseImages([e.data]);
+    gtag('event','checker_preview',{});
   }
-  batchBusy = true;
-  const note = $('batchNote'); note.hidden = false;
-  const st = proSettings(); const out = [];
-  gtag('event', 'batch_start', { count: files.length, peak_nits: st.peak });
-  let fail = 0;
-  for (let i = 0; i < files.length; i++) {
-    note.textContent = 'Batch: processing ' + (i+1) + ' of ' + files.length + '\u2026 (' + files[i].name + ')';
-    await new Promise(r => setTimeout(r, 20));
-    try {
-      const sp = await proSpend();
-      if (!sp.ok) { fail++; note.textContent = 'Credits ran out at image ' + (i+1) + ', zipping what is paid for'; break; }
-      const c = await batchDecode(files[i]);
-      const { imgData } = toHDRData(c, { peak: st.peak, threshold: st.thresh/100, mode: st.mode }, true);
-      const jpeg = SWJPEG({ data: imgData.data, width: imgData.width, height: imgData.height }, 97);
-      const withICC = embedICC(jpeg, iccBytes);
-      const base = files[i].name.replace(/\.[^.]+$/, '') || ('image-' + (i+1));
-      out.push({ name: base + '-superwhite-' + st.peak + 'nit.jpg', data: new Uint8Array(withICC) });
-    } catch(err) { fail++; }
+  window.addEventListener('message',receiveFile);
+  window.opener.postMessage('sw-checker-ready',location.origin);
+}
+function clearShare(){
+  $('sharePanel').hidden=true;
+  $('shareURL').value='';
+  $('shareStatus').textContent='';
+}
+$('shareBtn').onclick=()=>{
+  if(!$('sharePanel').hidden)return clearShare();
+  if(!srcCanvas||!swPreviewReady)return swToast('Wait for your preview to finish.');
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  let payload;
+  for(const size of [320,256,192,144,112,80]){
+    const s=Math.min(1,size/Math.max(srcCanvas.width,srcCanvas.height));
+    c.width=Math.max(1,Math.round(srcCanvas.width*s));
+    c.height=Math.max(1,Math.round(srcCanvas.height*s));
+    ctx.drawImage(srcCanvas,0,0,c.width,c.height);
+    payload=c.toDataURL('image/jpeg',size > 144 ? 0.8 : 0.66).split(',')[1];
+    if(payload.length<=7700)break;
   }
-  if (out.length) {
-    note.textContent = 'Batch: packing ' + out.length + ' files\u2026';
-    await new Promise(r => setTimeout(r, 20));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(swZip(out));
-    a.download = 'superwhite-batch-' + st.peak + 'nit-' + out.length + 'files.zip';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  const st=proSettings();
+  $('shareURL').value=location.origin+'/compare#v1.'+st.peak+'.'+st.thresh+'.'+st.mode+'.'+payload.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  $('sharePanel').hidden=false;
+};
+$('shareCopy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('shareURL').value);
+    $('shareStatus').textContent='Link copied.';
+    gtag('event','comparison_copied',{});
+  }catch{
+    $('shareURL').focus();$('shareURL').select();
+    $('shareStatus').textContent='Copy the selected link manually.';
   }
-  note.textContent = out.length
-    ? 'Batch done: ' + out.length + ' images at ' + st.peak + ' nits' + (fail ? ', ' + fail + ' skipped' : '') + '. Serve them as-is, no editing or recompression.'
-    : 'Batch failed: no images could be processed.';
-  gtag('event', 'batch_done', { ok: out.length, failed: fail });
-  batchBusy = false;
-});
+};
+let pendingBatch=[];
+function queueBatch(files){
+  pendingBatch=files;
+  $('batchBtn').textContent=files.length?'Export '+files.length+' as ZIP · '+files.length+' credits':'Batch export · 4K';
+  $('batchNote').hidden=!files.length;
+  $('batchNote').textContent=files.length?'Previewing the first image. Your settings apply to all '+files.length+' images. One 4K credit per successful conversion.':'';
+}
+function chooseImages(list){
+  if(batchBusy)return swToast('Please wait for your batch to finish.');
+  const files=Array.from(list);
+  if(!files.length)return;
+  if(files.length>60||files.some(f=>!/^image\/(jpeg|png|webp)$/.test(f.type)))return swToast('Choose up to 60 JPEG, PNG or WebP images.');
+  queueBatch(files.length>1?files:[]);
+  load(files[0]);
+}
+let batchBusy=false;
+$('batchFiles').onchange=e=>{chooseImages(e.target.files);e.target.value=''};
+$('batchBtn').onclick=async()=>{
+  if(batchBusy)return;
+  gtag('event','batch_click',{});
+  if(!pendingBatch.length)return $('batchFiles').click();
+  const files=pendingBatch,st=proSettings(),note=$('batchNote');
+  if(!swPreviewReady||!requirePro('batch'))return;
+  batchBusy=true;
+  $('batchBtn').disabled=$('reset').disabled=$('demoTry').disabled=true;
+  try{
+    const bal=await proBalance();
+    if(!isPro()||!Number.isFinite(bal)||bal<files.length){
+      proBuyPanel({feature:'batch',reason:'insufficient',title:'4K credits required',
+        msg:files.length+' images require '+files.length+' credits. '+(bal===null?'Sign in or verify your key.':'Available credits: '+bal+'.')});
+      return;
+    }
+    if(!confirm('Export '+files.length+' images at '+st.peak+' nits as one ZIP? This uses up to '+files.length+' of your '+bal+' credits.'))return;
+    gtag('event','batch_start',{count:files.length,peak_nits:st.peak});
+    const out=[],remaining=[];
+    let stopped=false;
+    for(let i=0;i<files.length;i++){
+      note.textContent='Processing '+(i+1)+' of '+files.length+' · '+files[i].name;
+      await new Promise(r=>setTimeout(r,20));
+      let data;
+      try{
+        const c=await batchDecode(files[i]);
+        const {imgData}=toHDRData(c,{peak:st.peak,threshold:st.thresh/100,mode:st.mode},true);
+        const jpeg=SWJPEG({data:imgData.data,width:imgData.width,height:imgData.height},97);
+        data=embedICC(jpeg,iccBytes);
+      }catch{remaining.push(files[i]);continue}
+      const spent=await proSpend();
+      if(!spent.ok){stopped=true;remaining.push(...files.slice(i));break}
+      swEnt.credits=spent.credits;
+      const base=files[i].name.replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]/gi,'_').slice(0,90)||'image';
+      out.push({name:(i+1)+'-'+base+'-superwhite-'+st.peak+'nit.jpg',data});
+    }
+    if(out.length){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(swZip(out));
+      a.download='superwhite-batch-'+st.peak+'nit-'+out.length+'files.zip';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }
+    queueBatch([]);
+    note.hidden=false;
+    note.textContent=out.length+' exported · '+remaining.length+' skipped. '+(stopped?'Credit verification interrupted. Check your balance before retrying. ':'')+remaining.map(f=>f.name).join(', ');
+    updateLimitNote();
+    gtag('event','batch_done',{ok:out.length,failed:remaining.length});
+  }finally{
+    batchBusy=false;
+    $('batchBtn').disabled=$('reset').disabled=$('demoTry').disabled=false;
+  }
+};
 bpRender();
 
 /* ================= pro demand test ================= */
