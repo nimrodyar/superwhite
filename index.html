@@ -57,6 +57,8 @@ header{padding:28px 0 8px;display:flex;align-items:baseline;justify-content:spac
 h1{font:800 clamp(34px,6vw,58px)/1.04 'Inter Tight',sans-serif;letter-spacing:-.035em;max-width:760px}
 .sub{margin-top:16px;max-width:600px;color:var(--dim);font-size:17px}
 .hero-cta{margin-top:26px}
+.hero-cta .sample-link{display:block;width:max-content;margin:16px auto 0;color:var(--accent);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:4px}
+.hero-cta .sample-link:hover{color:inherit}
 .btn.primary.hdr-cta{position:relative;background:#eee4ff;color:#24113f;border-color:#7956cd;box-shadow:0 3px 20px rgba(108,69,219,.28)}
 .btn.primary.hdr-cta:hover{background:#e8d9ff;box-shadow:0 3px 24px rgba(108,69,219,.4)}
 .hdr-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -404,7 +406,7 @@ footer a:hover{color:var(--ink)}
     <p class="kicker">HDR white image tool, for surfaces you control</p>
     <h1>Make your image brighter than white on HDR screens.</h1>
     <p class="sub">Superwhite re-encodes the whites in your logo, hero image or product shot as real HDR and embeds the profile in a JPEG. On HDR screens they glow above everything around them, including this page. Works on your website, in email and anywhere your file arrives intact. In your browser, nothing gets uploaded.</p>
-    <div class="hero-cta"><a class="btn primary hdr-cta" href="#try" id="heroCta"><img class="hdr-cta-glow" alt="" hidden><span>Try it now</span></a></div>
+    <div class="hero-cta"><a class="btn primary hdr-cta" href="#try" id="heroCta"><img class="hdr-cta-glow" alt="" hidden><span>Try it now</span></a><a href="#demo" class="sample-link" id="sampleLink">See the HDR demo</a></div>
     <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-image-checker">Free HDR image checker</a><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
   </section>
 
@@ -866,7 +868,7 @@ const swPreviewSource = new URLSearchParams(location.search).get('from');
 const swPreviewFlow = ['hdr-white', 'hdr-jpeg'].includes(swPreviewSource);
 const swPreviewSurface = swPreviewSource === 'hdr-jpeg' ? 'hdr_jpeg_preview' : 'hdr_white_preview';
 let swPreviewReady = false, swPreviewReported = false, swCheckoutStarted = false;
-let swImageVersion = 0, swRenderVersion = 0;
+let swImageVersion = 0, swRenderVersion = 0, swMeasuredVersion = -1, swUploadPending = false;
 
 function swSyncPreviewOffer() {
   $('previewOffer').hidden = !swPreviewFlow || !swPreviewReady || isCreator() || isPro();
@@ -892,10 +894,11 @@ function loadDemo({ reuse = false } = {}) {
   if (!reuse) {
     if (swPreviewFlow) swClearDraft();
     swBeginPreview();
-    gtag('event', 'image_upload', { file_type: 'demo' });
+    gtag('event', 'demo_start');
   }
   fileBase = 'superwhite-demo';
   hqCache.key = '';
+  swUploadPending = false;
   srcCanvas = drawDemoLogo();
   $('before').src = srcCanvas.toDataURL('image/png');
   studio.classList.add('on');
@@ -908,6 +911,7 @@ demoBtn.addEventListener('click', e => { e.stopPropagation(); loadDemo(); });
 function load(file, { reuse = false } = {}) {
   clearShare();
   const imageVersion = ++swImageVersion;
+  swUploadPending = true;
   swPreviewReady = false;
   if (!reuse) {
     if (swPreviewFlow) swClearDraft();
@@ -942,6 +946,7 @@ function load(file, { reuse = false } = {}) {
     URL.revokeObjectURL(img.src);
     if (imageVersion !== swImageVersion) return;
     fileBase = file.name.replace(/\.[^.]+$/, '') || 'image';
+    swUploadPending = false;
     swLastFile = file;
     hqCache.key = '';
     let w = img.naturalWidth, h = img.naturalHeight;
@@ -960,6 +965,7 @@ function load(file, { reuse = false } = {}) {
   img.onerror = () => {
     URL.revokeObjectURL(img.src);
     if (imageVersion === swImageVersion) {
+      swUploadPending = false;
       queueBatch([]);if (srcCanvas) render();
       swToast('Could not open this image. Try a PNG, JPEG or WebP.');
     }
@@ -1054,6 +1060,8 @@ $('reset').addEventListener('click', () => {
   ++swImageVersion;
   queueBatch([]);clearShare();studio.classList.remove('on');
   srcCanvas = swLastFile = null;
+  swUploadPending = false;
+  if (location.hash === '#demo') history.replaceState(history.state, '', location.pathname + location.search);
   if (swPreviewFlow) swClearDraft();
   swBeginPreview();
   fileInput.value = '';
@@ -1093,7 +1101,14 @@ async function render() {
   }
   if (currentURL) URL.revokeObjectURL(currentURL);
   currentURL = url;
-  $('after').src = url;
+  const resultImage = $('after');
+  resultImage.onload = () => {
+    if (imageVersion !== swImageVersion || renderVersion !== swRenderVersion ||
+        imageVersion === swMeasuredVersion || !resultImage.naturalWidth) return;
+    swMeasuredVersion = imageVersion;
+    gtag('event', swLastFile ? 'image_preview_ready' : 'demo_ready');
+  };
+  resultImage.src = url;
   const dl = $('download');
   dl.href = url;
   dl.download = fileBase + '-superwhite-' + $('nits').value + 'nit.jpg';
@@ -1631,6 +1646,21 @@ document.querySelectorAll('a[data-tier]').forEach(a => {
   });
 });
 const swDraftRestore = swLoadEnt().then(() => { if (swPreviewFlow) return swRestoreDraft(); });
+
+// A shared link opens the example without replacing work already in progress.
+function swOpenSample() {
+  if (srcCanvas || swLastFile || swUploadPending) {
+    (srcCanvas ? studio : $('drop')).scrollIntoView({block:'center'});
+    return;
+  }
+  loadDemo();
+}
+$('sampleLink').addEventListener('click', e => {
+  e.preventDefault();
+  if (!srcCanvas && !swLastFile && !swUploadPending && !swPreviewFlow) history.replaceState(history.state, '', '#demo');
+  if (swPreviewFlow) swDraftRestore.then(swOpenSample); else swOpenSample();
+});
+if (location.hash === '#demo' && !swPreviewFlow) requestAnimationFrame(swOpenSample);
 
 /* ---- zip (STORE mode, no compression: JPEGs are already compressed) ---- */
 function swCRC(buf){
