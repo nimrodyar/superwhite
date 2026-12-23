@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How Superwhite works: rendering images brighter than white</title>
-<meta name="description" content="The idea behind images that glow brighter than white on LinkedIn: HDR headroom, embedded color signals, and where the trick survives.">
+<title>How HDR White Makes Images Brighter Than White | Superwhite</title>
+<meta name="description" content="Compare HDR white with ordinary white on your screen. Learn how display headroom, image profiles and the site you use affect which highlights glow.">
 <link rel="canonical" href="https://superwhite.app/blog/how-it-works">
 <meta property="og:title" content="How images can render brighter than your screen's white">
-<meta property="og:description" content="HDR headroom and embedded color signals: the idea behind the glowing-post trick.">
+<meta property="og:description" content="Compare HDR white and ordinary white on your screen, then see how image profiles preserve brighter highlights.">
 <meta property="og:url" content="https://superwhite.app/blog/how-it-works">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -63,8 +63,8 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "dateModified": "2026-12-03",
-  "headline": "How Superwhite works: abusing Rec.2100 PQ profiles to render brighter than white",
+  "dateModified": "2026-12-23",
+  "headline": "How HDR white makes an image brighter than the page around it",
   "url": "https://superwhite.app/blog/how-it-works",
   "image": "https://superwhite.app/og.jpg",
   "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
@@ -121,6 +121,7 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 
 <p>You may have seen posts on LinkedIn or Instagram where the image seems to <strong>glow</strong>, visibly brighter than the white page around it. It looks like it breaks the rules of the screen. It doesn't. It exploits a real, documented gap between what "white" means in SDR and what modern displays can actually output.</p>
 
+<div class="callout"><p><strong>Try it on this display.</strong> <a href="/hdr-white">Compare HDR white and ordinary white</a> side by side. Look at the centre of each patch. If the right one looks brighter, your browser and display can show some extra brightness above page white. If they match, check the demo’s display status before judging an image.</p></div>
 <h2>SDR white is not your display's maximum</h2>
 <p>A normal image tops out at signal value 255, "white." Your operating system maps that to a comfortable reference level, roughly 200&nbsp;nits. But an HDR-capable panel (recent MacBook Pro, iPhone, Pixel, most OLED TVs) can physically output 1,000–1,600&nbsp;nits. The gap between reference white and panel peak is <strong>headroom</strong>, Apple calls its implementation EDR. It's reserved for HDR content: video highlights, HDR photos. Regular UI never touches it.</p>
 <p>The trick is convincing the renderer that your still image <em>is</em> HDR content.</p>
