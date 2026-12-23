@@ -1670,7 +1670,13 @@ $('sampleLink').addEventListener('click', e => {
   if (!srcCanvas && !swLastFile && !swUploadPending && !swPreviewFlow) history.replaceState(history.state, '', '#demo');
   if (swPreviewFlow) swDraftRestore.then(swOpenSample); else swOpenSample();
 });
-if (location.hash === '#demo' && !swPreviewFlow) requestAnimationFrame(swOpenSample);
+if (location.hash === '#demo') {
+  // Give an existing local draft priority over the shared example.
+  const showExample = () => {
+    if (location.hash === '#demo') requestAnimationFrame(swOpenSample);
+  };
+  if (swPreviewFlow) swDraftRestore.then(showExample); else showExample();
+}
 
 /* ---- zip (STORE mode, no compression: JPEGs are already compressed) ---- */
 function swCRC(buf){
