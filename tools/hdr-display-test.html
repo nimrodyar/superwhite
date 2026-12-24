@@ -150,7 +150,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "How do I know if my screen supports HDR?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Look at the patches above. On a display with luminance headroom the 1,600 and 4,000 nit patches read clearly brighter than the pure white card behind them. If every patch looks like the same flat grey, your screen is showing SDR. The table also reports what your browser itself claims via the CSS dynamic-range media query."
+    "text": "Compare the 1,600 and 4,000 nit patches with the surrounding white card. If the patches look brighter, this browser and screen can show HDR highlights here. If they blend in, check your settings and try another browser before drawing conclusions about the panel."
    }
   },
   {
@@ -158,7 +158,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Why does the 203 nit patch look the same as the white card?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Because it is meant to. ITU-R BT.2408 sets diffuse white at 203 nits, which is roughly the level your operating system paints ordinary interface white. That patch is the control: it shows the test is calibrated rather than just brightening everything."
+    "text": "The 203 nit patch is a reference for diffuse white. On some setups it looks close to page white. Your operating system, brightness setting and browser can change the match."
    }
   },
   {
@@ -166,7 +166,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "My browser says HDR is supported but nothing looks brighter. Why?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Most often low power mode on a phone or laptop, which clamps peak brightness. On Windows it can also mean HDR is enabled but the browser is tone-mapping conservatively. A DisplayHDR 400 class monitor will also report support while only offering about one stop of headroom, which is real but subtle."
+    "text": "Browser support is only one part of the test. Check the HDR mode for the active display, try the test while plugged in and compare the same page in another browser. Power saving and tone mapping can both reduce the difference."
    }
   },
   {
@@ -174,7 +174,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Does this test upload anything?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The patches are generated in your browser with JavaScript and never leave your device. There is no account and nothing is stored."
+    "text": "No. Your browser creates all five test images locally. You can run the test without choosing a file or signing in."
    }
   },
   {
@@ -182,7 +182,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Will an HDR logo glow for everyone who sees my LinkedIn post?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Roughly half of a typical feed audience is on an HDR-capable screen with headroom available. Everyone else sees a completely normal image, which is why the design should still work without the glow."
+    "text": "No. In our September 2026 tests, LinkedIn removed the HDR effect from uploaded logos. Use a design that still works in standard brightness and test the version viewers actually receive."
    }
   },
   {
@@ -190,7 +190,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Why does the test use a PNG when Superwhite exports JPEG?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Different jobs. A PNG with a cICP chunk is the cleanest way to signal HDR for a page you serve yourself, like this one. It does not survive a platform re-encode. For LinkedIn the file has to be a JPEG carrying a Rec.2100 PQ ICC profile, because that is the only HDR signalling LinkedIn preserves."
+    "text": "The test creates small PNG patches with colour information in a cICP chunk. Superwhite can export JPEGs with an embedded colour profile. Either format can lose the effect if a service changes the file or a viewer ignores the signal."
    }
   }
  ]
@@ -206,12 +206,12 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 
 <article>
 <h1>HDR display test</h1>
-<p class="byline">superwhite.app &middot; free tool &middot; updated 7 September 2026</p>
+<p class="byline">superwhite.app &middot; free tool &middot; updated 24 December 2026</p>
 
 <div class="hero-cta">
-<p>This page draws real Rec.2100 PQ patches in your browser and tells you whether your screen can show them. Nothing is uploaded and there is nothing to install.</p>
-<a class="btn" href="/#try">Make your own logo glow</a>
-<small>Free to test. Superwhite exports start at &euro;3 one time for unlimited 400px logos.</small>
+<p>Can a highlight on your screen look brighter than a white web page? Compare five HDR patches with the white card below. The test runs here in your browser.</p>
+<a class="btn" href="#patchRow">Check the five patches</a>
+<small>Free display test. No upload or sign-in needed.</small>
 </div>
 
 <div class="verdict" id="verdict">
@@ -220,63 +220,67 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </div>
 
 <h2>The live test</h2>
-<p>The card below is pure white, <strong>#ffffff</strong>, on purpose. The patches sitting on it are encoded as Rec.2100 PQ at real absolute luminance. On a display with headroom the brighter patches visibly out-shine the white card around them. On an ordinary display they all look like the same flat grey.</p>
+<p>Look at the white space around the patches, then compare it with the 1,600 and 4,000 nit squares. If either square looks brighter than the card, your browser and display are showing highlights above ordinary page white.</p>
 
 <div class="stage">
   <div class="row" id="patchRow"></div>
-  <p class="stage-note">Each patch is generated in your browser as a PNG carrying a cICP chunk (9 16 0 1), which is how a still image declares itself as Rec.2100 PQ without an ICC profile. 203 nits is the reference white level, so that patch should look the same as the card. Anything above it is asking your display for extra light.</p>
-  <p class="stage-note" id="genfail" style="display:none;color:#a00">Your browser could not generate the test patches. That usually means a very old browser rather than a display without HDR.</p>
+  <p class="stage-note">The labels are encoded signal levels. Your screen decides how brightly to show them. The 203 nit patch is a reference. This test cannot measure the peak brightness of your display.</p>
+  <p class="stage-note" id="genfail" style="display:none;color:#a00">One or more patches could not load. Try a different browser before drawing a conclusion about this screen.</p>
 </div>
+<h2>Try it with a real image</h2>
+<p><strong>If the patches look the same,</strong> <a href="/blog/make-image-glow-online">compare a soft glow with an HDR highlight</a>. Move the slider to see how a halo changes the area around a shape, even on a standard screen.</p>
+<p><strong>If the highlights stand out,</strong> <a href="/?from=display-test#demo">open the original and HDR sample</a>. Compare the bright details in both versions, then <a href="/?from=display-test#try">preview your own image</a>.</p>
+<p>Testing an OLED screen for music visuals? The <a href="https://cooloops.com/guides/oled-visualizer/">Cooloops OLED guide</a> shows how to try moving highlights against black.</p>
 
 <h2>What your browser reports</h2>
 <table class="report"><tbody id="reportBody"></tbody></table>
-<p>These are CSS media queries the browser answers itself. The first one, <strong>dynamic-range: high</strong>, is the one that matters for still images: it is the browser telling you there is luminance available above the interface white level. Note that a browser can report headroom and still tone-map the result differently from another browser on the same panel, which is why no tool can promise a fixed brightness.</p>
+<p>The first row shows whether this browser reports extra brightness for still images. Video support and a wide colour gamut are separate capabilities. Compare the report with what you see above.</p>
 
 <h2>Why the patches might not glow</h2>
 <ul>
-<li><strong>Ordinary SDR monitor.</strong> Most desktop monitors have no headroom at all. Nothing to show.</li>
+<li><strong>Standard dynamic range.</strong> The browser may map bright highlights into the same range as page white.</li>
 <li><strong>Windows with HDR off.</strong> The panel may be capable, but HDR has to be enabled in Display settings before the browser sees any headroom.</li>
-<li><strong>Low power mode.</strong> On iPhone and some Macs, battery saver clamps peak brightness and the effect disappears until you turn it off.</li>
-<li><strong>A screenshot.</strong> Screenshots are captured as SDR, which discards the luminance. This is why the effect cannot be demonstrated in a screenshot and has to be seen on a real file.</li>
-<li><strong>DisplayHDR 400 class panels.</strong> Technically HDR, but only about one stop above reference white, so the effect is real yet subtle.</li>
+<li><strong>Power saving.</strong> Compare the test on battery and while plugged in. Power settings can change how bright highlights appear.</li>
+<li><strong>A screenshot.</strong> A saved or shared screenshot may lose HDR information. Share the test link so the next viewer can run it on their own display.</li>
+<li><strong>Tone mapping.</strong> If only the last two squares look identical, your display may be mapping both levels to the same peak brightness.</li>
 </ul>
 
-<h2>Where the glow shows up well</h2>
+<h2>How to compare two screens</h2>
 <ol>
-<li><strong>Recent iPhone and iPad Pro.</strong> Peak around 1,200 to 2,000 nits on small highlights. The strongest case.</li>
-<li><strong>MacBook Pro with Liquid Retina XDR.</strong> Up to 1,600 nits sustained on HDR content.</li>
-<li><strong>Modern Android OLED.</strong> Strong, and also the platform where gain map images work.</li>
-<li><strong>OLED TVs and monitors.</strong> Excellent, though rarely how anyone reads LinkedIn.</li>
-<li><strong>Windows laptops with a real HDR panel.</strong> Good, conditional on HDR being switched on in the OS.</li>
+<li>Open this test directly in the same browser on both displays.</li>
+<li>Keep the room lighting and window size similar. Put the entire window on one display at a time.</li>
+<li>Note the first patch that appears brighter than the white card on each screen. Then check whether the two brightest patches still look different.</li>
+<li>Change just one setting, such as HDR mode, and repeat the comparison.</li>
+
 </ol>
 
-<h2>A note on formats, since this page uses one of them</h2>
-<p>The patches here are PNGs with a cICP chunk. That works because this page is served directly to your browser and nothing re-encodes the file on the way. Upload the same PNG to LinkedIn and the glow dies, because LinkedIn re-encodes uploads to JPEG and the chunk does not survive. The route that does survive is a JPEG carrying a Rec.2100 PQ ICC profile, which is what Superwhite exports. The full survival matrix is in <a href="/linkedin-hdr-glow">LinkedIn HDR glow</a>.</p>
+<h2>Why an HDR image can lose its glow online</h2>
+<p>This test generates a PNG in the browser. A website that converts a file or strips its colour information can change the result. In <a href="/blog/linkedin-hdr-glow-patched">our September 2026 LinkedIn tests</a>, the uploaded logo lost its HDR effect. For your own website, <a href="/hdr-image-for-website">compare the original image with the version your site delivers</a> on the same display.</p>
 
 
 <h2>Frequently asked questions</h2>
 <h3>How do I know if my screen supports HDR?</h3>
-<p>Look at the patches above. On a display with luminance headroom the 1,600 and 4,000 nit patches read clearly brighter than the pure white card behind them. If every patch looks like the same flat grey, your screen is showing SDR. The table also reports what your browser itself claims via the CSS dynamic-range media query.</p>
+<p>Compare the 1,600 and 4,000 nit patches with the surrounding white card. If the patches look brighter, this browser and screen can show HDR highlights here. If they blend in, check your settings and try another browser before drawing conclusions about the panel.</p>
 <h3>Why does the 203 nit patch look the same as the white card?</h3>
-<p>Because it is meant to. ITU-R BT.2408 sets diffuse white at 203 nits, which is roughly the level your operating system paints ordinary interface white. That patch is the control: it shows the test is calibrated rather than just brightening everything.</p>
+<p>The 203 nit patch is a reference for diffuse white. On some setups it looks close to page white. Your operating system, brightness setting and browser can change the match.</p>
 <h3>My browser says HDR is supported but nothing looks brighter. Why?</h3>
-<p>Most often low power mode on a phone or laptop, which clamps peak brightness. On Windows it can also mean HDR is enabled but the browser is tone-mapping conservatively. A DisplayHDR 400 class monitor will also report support while only offering about one stop of headroom, which is real but subtle.</p>
+<p>Browser support is only one part of the test. Check the HDR mode for the active display, try the test while plugged in and compare the same page in another browser. Power saving and tone mapping can both reduce the difference.</p>
 <h3>Does this test upload anything?</h3>
-<p>No. The patches are generated in your browser with JavaScript and never leave your device. There is no account and nothing is stored.</p>
+<p>No. Your browser creates all five test images locally. You can run the test without choosing a file or signing in.</p>
 <h3>Will an HDR logo glow for everyone who sees my LinkedIn post?</h3>
-<p>No. Roughly half of a typical feed audience is on an HDR-capable screen with headroom available. Everyone else sees a completely normal image, which is why the design should still work without the glow.</p>
+<p>No. In our September 2026 tests, LinkedIn removed the HDR effect from uploaded logos. Use a design that still works in standard brightness and test the version viewers actually receive.</p>
 <h3>Why does the test use a PNG when Superwhite exports JPEG?</h3>
-<p>Different jobs. A PNG with a cICP chunk is the cleanest way to signal HDR for a page you serve yourself, like this one. It does not survive a platform re-encode. For LinkedIn the file has to be a JPEG carrying a Rec.2100 PQ ICC profile, because that is the only HDR signalling LinkedIn preserves.</p>
+<p>The test creates small PNG patches with colour information in a cICP chunk. Superwhite can export JPEGs with an embedded colour profile. Either format can lose the effect if a service changes the file or a viewer ignores the signal.</p>
 </article>
 
   <nav class="related" aria-label="Related reading">
     <h2>Keep reading</h2>
     <ul>
-    <li><a href="/linkedin-hdr-glow">LinkedIn HDR glow</a><span>Every LinkedIn surface, what survives and what does not.</span></li>
+    <li><a href="/blog/linkedin-hdr-glow-patched">What changed on LinkedIn</a><span>How to check what happened to an uploaded logo.</span></li>
     <li><a href="/hdr-logo-glow">HDR logo glow</a><span>What Superwhite does to the pixels, and why it matters.</span></li>
     <li><a href="/blog/how-it-works">How Superwhite works</a><span>PQ transfer functions, ICC splicing and display headroom.</span></li>
-    <li><a href="https://cooloops.com/guides/oled-visualizer/">Full-screen music visuals on an OLED display</a><span>Try moving highlights with Cooloops and check which scenes use HDR in your browser.</span></li>
-    <li><a href="/blog/hdr-glow-tools-compared">HDR glow tools compared</a><span>Price, format and LinkedIn survival for every tool in the category.</span></li>
+
+    <li><a href="/blog/hdr-glow-tools-compared">HDR glow tools compared</a><span>Compare image formats and workflows.</span></li>
     </ul>
   </nav>
   <footer>
@@ -342,10 +346,10 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   var levels=[203,600,1000,1600,4000];
   var row=document.getElementById('patchRow');
   var built=0;
-  levels.forEach(function(n){
+  levels.forEach(function(n,index){
     pqPng(pqCode(n),160,160).then(function(bytes){
       var url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
-      var d=document.createElement('div');d.className='patch';
+      var d=document.createElement('div');d.className='patch';d.style.order=String(index);
       var img=document.createElement('img');
       img.src=url;img.width=104;img.height=104;
       img.alt=n+' nit patch encoded as Rec.2100 PQ';
@@ -381,16 +385,16 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   var vp=document.getElementById('verdictP');
   if(high){
     v.className='verdict good';
-    vh.textContent='Your display has HDR headroom';
-    vp.textContent='Your browser reports luminance above the normal white point, so the patches below should read brighter than the white card they sit on. If they do, an HDR glow will be visible to you in the LinkedIn feed.';
+    vh.textContent='Your browser reports HDR support';
+    vp.textContent='Check whether the brightest squares stand out from the white background. How they look depends on the active screen and its settings.';
   }else if(vhigh||p3){
     v.className='verdict maybe';
-    vh.textContent='Probably not, but check the patches';
-    vp.textContent='Your browser does not report still-image headroom, though it does report some HDR or wide-gamut capability. On Windows this usually means HDR is switched off in the operating system. Judge by the patches below: if they look identical to the white card, you are seeing SDR.';
+    vh.textContent='Check the still image patches';
+    vp.textContent='Your browser reports wide colour or HDR video support. It does not report extra brightness for still images. Compare the squares with the white background to check.';
   }else{
     v.className='verdict none';
     vh.textContent='No HDR headroom detected';
-    vp.textContent='Your browser reports no luminance above normal white, so the patches below should all look like plain light grey or white. An HDR glow will render as an ordinary image for you. This is what roughly half of a LinkedIn audience sees.';
+    vp.textContent='Your browser reports standard brightness for still images. If you expect HDR, check the selected display and HDR setting, then repeat the test.';
   }
 })();
 </script>
