@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/v1/balance
+Disallow: /api/v1/results/
 
 Sitemap: https://superwhite.app/sitemap.xml
