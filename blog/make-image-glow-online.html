@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Make an Image Glow Online: Real HDR Light vs Glow Filters | Superwhite</title>
-<meta name="description" content="Two ways to make an image glow online: paint a halo with a filter, or embed an HDR profile so it emits real light on HDR screens. What AI, Canva, Photoshop and CSS can and cannot do, and how to add the real glow.">
+<title>Make an Image Glow Online – Try Halo &amp; HDR | Superwhite</title>
+<meta name="description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/blog/make-image-glow-online">
-<meta property="og:title" content="How to make an image glow online: real HDR light vs glow filters">
-<meta property="og:description" content="Two ways to make an image glow online: paint a halo with a filter, or embed an HDR profile so it emits real light on HDR screens. What AI, Canva, Photoshop and CSS can and cannot do, and how to add the real glow.">
+<meta property="og:title" content="Make an Image Glow Online | Compare Halo and HDR Glow">
+<meta property="og:description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
 <meta property="og:url" content="https://superwhite.app/blog/make-image-glow-online">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Superwhite">
 <meta property="article:published_time" content="2026-08-03">
-<meta property="article:modified_time" content="2026-08-03">
+<meta property="article:modified_time" content="2026-12-24">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to make an image glow online: real HDR light vs glow filters">
-<meta name="twitter:description" content="Two ways to make an image glow online: paint a halo with a filter, or embed an HDR profile so it emits real light on HDR screens. What AI, Canva, Photoshop and CSS can and cannot do, and how to add the real glow.">
+<meta name="twitter:title" content="Make an Image Glow Online | Compare Halo and HDR Glow">
+<meta name="twitter:description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
 <meta name="twitter:image" content="https://superwhite.app/og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -66,15 +66,30 @@ footer a{color:var(--dim)}
 .related a{color:var(--ink);text-decoration:none;font-weight:600;display:block}
 .related a:hover{color:var(--violet-hot)}
 .related span{display:block;color:var(--faint);font-size:14px;font-weight:400;line-height:1.5}
+.glow-lab{margin:22px 0 16px}
+.glow-grid{background:#121022;border-radius:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:36px 0 19px;color:white}
+.glow-grid>div{display:grid;justify-items:center;gap:26px;font-size:clamp(.875rem,2.4vw,1rem);line-height:1.35}
+.orb{display:block;width:clamp(34px,10vw,62px);aspect-ratio:1;border-radius:50%;background:#fff}
+.glow-grid .aura{box-shadow:0 0 15px 4px #c7baff,0 0 36px 7px #805bff}
+.glow-grid img{display:block;max-width:100%;height:auto;border-radius:50%}
+.glow-lab label{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600;margin:14px 0 8px}
+.glow-lab input{flex:1;min-width:100px;height:36px;accent-color:var(--accent);cursor:pointer}
+.glow-lab figcaption{color:var(--dim);font-size:.93rem}
+.guide-actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:2px 0 8px}
+.guide-actions .cta{margin:0;line-height:1.35}
+.guide-actions a:focus-visible,.glow-lab input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.byline,.related span{color:var(--dim)}
+.related a:hover{color:var(--accent)}
+@media(max-width:420px){.wrap{padding-inline:16px}.glow-grid .aura{box-shadow:0 0 9px 3px #c7baff,0 0 20px 4px #805bff}}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How to make an image glow online: real HDR light vs glow filters",
-  "description": "The two kinds of image glow, what AI generators, Canva, Photoshop and CSS can and cannot do, and how to add real HDR glow to an image in the browser.",
+  "headline": "How to make an image glow online",
+  "description": "Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.",
   "datePublished": "2026-08-03",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Person",
     "name": "Nimrod Yarkoni",
@@ -122,42 +137,34 @@ footer a{color:var(--dim)}
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I make an image glow online?",
+      "name": "How can I make a photo glow without uploading it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Drop the image into superwhite.app, set the brightness, and download the JPEG. It embeds an HDR color profile so the bright parts emit real extra light on HDR screens. It runs in the browser and nothing gets uploaded."
+        "text": "Open Superwhite, choose a JPEG or PNG and try the Standard preset. Your browser processes the image locally. The preview is free. Exporting the HDR JPEG requires a paid option."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the difference between a glow filter and an HDR glow?",
+      "name": "How do I get a soft glow around a logo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A glow filter paints a halo into the pixels and shows on every screen, like any edit. An HDR glow changes the file's color encoding so bright areas render above normal screen white on HDR displays, which looks like real emitted light and cannot be reproduced by editing pixels."
+        "text": "Duplicate the logo layer in an image editor. Put the copy behind the original, blur it and reduce its opacity until the edges look soft. Leave extra room around the logo so the halo fits inside the image."
       }
     },
     {
       "@type": "Question",
-      "name": "Can Canva or Photoshop make an image glow brighter than white?",
+      "name": "Why does my HDR image look flat after I upload it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Editors can only rearrange the brightness an image already has, up to normal screen white. Rendering above screen white requires an HDR color profile in the file, which standard editor exports do not include."
+        "text": "First compare the original file with the copy downloaded from the site on the same display. If the original glows and the copy looks flat, check whether the site converted the file or removed its HDR profile."
       }
     },
     {
       "@type": "Question",
-      "name": "Can AI image generators make a glowing image?",
+      "name": "Can I use a screenshot of the preview?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They can draw a glow effect, but their output is standard SDR, so it never renders brighter than screen white. Generate the image with AI, then add the real HDR glow with a tool like Superwhite."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does my glowing image look normal on some screens?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The HDR glow only renders on HDR-capable displays with HDR enabled and battery saver off. On other screens the same file looks like a normal image with slightly dimmer whites."
+        "text": "Use the exported file when you need the HDR effect. A screenshot can change the brightness range and the color information. For a painted halo, a standard PNG or JPEG works."
       }
     }
   ]
@@ -172,46 +179,56 @@ footer a{color:var(--dim)}
   </header>
   <article>
     <h1>How to make an image glow online</h1>
-    <p class="byline">PUBLISHED 3 AUGUST 2026 · BY NIMROD YARKONI</p>
+    <p class="byline">UPDATED 24 DECEMBER 2026 · BY NIMROD YARKONI</p>
+    <p>For a soft glow around a logo, blur a copy behind it. For a highlight that shines brighter than the white of the page, use HDR. Try the same white circle three ways below.</p>
+    <figure class="glow-lab">
+      <div class="glow-grid" role="img" aria-label="Three white circles on a dark background. The first is plain, the middle has a violet halo, and the last uses a PQ image for its center.">
+        <div><span class="orb"></span>Original</div>
+        <div><span class="orb aura" id="aura"></span>Soft halo</div>
+        <div><span class="orb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAABGNJQ1AJEAABTSMj/gAAACdJREFUeJztzTENAAAMA6D6V1VpVbFjCRggPRaBQCAQCAQCgUDwJRg+vQCI71O2GwAAAABJRU5ErkJggg==" width="62" height="62" alt=""></span>HDR</div>
+      </div>
+      <label id="haloControl" hidden style="display:none" for="haloSize">Halo size <input type="range" min="0" max="40" value="20" id="haloSize"></label>
+      <figcaption>Watch the edge of the middle circle and the center of the last one. The HDR circle uses a Rec.2100 PQ image. It may look the same as the original or dimmer on some displays. <a href="/hdr-white">Compare HDR white with ordinary white</a>.</figcaption>
+    </figure>
+    <script>
+    (() => {
+      const field = document.getElementById('haloSize');
+      const ring = document.getElementById('aura');
+      const update = () => {
+        const size = Number(field.value);
+        ring.style.boxShadow = size ? '0 0 '+size*.58+'px '+size*.14+'px #c7baff, 0 0 '+size*1.35+'px '+size*.18+'px #805bff' : 'none';
+      };
+      field.addEventListener('input',update);
+      update();
+      const controls = document.getElementById('haloControl');
+      controls.hidden = false;
+      controls.style.removeProperty('display');
+    })();
+    </script>
+    <div class="guide-actions"><a class="cta" href="/?from=glow-guide#demo">Try the HDR sample</a><a href="/?from=glow-guide#try">Preview my own image</a></div>
+    <p>Both previews are free. The slider changes the halo in this example. You can export an HDR JPEG with a paid plan.</p>
 
-    <p>There are two ways to make an image glow online, and they produce completely different results. A glow filter paints a halo effect into the pixels: it shows on every screen, survives screenshots, and looks like editing. An HDR glow embeds a color profile that makes the bright parts of the image emit real extra light on HDR screens: no halo, no visible editing, the image simply looks backlit. The second kind is what makes logos glow in the LinkedIn feed, and <a href="/">Superwhite</a> does it in your browser.</p>
+    <h2>Make a soft halo for a social post</h2>
+    <p>Start with light lettering on a dark background. In an editor with layers, duplicate the lettering, move the copy underneath and apply a Gaussian blur to that copy. For a 1,200-pixel square graphic, try a 20-pixel blur at 50% opacity. Zoom out to the size of a phone screen. If the letters run together, reduce the opacity.</p>
+    <p>Save a PNG for crisp text. The glow around each letter is part of the picture, so viewers can see it on a standard screen. This is the safer choice for LinkedIn posts. In our <a href="/blog/linkedin-hdr-glow-patched">September LinkedIn test</a>, the uploaded image lost its HDR profile.</p>
 
-    <p><strong>Try a quick test.</strong> <a href="/hdr-white">View HDR white beside ordinary white</a>. A glow filter softens the edges around a highlight. HDR can make the centre itself brighter than the page. If both patches look the same, check the display status before you edit your image.</p>
-    <h2>Which kind of glow do you want?</h2>
-    <p>If you want a decorative halo around an object, any glow filter will do: Canva has one, Photoshop has Outer Glow, CapCut and most photo apps have a bloom effect. Those are pixel effects. They are visible everywhere, including in print, and they read as a design choice.</p>
-    <p>If you want the image itself to be brighter than the screen around it, no filter can do that, because filters can only rearrange the brightness the image already has. Real glow needs the display's HDR headroom: the reserve brightness above normal white that only an HDR color profile can unlock. That is a property of the file's encoding, not of its pixels.</p>
-
-    <h2>Can AI make an image glow?</h2>
-    <p>Not this kind of glow. Image generators like Midjourney, DALL-E and Gemini can draw a glow effect into the pixels, which is the filter kind. They output standard SDR files, so nothing they produce renders brighter than screen white. The HDR glow lives in a Rec.2100 PQ color profile embedded in the JPEG, which generators and editors do not write. Generate your image with AI if you like, then run the file through Superwhite to add the real glow.</p>
-
-    <h2>What about CSS glow effects?</h2>
-    <p>CSS can add glow-like shadows and even trigger real HDR brightness on your own website with wide-gamut colors, but none of it travels: the moment the visual is uploaded to a platform as an image, the CSS is gone. For a glow that survives inside a social feed, the effect has to be inside the image file itself.</p>
-
-    <h2>How to make an image glow online</h2>
+    <h2>Make the white parts of a photo or logo glow in HDR</h2>
     <ol>
-      <li>Open <a href="/">superwhite.app</a> and drop in your image. High-contrast graphics work best: a white logo or wordmark on a colored background.</li>
-      <li>Set the peak brightness and the glow threshold so the bright parts glow and everything else stays normal. On an HDR screen the preview is live.</li>
-      <li>Download the JPEG. Post it to LinkedIn directly, without cropping or editing it in the composer, and the glow survives in the feed.</li>
+      <li><a href="/?from=glow-guide#try">Open the converter</a> and choose an original JPEG or PNG. A night photo with illuminated windows makes the effect easy to spot.</li>
+      <li>Start with <strong>Standard</strong>. It sets a 70% white threshold and a peak target of 1,000 nits. Actual brightness depends on your display.</li>
+      <li>Compare the original and the preview. If a pale wall brightens along with the windows, raise the white threshold. If the windows look too bright, lower the glow intensity.</li>
+      <li>Export the JPEG and keep the original file for comparison. Check the <a href="/hdr-image-for-website">image served by your website</a> on the same display.</li>
     </ol>
-    <p>Everything runs client-side and nothing gets uploaded. Sign in, exports from €2.99, unlimited up to 400px.</p>
-    <a class="cta" href="/">Make your image glow</a>
-
+    <p>Seeing no change? Run the <a href="/tools/hdr-display-test">HDR display test</a> and check the exported file with the <a href="/hdr-image-checker">HDR image checker</a>. A screen test and a file check answer different questions.</p>
     <h2>Frequently asked questions</h2>
-
-    <h3>How do I make an image glow online?</h3>
-    <p>Drop the image into superwhite.app, set the brightness, and download the JPEG. It embeds an HDR color profile so the bright parts emit real extra light on HDR screens. It runs in the browser and nothing gets uploaded.</p>
-
-    <h3>What is the difference between a glow filter and an HDR glow?</h3>
-    <p>A glow filter paints a halo into the pixels and shows on every screen, like any edit. An HDR glow changes the file's color encoding so bright areas render above normal screen white on HDR displays, which looks like real emitted light and cannot be reproduced by editing pixels.</p>
-
-    <h3>Can Canva or Photoshop make an image glow brighter than white?</h3>
-    <p>No. Editors can only rearrange the brightness an image already has, up to normal screen white. Rendering above screen white requires an HDR color profile in the file, which standard editor exports do not include.</p>
-
-    <h3>Can AI image generators make a glowing image?</h3>
-    <p>They can draw a glow effect, but their output is standard SDR, so it never renders brighter than screen white. Generate the image with AI, then add the real HDR glow with a tool like Superwhite.</p>
-
-    <h3>Why does my glowing image look normal on some screens?</h3>
-    <p>The HDR glow only renders on HDR-capable displays with HDR enabled and battery saver off. On other screens the same file looks like a normal image with slightly dimmer whites.</p>
+    <h3>How can I make a photo glow without uploading it?</h3>
+    <p>Open Superwhite, choose a JPEG or PNG and try the Standard preset. Your browser processes the image locally. The preview is free. Exporting the HDR JPEG requires a paid option.</p>
+    <h3>How do I get a soft glow around a logo?</h3>
+    <p>Duplicate the logo layer in an image editor. Put the copy behind the original, blur it and reduce its opacity until the edges look soft. Leave extra room around the logo so the halo fits inside the image.</p>
+    <h3>Why does my HDR image look flat after I upload it?</h3>
+    <p>First compare the original file with the copy downloaded from the site on the same display. If the original glows and the copy looks flat, check whether the site converted the file or removed its HDR profile.</p>
+    <h3>Can I use a screenshot of the preview?</h3>
+    <p>Use the exported file when you need the HDR effect. A screenshot can change the brightness range and the color information. For a painted halo, a standard PNG or JPEG works.</p>
   </article>
 
   <nav class="related" aria-label="Related reading">
