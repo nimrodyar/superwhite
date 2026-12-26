@@ -875,8 +875,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildDemo)
 let srcCanvas = null, renderTimer = null, currentURL = null, fileBase = 'image';
 const drop = $('drop'), fileInput = $('file'), studio = $('studio');
 const swPreviewSource = new URLSearchParams(location.search).get('from');
-const swPreviewFlow = ['hdr-white', 'hdr-jpeg'].includes(swPreviewSource);
-const swPreviewSurface = swPreviewSource === 'hdr-jpeg' ? 'hdr_jpeg_preview' : 'hdr_white_preview';
+// Match only published guide links. Keep attribution and saved drafts separate for each source.
+const swGuide = new Map([
+  ['hdr-white', 'hdr_white'], ['hdr-jpeg', 'hdr_jpeg'],
+  ['logo-guide', 'logo_guide'], ['logo-trend', 'logo_trend'],
+  ['glow-guide', 'glow_guide'], ['display-test', 'display_test']
+]).get(swPreviewSource);
+const swPreviewFlow = Boolean(swGuide);
+const swPreviewSurface = swGuide ? swGuide + '_preview' : 'direct';
 let swPreviewReady = false, swPreviewReported = false, swCheckoutStarted = false;
 let swImageVersion = 0, swRenderVersion = 0, swMeasuredVersion = -1, swUploadPending = false;
 
@@ -1327,7 +1333,7 @@ $('download').addEventListener('click', (e) => {
 });
 
 /* Preserve the original and settings locally across the export sign-in or checkout. */
-const swDraftSessionKey = swPreviewSource === 'hdr-jpeg' ? 'sw_hdr_jpeg_draft' : 'sw_hdr_white_draft';
+const swDraftSessionKey = 'sw_' + (swGuide || 'direct') + '_draft';
 let swDraftDB;
 const swDraftTTL = 24 * 60 * 60 * 1000;
 
@@ -1618,7 +1624,7 @@ $('previewRedeem').addEventListener('click', () => {
 });
 if (swPreviewFlow) {
   $('licenseInput').addEventListener('keydown', e => { if (e.key === 'Enter') swRedeem(); });
-  gtag('event', swPreviewSource === 'hdr-jpeg' ? 'hdr_jpeg_editor_entered' : 'hdr_white_editor_entered');
+  gtag('event', swGuide + '_editor_entered');
 }
 document.querySelectorAll('a[data-tier]').forEach(a => {
   const isPreview = a.id === 'previewCreator';
