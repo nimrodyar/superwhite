@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HDR Logo Glow Tool: Make Any Logo Glow in Real HDR | Superwhite</title>
-<meta name="description" content="Superwhite is the HDR logo glow tool behind the glowing Wiz, Taboola, Port and Lusha logos on LinkedIn. Real HDR, not a filter: near-white flattening, PQ dithering and 4:4:4 chroma so the glow looks lit, not dirty.">
+<meta name="description" content="Make a white logo glow on an HDR screen. Compare the original with an HDR preview, export a JPEG for your website and see why LinkedIn removes the effect.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/hdr-logo-glow">
 <meta property="og:title" content="HDR Logo Glow Tool: Make Any Logo Glow in Real HDR | Superwhite">
-<meta property="og:description" content="Superwhite is the HDR logo glow tool behind the glowing Wiz, Taboola, Port and Lusha logos on LinkedIn. Real HDR, not a filter: near-white flattening, PQ dithering and 4:4:4 chroma so the glow looks lit, not dirty.">
+<meta property="og:description" content="Make a white logo glow on an HDR screen. Compare the original with an HDR preview, export a JPEG for your website and see why LinkedIn removes the effect.">
 <meta property="og:url" content="https://superwhite.app/hdr-logo-glow">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -86,7 +86,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
  "applicationCategory": "MultimediaApplication",
  "operatingSystem": "Any (browser)",
  "url": "https://superwhite.app/hdr-logo-glow",
- "description": "Superwhite is the HDR logo glow tool behind the glowing Wiz, Taboola, Port and Lusha logos on LinkedIn. Real HDR, not a filter: near-white flattening, PQ dithering and 4:4:4 chroma so the glow looks lit, not dirty.",
+ "description": "Make a white logo glow on an HDR screen. Compare the original with an HDR preview, export a JPEG for your website and see why LinkedIn removes the effect.",
  "image": "https://superwhite.app/og.jpg",
  "offers": [
   {
@@ -94,14 +94,14 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Simple",
    "price": "3",
    "priceCurrency": "EUR",
-   "description": "One time. Unlimited HDR exports up to 400px, sized for LinkedIn logos and avatars."
+   "description": "One time. Unlimited HDR exports up to 400px, sized for website logos and avatars."
   },
   {
    "@type": "Offer",
    "name": "Creator",
    "price": "5",
    "priceCurrency": "EUR",
-   "description": "One time. Unlimited HDR exports up to 1400px, sized for LinkedIn posts and ads."
+   "description": "One time. Unlimited HDR exports up to 1400px, sized for website headers and hero images."
   },
   {
    "@type": "Offer",
@@ -164,7 +164,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Will the glow survive LinkedIn's compression?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, when uploaded directly as a JPEG. LinkedIn re-encodes at quality 90 but preserves the ICC profile, which is what carries the effect. Cropping or filtering in LinkedIn's composer, or re-saving in another editor, removes it."
+    "text": "No. LinkedIn removed the embedded HDR profile in our tests, even with a direct JPEG upload. A paid export cannot restore the effect on LinkedIn."
    }
   },
   {
@@ -172,7 +172,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Does Superwhite glow colours other than white?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Superwhite is built around the white and near-white case with a glow threshold you control, because that is what a logo on LinkedIn needs and it is where the quality problems live. Saturated colours have a hard brightness ceiling in Rec.2020 anyway, blue in particular, so colour glow is a much smaller effect."
+    "text": "Superwhite is built around the white and near-white case with a glow threshold you control, because small differences in near-white pixels can become visible in bright highlights. Saturated colours have a hard brightness ceiling in Rec.2020 anyway, blue in particular, so colour glow is a much smaller effect."
    }
   },
   {
@@ -188,7 +188,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
    "name": "Which brands have used Superwhite for their logo glow?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The Wiz logo that made the effect famous, and the Taboola, Port, Lusha, DoiT and Prime Security logos on LinkedIn. Each has a case study on the blog with the settings used."
+    "text": "The Wiz, Taboola, Port, Lusha, DoiT and Prime Security case studies show how the effect looked before LinkedIn changed its image processing in September 2026."
    }
   }
  ]
@@ -199,16 +199,17 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <div class="wrap">
 <header>
   <a class="logo" href="/">superwhite</a>
-  <a class="back" href="/#try">&larr; open the tool</a>
+  <a class="back" href="/?from=logo-guide#try">&larr; open the tool</a>
 </header>
 
 <article>
 <h1>HDR logo glow, done properly</h1>
-<p class="byline">superwhite.app &middot; HDR logo glow tool &middot; updated 7 September 2026</p>
+<p class="byline">superwhite.app &middot; HDR logo glow tool &middot; updated 26 December 2026</p>
 
 <div class="hero-cta">
-<p>Superwhite is the HDR logo glow tool that produced the glowing Wiz, Taboola, Port, Lusha, DoiT and Prime Security logos on LinkedIn. Upload a logo, export a real HDR JPEG, post it.</p>
-<a class="btn" href="/#try">Make my logo glow</a>
+<p>Want to see whether your screen can show a logo brighter than page white? <a href="/?from=logo-guide#demo">Compare the original and HDR sample</a> before uploading your own. On an SDR screen the preview is simulated.</p>
+<p>For a website, serve the original JPEG. LinkedIn now removes the HDR effect when it processes the image.</p>
+<a class="btn" href="/?from=logo-guide#try">Make my logo glow</a>
 <small>Runs in your browser, nothing is uploaded. Simple is &euro;3 one time for unlimited exports at 400px. Creator &euro;5 one time to 1400px. 4K export &euro;9 a month to 3840px.</small>
 </div>
 <h2>HDR logo glow, without the glow filter</h2>
@@ -237,11 +238,12 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <li><strong>Glow threshold.</strong> You choose which luminance counts as white, so the background and mid-tones of the logo stay exactly where they were.</li>
 <li><strong>White flattening ramp.</strong> Pixels in the 90 to 97 percent range are blended toward pure white before encoding. Without this, invisible JPEG noise in the near-whites is amplified by the boost and the mark looks grainy.</li>
 <li><strong>Dithering in PQ code space.</strong> At the top of the PQ curve adjacent 8-bit codes are far apart in nits, so smooth areas band. Floyd-Steinberg dithering hides that.</li>
-<li><strong>True 4:4:4 chroma at quality 97.</strong> Subsampled chroma smears coloured edges against a glowing white. Superwhite writes full chroma resolution so the edge stays crisp after LinkedIn's own re-encode.</li>
+<li><strong>True 4:4:4 chroma at quality 97.</strong> Subsampled chroma smears coloured edges against a glowing white. Superwhite writes full chroma resolution to keep the edges crisp in the exported JPEG.</li>
 </ul>
 
 <h2>Where an HDR logo glow works</h2>
-<p><strong>LinkedIn</strong> is the main target because LinkedIn strips almost all HDR metadata but keeps the ICC profile, on organic posts, company logos and paid Sponsored Content. <strong>Your own website</strong> works too, either with the same JPEG or with an HDR PNG. <strong>Meta platforms</strong> need a different format, a gain map JPEG, so the LinkedIn file will not glow on Instagram. <strong>Video</strong> does not carry the effect on LinkedIn at all, the transcoder rewrites the colour metadata to SDR. The full survival matrix is in <a href="/linkedin-hdr-glow">LinkedIn HDR glow</a>.</p>
+<p><strong>On your website</strong>, open the exported JPEG in a browser and compare it with the published logo on the same HDR screen. If only the original glows, check whether your image service resized it or converted it to another format. <a href="/hdr-image-for-website">Check the image your website serves</a>.</p>
+<p><strong>On LinkedIn</strong>, the logos that inspired this technique are historical examples. In September 2026 our tests found that LinkedIn removed the colour profile when it re-encoded the file. <a href="/blog/linkedin-hdr-glow-patched">See the test and how to repeat it</a>.</p>
 
 <h2>Pricing</h2>
 <p>Simple is &euro;3 one time and covers unlimited exports at 400px, suited to small website logos and avatars. Creator is &euro;5 one time up to 1400px for website headers and hero images. 4K export is &euro;9 a month up to 3840px and adds batch export and saved brand presets, built for agencies producing website and original-file assets across many clients. There are free tools in this category and we list every one of them in <a href="/blog/hdr-glow-tools-compared">the comparison</a>. The reason to pay is the output quality and the full-size tiers, not the tag.</p>
@@ -253,13 +255,13 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <h3>Which logos glow best?</h3>
 <p>White or light marks on a dark or saturated background, with hard edges. The effect is strongest when the glowing area is a minority of the frame. Off-white greys glow less, and soft gradients need a lower strength setting to avoid banding.</p>
 <h3>Will the glow survive LinkedIn's compression?</h3>
-<p>Yes, when uploaded directly as a JPEG. LinkedIn re-encodes at quality 90 but preserves the ICC profile, which is what carries the effect. Cropping or filtering in LinkedIn's composer, or re-saving in another editor, removes it.</p>
+<p>No. LinkedIn removed the embedded HDR profile in our tests, even with a direct JPEG upload. A paid export cannot restore the effect on LinkedIn.</p>
 <h3>Does Superwhite glow colours other than white?</h3>
-<p>Superwhite is built around the white and near-white case with a glow threshold you control, because that is what a logo on LinkedIn needs and it is where the quality problems live. Saturated colours have a hard brightness ceiling in Rec.2020 anyway, blue in particular, so colour glow is a much smaller effect.</p>
+<p>Superwhite is built around the white and near-white case with a glow threshold you control, because small differences in near-white pixels can become visible in bright highlights. Saturated colours have a hard brightness ceiling in Rec.2020 anyway, blue in particular, so colour glow is a much smaller effect.</p>
 <h3>Is Superwhite free?</h3>
 <p>No. Simple is 3 euro one time for unlimited 400px exports. Creator is 5 euro one time to 1400px. 4K export is 9 euro a month to 3840px with batch and presets.</p>
 <h3>Which brands have used Superwhite for their logo glow?</h3>
-<p>The Wiz logo that made the effect famous, and the Taboola, Port, Lusha, DoiT and Prime Security logos on LinkedIn. Each has a case study on the blog with the settings used.</p>
+<p>The Wiz, Taboola, Port, Lusha, DoiT and Prime Security case studies show how the effect looked before LinkedIn changed its image processing in September 2026.</p>
 </article>
 
   <nav class="related" aria-label="Related reading">
