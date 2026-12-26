@@ -86,6 +86,10 @@ button.drop{width:100%;font:inherit;color:inherit}
 h2{font:700 23px/1.2 'Inter Tight',sans-serif}
 main{padding-bottom:64px}
 #status{margin-top:16px}
+#budget select{font:inherit;border:1px solid var(--line);color:var(--ink);background:white;padding:6px 10px;border-radius:8px;margin:6px 0 0 8px}
+#budget output{display:block;color:var(--ink);margin:10px 0 14px;font-variant-numeric:tabular-nums}
+#budget a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+#budget .tip{font-size:.92rem;margin:10px 0 0}
 </style></head>
 <body><main class="wrap"><header><a class="logo" href="/">superwhite</a><a href="/tools/">Free tools</a></header>
 
@@ -96,6 +100,14 @@ main{padding-bottom:64px}
 <p id="status" role="status"></p>
 <section class="box" id="result" hidden><img id="thumb" alt="Preview of your file"><h2 id="signal"></h2>
 <p id="stats"></p><button class="btn primary" id="convert">Preview in Superwhite</button></section>
+<section class="box" id="budget" aria-labelledby="budget-title">
+<h2 id="budget-title">Will the image fit an upload limit?</h2>
+<p>Choose a file above to check its exact size. Until then, try a sample signature that went from 732,855 bytes to 19,725 bytes as a JPEG.</p>
+<label for="sizeLimit">Maximum file size</label><select id="sizeLimit"><option value="20">20 KB</option><option value="50">50 KB</option><option value="100">100 KB</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option></select>
+<output for="sizeLimit file" id="sizeCheck" aria-live="polite"></output>
+<a id="resizeLink" href="https://pressmypixels.com/resize-image-to-20kb?utm_source=superwhite.app&amp;utm_medium=referral&amp;utm_campaign=image_checker">Try the 20 KB example in PixelPress</a>
+<p class="tip">PixelPress opens separately. No image is transferred. Resize your original before HDR conversion because recompressing an HDR file can remove the effect.</p>
+</section>
 <section class="box"><h2>What does this check?</h2>
 <p>We look for PQ or HLG transfer labels in PNG and supported ICC profiles, plus gain map markers in JPEG. Missing metadata is inconclusive. A wide colour gamut alone doesn’t establish HDR.</p>
 <p>The brightness estimate uses a small browser preview on white. It can’t measure physical screen brightness or verify a gain map. For images already encoded in HDR, start your conversion from the original SDR file.</p>
@@ -146,10 +158,23 @@ function signal(b){
   return '';
 }
 let version=0,selected;
+function showBudget(file){
+  const n=Number($('sizeLimit').value);
+  if(![20,50,100,200,500,1000,2000].includes(n))return;
+  const kb=n<1000,limit=kb?n+' KB':(n/1000)+' MB';
+  const size=file?file.size:19725, diff=n*1000-size;
+  const bytes=v=>v.toLocaleString('en-US')+(v===1?' byte':' bytes');
+  $('sizeCheck').textContent=(file?'Your file':'Sample JPEG')+' · '+bytes(size)+' · '+(diff===0?'Exactly at the limit':bytes(Math.abs(diff))+(diff>0?' below the limit':' over the limit'));
+  const dest=kb?'resize-image-to-'+n+'kb':'compress-image-to-'+(n/1000)+'mb';
+  $('resizeLink').href='https://pressmypixels.com/'+dest+'?utm_source=superwhite.app&utm_medium=referral&utm_campaign=image_checker';
+  $('resizeLink').textContent=(!file&&n===20?'Try the 20 KB example':'Open the '+limit+' resizer')+' in PixelPress';
+}
+$('sizeLimit').addEventListener('change',()=>showBudget(selected));
+showBudget();
 async function inspect(file){
   if(!file)return;
   const id=++version;
-  selected=null;
+  selected=null;showBudget();
   $('result').hidden=true;$('status').textContent='Checking…';
   let url;
   try{
@@ -169,7 +194,7 @@ async function inspect(file){
     $('signal').textContent=label||'No recognised HDR signal found';
     $('stats').textContent=img.width+' × '+img.height+' px · '+(100*count/(c.width*c.height)).toFixed(1)+'% of the preview exceeds the standard 70% glow threshold in all three colour channels.';
     $('status').textContent=label?'HDR metadata found. Use an SDR original to avoid applying HDR twice.':'Checked the first 2 MB for HDR metadata.';
-    selected=file;$('result').hidden=false;
+    selected=file;showBudget(file);$('result').hidden=false;
   }catch{if(id===version)$('status').textContent='Could not read this file. Choose a valid JPEG, PNG or WebP up to 40 MB.'}
   finally{if(url)URL.revokeObjectURL(url)}
 }
