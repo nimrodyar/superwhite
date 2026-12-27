@@ -19,6 +19,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -205,7 +217,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </header>
 
 <article>
-<h1>HDR display test</h1>
+<h1>HDR test for your display</h1>
 <p class="byline">superwhite.app &middot; free tool &middot; updated 24 December 2026</p>
 
 <div class="hero-cta">
@@ -219,7 +231,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <p id="verdictP">Running the test.</p>
 </div>
 
-<h2>The live test</h2>
+<h2>Which patch looks brighter than the page?</h2>
 <p>Look at the white space around the patches, then compare it with the 1,600 and 4,000 nit squares. If either square looks brighter than the card, your browser and display are showing highlights above ordinary page white.</p>
 
 <div class="stage">
@@ -227,6 +239,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   <p class="stage-note">The labels are encoded signal levels. Your screen decides how brightly to show them. The 203 nit patch is a reference. This test cannot measure the peak brightness of your display.</p>
   <p class="stage-note" id="genfail" style="display:none;color:#a00">One or more patches could not load. Try a different browser before drawing a conclusion about this screen.</p>
 </div>
+<p>Move this window to another display or switch off battery saver and compare the same patches again. A visible change tells you which setup can show the extra brightness. <a href="/blog/how-it-works">See how an HDR image can look brighter than white</a>.</p>
 <h2>Try it with a real image</h2>
 <p><strong>If the patches look the same,</strong> <a href="/blog/make-image-glow-online">compare a soft glow with an HDR highlight</a>. Move the slider to see how a halo changes the area around a shape, even on a standard screen.</p>
 <p><strong>If the highlights stand out,</strong> <a href="/?from=display-test#demo">open the original and HDR sample</a>. Compare the bright details in both versions, then <a href="/?from=display-test#try">preview your own image</a>.</p>
