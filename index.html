@@ -25,6 +25,18 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -664,7 +676,7 @@ footer a:hover{color:var(--ink)}
   <footer>
     <span>Made by <a href="https://github.com/nimrodyar">Nimrod Yarkoni</a> in Amsterdam. Images stay on your device.</span>
     <span><a href="/hdr-image-for-website">HDR images for websites</a> · <a href="/hdr-email-image">HDR images for email</a></span>
-    <span><a href="/hdr-api">HDR API</a> · <a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR display test</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
+    <span><a href="/hdr-api">HDR API</a> · <a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR test for your screen</a> · <a href="/blog/how-it-works">How HDR white works</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
   </footer>
 </div>
 
@@ -939,7 +951,7 @@ function load(file, { reuse = false } = {}) {
       if (bb && studio.classList.contains('on')) { bb.classList.add('pulse'); setTimeout(() => bb.classList.remove('pulse'), 2600); }
       gtag('event', 'pro_upsell_shown', { trigger: 'second_image', surface: 'batch_button_pulse' });
     }
-    gtag('event', 'image_upload', { file_type: file.type || 'unknown' });
+    gtag('event', 'image_upload', { file_type: file.type || 'unknown', surface: swPreviewSurface });
   }
   // guard: warn when re-processing a superwhite output (double PQ = mushy result)
   (async () => {
@@ -1013,10 +1025,11 @@ async function exportHQ() {
     }
   }
   const a = document.createElement('a');
+  if (!hqCache.url && !currentURL) { swToast('Preview the image again to prepare your JPEG.'); return; }
   a.href = hqCache.url || currentURL;
   a.download = fileBase + '-superwhite-' + $('nits').value + 'nit.jpg';
   document.body.appendChild(a); a.click(); a.remove();
-  if (swPreviewFlow) swTrackPreviewDownload();
+  swRecordExport();
 }
 function paintFill(el){ el.style.setProperty('--fill', ((el.value-el.min)/(el.max-el.min)*100)+'%'); }
 let applyingPreset = false;
@@ -1082,6 +1095,7 @@ $('reset').addEventListener('click', () => {
   swBeginPreview();
   fileInput.value = '';
   $('postdl').hidden = true;
+  $('postdl').querySelector('.postdl-pro')?.remove();
   $('postdlMsg').textContent = '';
   window.scrollTo({top:0,behavior:'smooth'});
 });
@@ -1172,7 +1186,25 @@ const CAPTION_TEXT = "Made this with superwhite.app. Tool that makes the whites 
 function proUpsellPostDl(){
   const box = $('postdl');
   if (!box || box.querySelector('.postdl-pro')) return;
-  if ((+sessionStorage.getItem('sw_session_imgs') || 0) < 2) return;
+  if (!swPaid() || isPro()) return;
+  if ((+sessionStorage.getItem('sw_session_imgs') || 0) < 2) {
+    const offer = document.createElement('div');
+    offer.className = 'postdl-pro';
+    const note = document.createElement('b');
+    note.textContent = isBasic() ? 'Need a larger image? Creator exports up to 1400 px.' : 'For prints or larger displays, 4K exports up to 3840 px.';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn ghost';
+    more.textContent = 'Compare export sizes';
+    more.addEventListener('click', () => {
+      gtag('event', 'pro_upsell_click', { trigger: 'first_export', tier: swEnt.type });
+      openPaywall();
+    });
+    offer.append(note, more);
+    box.appendChild(offer);
+    gtag('event', 'pro_upsell_shown', { trigger: 'first_export', tier: swEnt.type, surface: 'post_download' });
+    return;
+  }
   const d = document.createElement('div');
   d.className = 'postdl-pro';
   d.innerHTML = '<b><span class="bp-tag">4K export</span> Doing several? Batch export runs them all at these exact settings, one zip.</b>'
@@ -1234,6 +1266,7 @@ function swMountAccount() {
   else { el.style.display = 'none'; }
 }
 function swSyncUI() {
+  if (isPro()) $('postdl')?.querySelector('.postdl-pro')?.remove();
   const dl = $('download');
   if (dl) {
     dl.textContent = swPreviewFlow && !swEntitled() ? 'Other export options' : ((swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download'));
@@ -1323,13 +1356,12 @@ $('download').addEventListener('click', (e) => {
   }
   if (!swPaid()) bumpDlCount();
   updateLimitNote();
-  showPostDl();
-  if (!swPreviewFlow) gtag('event', 'image_download', { peak_nits: +$('nits').value });
-  proUpsellPostDl();
+  // Count an export only once the JPEG is ready for the browser.
   if (window.SWJPEG && srcCanvas) {
     e.preventDefault();
     exportHQ();
-  } else if (swPreviewFlow && currentURL) swTrackPreviewDownload();
+  } else if (currentURL) swRecordExport();
+  else e.preventDefault();
 });
 
 /* Preserve the original and settings locally across the export sign-in or checkout. */
@@ -1412,9 +1444,11 @@ async function swRestoreDraft() {
   } catch (err) {}
 }
 
-function swTrackPreviewDownload() {
-  gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: swPreviewSurface });
-  swClearDraft();
+function swRecordExport() {
+  gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: swPreviewSurface, image_source: swLastFile ? 'upload' : 'demo' });
+  if (swPreviewFlow) swClearDraft();
+  showPostDl();
+  if (swLastFile) proUpsellPostDl();
 }
 const waitlistForm = $('waitlistForm');
 if (waitlistForm) {
