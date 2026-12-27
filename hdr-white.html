@@ -19,6 +19,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -155,8 +167,8 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 <p class="sw-note"><b>See no difference?</b> Your screen or browser is not giving this page any headroom. Run the <a href="/tools/hdr-display-test">HDR display test</a> to check what your browser reports, or open this page on a recent iPhone, MacBook Pro or OLED phone in Chrome or Safari.</p>
 
 <div class="hero-cta">
-<p>Make your own HDR white image. Drop a PNG or JPEG, pick a strength, download a JPEG whose whites render above the display's white point. Runs in your browser, nothing is uploaded.</p>
-<a class="btn" href="/?from=hdr-white#try">Make an HDR white image</a>
+<p>Choose a logo or photo. Compare its brightest areas with the original, then adjust the effect before you export.</p>
+<a class="btn" href="/?from=hdr-white#try">Preview your own image</a>
 <p>Prefer to try a sample first? <a href="/?from=hdr-white#demo">Open the original and HDR preview</a> without uploading a photo.</p>
 <small>Preview your image before signing in. Export up to 1400 px for &euro;5 one time.</small>
 </div>
