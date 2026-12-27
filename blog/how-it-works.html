@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How HDR White Makes Images Brighter Than White | Superwhite</title>
+<title>Why HDR Images Look Brighter Than White | Superwhite</title>
 <meta name="description" content="Compare HDR white with ordinary white on your screen. Learn how display headroom, image profiles and the site you use affect which highlights glow.">
 <link rel="canonical" href="https://superwhite.app/blog/how-it-works">
 <meta property="og:title" content="How images can render brighter than your screen's white">
@@ -52,6 +52,18 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 .related span{display:block;color:var(--faint);font-size:14px;font-weight:400;line-height:1.5}
 </style>
 <!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -110,6 +122,8 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 <h1>How an image can render brighter than your screen's white</h1>
 <p class="byline">superwhite.app · technical notes · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
 
+<p>A white logo can look brighter than the white page behind it. The page uses ordinary white as a reference. An HDR image can ask a compatible display to put more light into just the highlights.</p>
+<div class="callout"><p><strong>Try it first.</strong> Run the <a href="/tools/hdr-display-test#patchRow">five-patch HDR test</a>. Compare the two brightest squares with the white card around them. If they match, the technical details below explain what can limit the effect.</p></div>
 <nav class="use-guides" aria-label="Website and email HDR guides">
   <h2>Use HDR on a surface you control</h2>
   <p>The original HDR JPEG can still glow on compatible displays when your website or email delivery preserves the file. Choose a guide to test your setup.</p>
