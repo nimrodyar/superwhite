@@ -106,7 +106,8 @@ main{padding-bottom:64px}
 <label for="sizeLimit">Maximum file size</label><select id="sizeLimit"><option value="20">20 KB</option><option value="50">50 KB</option><option value="100">100 KB</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option></select>
 <output for="sizeLimit file" id="sizeCheck" aria-live="polite"></output>
 <a id="resizeLink" href="https://pressmypixels.com/resize-image-to-20kb?utm_source=superwhite.app&amp;utm_medium=referral&amp;utm_campaign=image_checker">Try the 20 KB example in PixelPress</a>
-<p class="tip">PixelPress opens separately. No image is transferred. Resize your original before HDR conversion because recompressing an HDR file can remove the effect.</p>
+<p class="tip">Does your form also specify dimensions or a format? <a href="https://pressmypixels.com/?utm_source=superwhite.app&amp;utm_medium=referral&amp;utm_campaign=upload_requirements#fit">Paste the upload requirements into PixelPress</a> to check all three together.</p>
+<p class="tip">Choose the original image again in PixelPress. Resize it before HDR conversion, since recompressing an HDR file can remove the effect.</p>
 </section>
 <section class="box"><h2>What does this check?</h2>
 <p>We look for PQ or HLG transfer labels in PNG and supported ICC profiles, plus gain map markers in JPEG. Missing metadata is inconclusive. A wide colour gamut alone doesn’t establish HDR.</p>
