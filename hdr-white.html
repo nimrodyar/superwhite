@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HDR White: Make a White Image Brighter Than White | Superwhite</title>
-<meta name="description" content="HDR white is white rendered above your screen's normal white point. See a live HDR white swatch next to ordinary white, then make your own HDR white image or logo in the browser. Real Rec.2100 PQ, not a filter.">
+<meta name="description" content="Compare HDR white and ordinary white on your screen. Try a sample, preview your own logo or photo for free, then choose an HDR JPEG export size.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/hdr-white">
 <meta property="og:title" content="HDR White: Make a White Image Brighter Than White | Superwhite">
-<meta property="og:description" content="HDR white is white rendered above your screen's normal white point. See a live HDR white swatch next to ordinary white, then make your own HDR white image or logo in the browser.">
+<meta property="og:description" content="Compare HDR white and ordinary white on your screen. Try a sample, preview your own logo or photo for free, then choose an HDR JPEG export size.">
 <meta property="og:url" content="https://superwhite.app/hdr-white">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -69,7 +69,7 @@ td strong{color:var(--ink)}
 .hero-cta{margin:26px 0 34px;background:var(--surface);border:1px solid var(--violet);border-radius:14px;padding:24px 26px}
 .hero-cta p{margin:0 0 14px;color:var(--ink)}
 .hero-cta a.btn{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font:600 15px 'Inter',sans-serif;padding:13px 26px;border-radius:99px}
-.hero-cta small{display:block;margin-top:12px;color:var(--faint);font-size:13px}
+.hero-cta p.own{margin:14px 0 0}.hero-cta a.btn{max-width:100%;text-align:center;line-height:1.4}.hero-cta small{display:block;margin-top:12px;color:var(--faint);font-size:13px}
 .cta{margin-top:50px;background:var(--surface);border:1px solid var(--violet);border-radius:14px;padding:28px;text-align:center}
 .cta a{display:inline-block;margin-top:14px;background:var(--violet);color:#fff;text-decoration:none;
 font:600 15px 'Inter',sans-serif;padding:13px 26px;border-radius:99px}
@@ -109,7 +109,7 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
  "applicationCategory": "MultimediaApplication",
  "operatingSystem": "Any (browser)",
  "url": "https://superwhite.app/hdr-white",
- "description": "Make an HDR white image or logo in the browser: a white that renders above the display's normal white point on HDR screens. Real Rec.2100 PQ encoding with near-white flattening, PQ dithering and 4:4:4 chroma.",
+ "description": "Compare HDR white and ordinary white on your screen. Try a sample, preview your own logo or photo for free, then choose an HDR JPEG export size.",
  "image": "https://superwhite.app/og.jpg",
  "offers": [
   {"@type": "Offer", "name": "Simple", "price": "3", "priceCurrency": "EUR", "description": "One time. Unlimited HDR exports up to 400px."},
@@ -134,13 +134,13 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
  "@type": "FAQPage",
  "mainEntity": [
   {"@type": "Question", "name": "What is HDR white?",
-   "acceptedAnswer": {"@type": "Answer", "text": "HDR white is white encoded as an absolute luminance above the display's interface white, whose actual brightness varies by screen and settings. An HDR display spends its extra headroom on those pixels, so they render visibly brighter than the white of the page or app around them. On SDR displays there is no extra HDR brightness; colour and tone mapping can vary."}},
+   "acceptedAnswer": {"@type": "Answer", "text": "HDR white is a highlight above ordinary page white. How much brighter it looks depends on your display, its settings and the way your browser renders the image."}},
   {"@type": "Question", "name": "Why does the HDR white swatch look the same as the normal white on my screen?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Your display or browser is not giving the page any luminance headroom. Common causes: an SDR monitor, HDR switched off in the operating system, low battery or low power mode on a laptop or phone, or a browser that does not support the CSS rec2100-pq colour space. Recent MacBook Pro, iPhone, iPad Pro and many OLED Android phones show it in Chrome and Safari."}},
+   "acceptedAnswer": {"@type": "Answer", "text": "Your browser may draw both CSS patches alike even if it can show HDR images. Try the five-image HDR display test. Check that HDR is enabled and compare again with power saving off."}},
   {"@type": "Question", "name": "How do I make an HDR white image?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Open Superwhite, drop a PNG or JPEG, choose a glow strength and download. The white and near-white pixels are re-encoded with the PQ transfer function and the file is tagged with a Rec.2100 PQ ICC profile. Everything runs in the browser and nothing is uploaded."}},
+   "acceptedAnswer": {"@type": "Answer", "text": "Choose a JPEG or PNG with bright details. Start with Standard, compare the preview with the original and raise the white threshold if too much of the image brightens. Choose a paid export size to download an HDR JPEG."}},
   {"@type": "Question", "name": "Where does an HDR white image actually glow?",
-   "acceptedAnswer": {"@type": "Answer", "text": "On surfaces that serve your file unchanged: your own website, HTML email, direct downloads, slide decks that embed the original file, and most places that preserve the ICC profile. LinkedIn stripped the profile in September 2026 so it no longer glows there. Instagram and Facebook need a gain map JPEG instead."}},
+   "acceptedAnswer": {"@type": "Answer", "text": "You need an HDR-capable display, a compatible viewer and an image that still carries the correct HDR information. Check the original file and the copy served by your website on the same screen."}},
   {"@type": "Question", "name": "Is an HDR white image the same as a brighter or bloomed white?",
    "acceptedAnswer": {"@type": "Answer", "text": "No. A brightness or bloom filter changes pixel values but they are still capped at the display's SDR white. HDR white changes how the pixel values are interpreted, so the display can render them above that cap. Nothing is painted around the shape."}}
  ]
@@ -155,27 +155,27 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 </header>
 
 <article>
-<h1>HDR white: a white brighter than your screen's white</h1>
-<p class="byline">superwhite.app &middot; HDR white image tool &middot; updated 17 November 2026</p>
+<h1>HDR white on your screen</h1>
+<p class="byline">superwhite.app &middot; HDR white image tool &middot; updated 28 December 2026</p>
 
-<p>Every screen has a white it calls 100 percent. HDR white sits above it. The two patches below are both "white". On a compatible HDR display, the right CSS patch can use brightness above ordinary white. Its visible brightness depends on your screen and settings. If your display or browser does not support this demonstration, the patches may look identical. Test exported JPEGs separately: CSS colours and embedded image profiles use different rendering paths.</p>
+<p>HDR white is a highlight that can look brighter than the white of an ordinary web page. Compare the patches below. On a compatible screen, the HDR patch can stand out even though both patches look white.</p>
 
 <div class="swatch" aria-label="Live comparison of ordinary white and HDR white">
   <div class="sw-sdr">Normal white (SDR)</div>
   <div class="sw-hdr">HDR white</div>
 </div>
-<p class="sw-note"><b>See no difference?</b> Your screen or browser is not giving this page any headroom. Run the <a href="/tools/hdr-display-test">HDR display test</a> to check what your browser reports, or open this page on a recent iPhone, MacBook Pro or OLED phone in Chrome or Safari.</p>
+<p class="sw-note"><b>Do the patches look the same?</b> This comparison uses CSS. A browser can show HDR images even when it draws both patches alike. <a href="/tools/hdr-display-test">Check the five HDR test images</a> before ruling out your screen.</p>
 
 <div class="hero-cta">
-<p>Choose a logo or photo. Compare its brightest areas with the original, then adjust the effect before you export.</p>
-<a class="btn" href="/?from=hdr-white#try">Preview your own image</a>
-<p>Prefer to try a sample first? <a href="/?from=hdr-white#demo">Open the original and HDR preview</a> without uploading a photo.</p>
-<small>Preview your image before signing in. Export up to 1400 px for &euro;5 one time.</small>
+<p><strong>Try the sample logo.</strong> Compare the white letters on the purple background in the original and the HDR version. Then try a logo or photo of your own.</p>
+<a class="btn" href="/?from=hdr-white#demo">Compare the logo in SDR and HDR</a>
+<p class="own"><a href="/?from=hdr-white#try">Preview my own image</a></p>
+<small>Previews are free. Pay once for unlimited exports. Simple covers logos up to 400 px for &euro;3. Creator covers images up to 1,400 px for &euro;5.</small>
 </div>
 
-<h2>What HDR white actually is</h2>
-<p>An ordinary image stores white as the maximum code value, 255, and leaves it to the display to decide how bright that is. Actual interface-white brightness varies with the system and display settings; 203 nits is a reference used in this tool's encoding, not a measurement of every screen. An HDR white image stores the same pixels with the <strong>PQ transfer function</strong> from SMPTE ST 2084, which maps code values to absolute luminance up to 10,000 nits, and tags the file with a <strong>Rec.2100 PQ colour profile</strong> so the browser or OS knows to read it that way. An HDR display then spends its extra headroom on those pixels. The visible result depends on the display's available headroom; the encoded luminance target does not guarantee a measured brightness.</p>
-<p>Nothing is added to the artwork. No halo, no blur, no bright pixels painted around the shape. The white you already have is simply allowed to be brighter than the white of everything else on screen.</p>
+<h2>Why can white look brighter than #FFFFFF?</h2>
+<p>In an 8-bit image, #FFFFFF means red, green and blue are all at their maximum value of 255. The display decides how bright that white looks. HDR can use some of the screen&rsquo;s remaining brightness for highlights.</p>
+<p>Superwhite encodes those highlights using the PQ transfer function (SMPTE ST 2084) and tags the JPEG with a Rec.2100 PQ colour profile. It uses 203 nits as its reference for ordinary white. The brightness you see depends on the available headroom of your display. The white lettering keeps its sharp edge because the tool adds no blur or halo.</p>
 
 <h2>HDR white vs ordinary white</h2>
 <div class="tablewrap">
@@ -183,8 +183,8 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 <thead><tr><th></th><th>Ordinary white</th><th>HDR white</th></tr></thead>
 <tbody>
 <tr><td><strong>Pixel value</strong></td><td>255, 255, 255</td><td>Any value, interpreted as absolute nits</td></tr>
-<tr><td><strong>Brightness on screen</strong></td><td>Rendered at the current interface-white level</td><td>Up to the panel's headroom, 600 to 1,600 nits on consumer HDR screens</td></tr>
-<tr><td><strong>On an SDR screen</strong></td><td>White</td><td>No extra HDR brightness; colour and tone mapping can vary</td></tr>
+<tr><td><strong>Brightness on screen</strong></td><td>Rendered at the current interface-white level</td><td>Limited by the display and viewing conditions</td></tr>
+<tr><td><strong>On an SDR screen</strong></td><td>White</td><td>No extra HDR brightness. Colours can vary with tone mapping.</td></tr>
 <tr><td><strong>File type</strong></td><td>Any</td><td>JPEG or PNG with a Rec.2100 PQ profile or cICP tag</td></tr>
 <tr><td><strong>Survives re-encoding?</strong></td><td>Yes</td><td>Only if the new pixels and metadata still describe a valid HDR image</td></tr>
 </tbody>
@@ -193,29 +193,20 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 
 <h2>How to make an HDR white image</h2>
 <ol>
-<li><strong>Start with real white.</strong> The effect keys on luminance. Pure white and near-white pixels glow; mid-greys and colours stay where they are. White marks on dark or saturated backgrounds look best.</li>
-<li><strong>Drop it into <a href="/?from=hdr-white#try">Superwhite</a>.</strong> Choose Subtle, Standard or Max. Standard targets 1,000 nits with the glow starting at 70 percent white; the advanced controls expose both numbers.</li>
+<li><strong>Choose a high-contrast image.</strong> Try white lettering on a dark background so you can easily spot the change.</li>
+<li><strong>Drop it into <a href="/?from=hdr-white#try">Superwhite</a>.</strong> Choose Subtle, Standard or Max. Standard targets 1,000 nits and starts at 70 percent white. You can adjust both values in the advanced controls.</li>
 <li><strong>Download the HDR JPEG.</strong> Superwhite flattens near-white JPEG noise before encoding, dithers in PQ code space so smooth areas do not band, and writes 4:4:4 chroma at quality 97 so coloured edges stay crisp against the glowing white.</li>
 <li><strong>Serve the file as is.</strong> Any step that re-saves it through an SDR editor or strips metadata removes the effect.</li>
 </ol>
 
-<h2>Where an HDR white image glows</h2>
-<div class="grid">
-<div><h3>Works</h3><ul>
-<li>Your own website, as a plain img tag</li>
-<li>HTML email in Apple Mail and iOS Mail</li>
-<li>Direct downloads and file sharing</li>
-<li>Keynote decks when the original file is embedded</li>
-<li>Any CMS or CDN that does not re-encode images</li>
-</ul></div>
-<div><h3>Does not work</h3><ul>
-<li>LinkedIn, since September 2026 (profile stripped on upload)</li>
-<li>Instagram and Facebook, which need a gain map JPEG</li>
-<li>Any pipeline that converts to WebP or AVIF without carrying the profile</li>
-<li>Screens with HDR off, in low power mode, or without headroom</li>
-</ul></div>
-</div>
-<p>The browser side is simple: Chrome, Edge and Safari honour the Rec.2100 PQ profile on a JPEG. Firefox does not. The <a href="/blog/linkedin-hdr-glow-patched">September 2026 LinkedIn change</a> is documented separately, with what still works there.</p>
+<h2>Will an HDR white image still glow after upload?</h2>
+<p>Check the copy your audience receives. A website can resize your JPEG or change its colour profile when you upload it. Your original and the published copy may look different on the same display.</p>
+<ol>
+<li>Open the exported JPEG on the screen you used for the preview.</li>
+<li>Save the image served by the published page. Use the actual image file. A screenshot measures a different step.</li>
+<li><a href="/hdr-image-checker">Check both files for HDR metadata</a>. If only the original retains its profile, try serving that file directly and compare again.</li>
+</ol>
+<p>For a social post, see our <a href="/blog/linkedin-hdr-glow-patched">LinkedIn upload test</a>. If the platform removes the effect, a <a href="/blog/make-image-glow-online">soft halo around the lettering</a> can still show up on a standard screen.</p>
 
 <h2>Choose a guide for your project</h2><ul><li><a href="/hdr-image-for-website">HDR images for your website</a></li><li><a href="/hdr-email-image">HDR images for email</a></li><li><a href="/brighter-than-white">Brighter than white explained</a></li><li><a href="/hdr-jpeg">Convert JPG or PNG to HDR JPEG</a></li></ul>
 <h2>Common uses</h2>
@@ -228,20 +219,20 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 
 <h2>Frequently asked questions</h2>
 <h3>What is HDR white?</h3>
-<p>HDR white is white encoded as an absolute luminance above the display's interface white, whose actual brightness varies by screen and settings. An HDR display spends its extra headroom on those pixels, so they render visibly brighter than the white of the page or app around them. On SDR displays there is no extra HDR brightness; colour and tone mapping can vary.</p>
+<p>HDR white is a highlight above ordinary page white. How much brighter it looks depends on your display, its settings and the way your browser renders the image.</p>
 <h3>Why does the HDR white swatch look the same as the normal white on my screen?</h3>
-<p>Your display or browser is not giving the page any luminance headroom. Common causes: an SDR monitor, HDR switched off in the operating system, low battery or low power mode on a laptop or phone, or a browser that does not support the CSS rec2100-pq colour space. Recent MacBook Pro, iPhone, iPad Pro and many OLED Android phones show it in Chrome and Safari.</p>
+<p>Your browser may draw both CSS patches alike even if it can show HDR images. Try the five-image HDR display test. Check that HDR is enabled and compare again with power saving off.</p>
 <h3>How do I make an HDR white image?</h3>
-<p>Open Superwhite, drop a PNG or JPEG, choose a glow strength and download. The white and near-white pixels are re-encoded with the PQ transfer function and the file is tagged with a Rec.2100 PQ ICC profile. Everything runs in the browser and nothing is uploaded.</p>
+<p>Choose a JPEG or PNG with bright details. Start with Standard, compare the preview with the original and raise the white threshold if too much of the image brightens. Choose a paid export size to download an HDR JPEG.</p>
 <h3>Where does an HDR white image actually glow?</h3>
-<p>On surfaces that serve your file unchanged: your own website, HTML email, direct downloads, slide decks that embed the original file, and most places that preserve the ICC profile. LinkedIn stripped the profile in September 2026 so it no longer glows there. Instagram and Facebook need a gain map JPEG instead.</p>
+<p>You need an HDR-capable display, a compatible viewer and an image that still carries the correct HDR information. Check the original file and the copy served by your website on the same screen.</p>
 <h3>Is an HDR white image the same as a brighter or bloomed white?</h3>
 <p>No. A brightness or bloom filter changes pixel values but they are still capped at the display's SDR white. HDR white changes how the pixel values are interpreted, so the display can render them above that cap. Nothing is painted around the shape.</p>
 
 <div class="cta">
 <strong>Make an HDR white image now</strong>
-<p style="margin:8px 0 0">Browser only. Nothing leaves your device.</p>
-<a href="/?from=hdr-white#try">Open Superwhite</a>
+<p style="margin:8px 0 0">Choose a JPG or PNG and check the highlights before you pay for an export.</p>
+<a href="/?from=hdr-white#try">Preview my image</a>
 </div>
 </article>
 
