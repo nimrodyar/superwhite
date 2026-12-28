@@ -1,8 +1,33 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free HDR Image Checker for JPEG, PNG and WebP | Superwhite</title>
-<meta name="description" content="Check HDR metadata, image dimensions and bright areas in your browser. No sign-in or upload required.">
+<title>Is My Image HDR? Free JPEG, PNG &amp; WebP Checker</title>
+<!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HE8J29XL52');
+</script>
+
+<meta name="twitter:description" content="Check for PQ, HLG and gain map metadata in a JPEG, PNG or WebP. Compare an original and a published copy to see which HDR signals survived.">
+<meta name="twitter:title" content="Is My Image HDR? Free JPEG, PNG &amp; WebP Checker">
+<meta property="og:description" content="Check for PQ, HLG and gain map metadata in a JPEG, PNG or WebP. Compare an original and a published copy to see which HDR signals survived.">
+<meta property="og:title" content="Is My Image HDR? Free JPEG, PNG &amp; WebP Checker">
+<meta name="description" content="Check for PQ, HLG and gain map metadata in a JPEG, PNG or WebP. Compare an original and a published copy to see which HDR signals survived.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://superwhite.app/hdr-image-checker">
 <link rel="icon" href="/favicon.png">
@@ -90,16 +115,43 @@ main{padding-bottom:64px}
 #budget output{display:block;color:var(--ink);margin:10px 0 14px;font-variant-numeric:tabular-nums}
 #budget a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 #budget .tip{font-size:.92rem;margin:10px 0 0}
-</style></head>
+</style><meta property="og:url" content="https://superwhite.app/hdr-image-checker">
+<meta property="og:image" content="https://superwhite.app/og.jpg">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Superwhite HDR Image Checker",
+  "url": "https://superwhite.app/hdr-image-checker",
+  "operatingSystem": "Any",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "description": "Check for PQ, HLG and gain map metadata in a JPEG, PNG or WebP. Compare an original and a published copy to see which HDR signals survived."
+}
+</script>
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
+</head>
 <body><main class="wrap"><header><a class="logo" href="/">superwhite</a><a href="/tools/">Free tools</a></header>
 
-<section class="hero"><p class="kicker">Free HDR image checker</p><h1>Is your image HDR?</h1>
-<p class="sub">Check the file for HDR signals and see how much of the image could glow. Your image stays in this browser.</p></section>
+<section class="hero"><p class="kicker">Free HDR image checker</p><h1>Is my image HDR?</h1>
+<p class="sub">Check a JPEG, PNG or WebP for PQ, HLG or gain map metadata. Then compare a saved website or LinkedIn copy with the original. Files stay in this browser.</p></section>
 <button class="drop" id="drop"><span class="big">Drop an image or choose a file</span><br><span class="small">JPEG, PNG or WebP · up to 40 MB</span></button>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
 <p id="status" role="status"></p>
+<p class="tip">Have a Radiance .hdr file? This checker reads still image metadata. For a 3D environment map, use a Radiance viewer.</p>
 <section class="box" id="result" hidden><img id="thumb" alt="Preview of your file"><h2 id="signal"></h2>
-<p id="stats"></p><button class="btn primary" id="convert">Preview in Superwhite</button></section>
+<p id="stats"></p><button class="btn primary" id="convert">Preview this image in HDR</button><p><a id="swDisplayLink" href="/tools/hdr-display-test">Check the screen showing this file</a></p></section>
+<section class="sw-box" id="swComparison" hidden>
+<h2>Did the HDR signal survive?</h2>
+<p>Use the original above. Save the image from the published page, then choose that copy here. Screenshots cannot tell you which metadata survived.</p>
+<div class="sw-actions"><button type="button" class="sw-btn" id="compareFile">Check a second file</button><input hidden type="file" accept="image/jpeg,image/png,image/webp" id="swCopy"></div>
+<output id="swCopyOutput" aria-live="polite"></output></section>
 <section class="box" id="budget" aria-labelledby="budget-title">
 <h2 id="budget-title">Will the image fit an upload limit?</h2>
 <p>Choose a file above to check its exact size. Until then, try a sample signature that went from 732,855 bytes to 19,725 bytes as a JPEG.</p>
@@ -181,7 +233,7 @@ showBudget();
 async function inspect(file){
   if(!file)return;
   const id=++version;
-  selected=null;showBudget();
+  selected=null;showBudget();$('swComparison').hidden=true;$('swCopyOutput').textContent='';
   $('result').hidden=true;$('status').textContent='Checking…';
   let url;
   try{
@@ -202,9 +254,29 @@ async function inspect(file){
     $('stats').textContent=img.width+' × '+img.height+' px · '+(100*count/(c.width*c.height)).toFixed(1)+'% of the preview exceeds the standard 70% glow threshold in all three colour channels.';
     $('status').textContent=label?'HDR metadata found. Use an SDR original to avoid applying HDR twice.':'Checked the first 2 MB for HDR metadata.';
     selected=file;showBudget(file);$('result').hidden=false;
+    $('convert').hidden=!!label;
+    $('swComparison').hidden=false;
+    gtag('event','hdr_file_checked',{signal:label?'detected':'unknown'});
+    let comparison=0;
+    $('swCopy').onchange=async e=>{
+      const copy=e.target.files[0];e.target.value='';
+      if(!copy)return;
+      const serial=++comparison;
+      try{
+        if(copy.size>40000000)throw Error();
+        const second=signal(new Uint8Array(await copy.slice(0,2097152).arrayBuffer()));
+        if(id!==version||comparison!==serial)return;
+        const note=label&&!second?'Only the original has a recognised signal. Check whether resizing or recompression stripped the metadata.':
+          !label&&!second?'Neither scan identified an HDR signal. A missing label is inconclusive.':
+          label===second?'The same signal is present in both files. Check the images on the same display next.':'The signals differ. Check the source file and the format served by the site.';
+        $('swCopyOutput').textContent='Original · '+(label||'no recognised signal')+'. Copy · '+(second||'no recognised signal')+'. '+note;
+        gtag('event','hdr_files_compared');
+      }catch{if(id===version&&comparison===serial)$('swCopyOutput').textContent='Choose a JPEG, PNG or WebP up to 40 MB.'}
+    };
   }catch{if(id===version)$('status').textContent='Could not read this file. Choose a valid JPEG, PNG or WebP up to 40 MB.'}
   finally{if(url)URL.revokeObjectURL(url)}
 }
+$('compareFile').onclick=()=>$('swCopy').click();
 $('drop').onclick=()=>$('file').click();
 $('file').onchange=e=>{inspect(e.target.files[0]);e.target.value=''};
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
@@ -213,7 +285,7 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');inspe
 $('convert').onclick=()=>{
   const file=selected;
   if(!file)return;
-  const editor=window.open('/?from=checker#try','_blank');
+  const editor=window.open('/?from=checker'+(window['ga-disable-G-HE8J29XL52']?'&sw_qa=1':'')+'#try','_blank');
   if(!editor){$('status').textContent='Allow pop-ups or open the converter below and choose the same file.';return}
   function ready(e){
     if(e.origin!==location.origin||e.source!==editor||e.data!=='sw-checker-ready')return;
