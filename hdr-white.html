@@ -130,20 +130,66 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 </script>
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {"@type": "Question", "name": "What is HDR white?",
-   "acceptedAnswer": {"@type": "Answer", "text": "HDR white is a highlight above ordinary page white. How much brighter it looks depends on your display, its settings and the way your browser renders the image."}},
-  {"@type": "Question", "name": "Why does the HDR white swatch look the same as the normal white on my screen?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Your browser may draw both CSS patches alike even if it can show HDR images. Try the five-image HDR display test. Check that HDR is enabled and compare again with power saving off."}},
-  {"@type": "Question", "name": "How do I make an HDR white image?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Choose a JPEG or PNG with bright details. Start with Standard, compare the preview with the original and raise the white threshold if too much of the image brightens. Choose a paid export size to download an HDR JPEG."}},
-  {"@type": "Question", "name": "Where does an HDR white image actually glow?",
-   "acceptedAnswer": {"@type": "Answer", "text": "You need an HDR-capable display, a compatible viewer and an image that still carries the correct HDR information. Check the original file and the copy served by your website on the same screen."}},
-  {"@type": "Question", "name": "Is an HDR white image the same as a brighter or bloomed white?",
-   "acceptedAnswer": {"@type": "Answer", "text": "No. A brightness or bloom filter changes pixel values but they are still capped at the display's SDR white. HDR white changes how the pixel values are interpreted, so the display can render them above that cap. Nothing is painted around the shape."}}
- ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is HDR white?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HDR white is a highlight above ordinary page white. How much brighter it looks depends on your display, its settings and the way your browser renders the image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the HDR white swatch look the same as the normal white on my screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your browser may draw both CSS patches alike even if it can show HDR images. Try the five-image HDR display test. Check that HDR is enabled and compare again with power saving off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make an HDR white image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a JPEG or PNG with bright details. Start with Standard, compare the preview with the original and raise the white threshold if too much of the image brightens. Choose a paid export size to download an HDR JPEG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does an HDR white image actually glow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need an HDR-capable display, a compatible viewer and an image that still carries the correct HDR information. Check the original file and the copy served by your website on the same screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an HDR white image the same as a brighter or bloomed white?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A brightness or bloom filter changes pixel values but they are still capped at the display's SDR white. HDR white changes how the pixel values are interpreted, so the display can render them above that cap. Nothing is painted around the shape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use an HDR white screen to check brightness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the two white patches in the same window. Keep your screen brightness fixed. If the right patch stands out, the browser is showing a highlight above ordinary page white. A full-screen white background by itself gives you no reference for comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which HDR white point setting should I change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First decide what looks wrong. If a white page looks blue or yellow, check the display’s colour temperature or white point. If the page looks too bright beside an HDR highlight, look for a setting that controls the brightness of SDR content in HDR mode. The names vary by device. This page cannot calibrate either setting."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -173,6 +219,9 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 <small>Previews are free. Pay once for unlimited exports. Simple covers logos up to 400 px for &euro;3. Creator covers images up to 1,400 px for &euro;5.</small>
 </div>
 
+<h2>How to test a white HDR image on your screen</h2>
+<p>Open the <a href="/hdr-jpeg#file-comparison">matching SDR and HDR JPEGs</a> in the same browser. Compare the lettering with the white margin. If the HDR letters are brighter but the two patches above look identical, you have found a difference between the browser’s image and CSS rendering.</p>
+<p>If the lettering looks the same in both files, move the window fully onto the HDR display and repeat the comparison. To test a file from your own site, <a href="/hdr-image-checker">check the downloaded JPEG</a> for HDR information before changing the screen settings.</p>
 <h2>Why can white look brighter than #FFFFFF?</h2>
 <p>In an 8-bit image, #FFFFFF means red, green and blue are all at their maximum value of 255. The display decides how bright that white looks. HDR can use some of the screen&rsquo;s remaining brightness for highlights.</p>
 <p>Superwhite encodes those highlights using the PQ transfer function (SMPTE ST 2084) and tags the JPEG with a Rec.2100 PQ colour profile. It uses 203 nits as its reference for ordinary white. The brightness you see depends on the available headroom of your display. The white lettering keeps its sharp edge because the tool adds no blur or halo.</p>
@@ -218,6 +267,10 @@ font:600 13px 'Inter',sans-serif;color:#111;letter-spacing:.02em}
 </ul>
 
 <h2>Frequently asked questions</h2>
+<h3>How do I use an HDR white screen to check brightness?</h3>
+<p>Compare the two white patches in the same window. Keep your screen brightness fixed. If the right patch stands out, the browser is showing a highlight above ordinary page white. A full-screen white background by itself gives you no reference for comparison.</p>
+<h3>Which HDR white point setting should I change?</h3>
+<p>First decide what looks wrong. If a white page looks blue or yellow, check the display’s colour temperature or white point. If the page looks too bright beside an HDR highlight, look for a setting that controls the brightness of SDR content in HDR mode. The names vary by device. This page cannot calibrate either setting.</p>
 <h3>What is HDR white?</h3>
 <p>HDR white is a highlight above ordinary page white. How much brighter it looks depends on your display, its settings and the way your browser renders the image.</p>
 <h3>Why does the HDR white swatch look the same as the normal white on my screen?</h3>
