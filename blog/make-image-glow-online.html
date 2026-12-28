@@ -89,7 +89,7 @@ footer a{color:var(--dim)}
   "headline": "How to make an image glow online",
   "description": "Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.",
   "datePublished": "2026-08-03",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Person",
     "name": "Nimrod Yarkoni",
@@ -179,7 +179,7 @@ footer a{color:var(--dim)}
   </header>
   <article>
     <h1>How to make an image glow online</h1>
-    <p class="byline">UPDATED 24 DECEMBER 2026 · BY NIMROD YARKONI</p>
+    <p class="byline">UPDATED 28 DECEMBER 2026 · BY NIMROD YARKONI</p>
     <p>For a soft glow around a logo, blur a copy behind it. For a highlight that shines brighter than the white of the page, use HDR. Try the same white circle three ways below.</p>
     <figure class="glow-lab">
       <div class="glow-grid" role="img" aria-label="Three white circles on a dark background. The first is plain, the middle has a violet halo, and the last uses a PQ image for its center.">
@@ -212,7 +212,14 @@ footer a{color:var(--dim)}
     <p>Start with light lettering on a dark background. In an editor with layers, duplicate the lettering, move the copy underneath and apply a Gaussian blur to that copy. For a 1,200-pixel square graphic, try a 20-pixel blur at 50% opacity. Zoom out to the size of a phone screen. If the letters run together, reduce the opacity.</p>
     <p>Save a PNG for crisp text. The glow around each letter is part of the picture, so viewers can see it on a standard screen. This is the safer choice for LinkedIn posts. In our <a href="/blog/linkedin-hdr-glow-patched">September LinkedIn test</a>, the uploaded image lost its HDR profile.</p>
 
-    <h2>Make the white parts of a photo or logo glow in HDR</h2>
+    <h2>How do I make a logo glow on a web page?</h2>
+<p>For a soft glow that follows the shape of the letters, start with a transparent logo. Apply this CSS to the image and place it against a dark background.</p>
+<pre style="overflow:auto;padding:16px;background:#191723;color:#f8f6ff;border-radius:8px;line-height:1.55"><code>.site-logo {
+  filter: drop-shadow(0 0 8px rgb(131 102 255 / 55%));
+}</code></pre>
+<p>Try a blur of 4px for a small navigation logo or 12px for a larger header. If you see a glowing rectangle, check whether the file has an opaque background. A transparent PNG or SVG lets the shadow follow the visible shape.</p>
+<p>CSS creates the halo on the web page. Downloading the image alone leaves that effect behind. For bright white letters with crisp edges, <a href="/?from=glow-guide#demo">compare the HDR logo with its original</a>. To keep a soft halo in a social post, export the layered image described above.</p>
+<h2>Make the white parts of a photo or logo glow in HDR</h2>
     <ol>
       <li><a href="/?from=glow-guide#try">Open the converter</a> and choose an original JPEG or PNG. A night photo with illuminated windows makes the effect easy to spot.</li>
       <li>Start with <strong>Standard</strong>. It sets a 70% white threshold and a peak target of 1,000 nits. Actual brightness depends on your display.</li>
