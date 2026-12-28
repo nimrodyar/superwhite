@@ -411,6 +411,22 @@ footer a:hover{color:var(--ink)}
         "@type": "Answer",
         "text": "Superwhite is built and run by Nimrod Yarkoni in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a hex code for a super bright white?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In ordinary 8-bit RGB, #FFFFFF is already the brightest neutral white. A brighter highlight needs an HDR signal and a display that can show brightness above the white of the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I make a super white picture without washing out the background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use an image with a clear difference between the subject and the background. Select Subtle first. Raise the white threshold to limit the effect to the lightest areas. A flat white background and identical white lettering will brighten together."
+      }
     }
   ]
 }
@@ -525,13 +541,15 @@ footer a:hover{color:var(--ink)}
   </section>
 
   <section class="how">
-    <h2>How it works</h2>
-    <p>Your image gets re-encoded with a Rec.2100 PQ color profile, the same signal HDR video uses. On HDR screens the bright parts render with the display's spare brightness, above normal white. Everything happens locally in your browser.</p>
+    <h2>What is super white in a photo?</h2>
+    <p>Imagine a night photo with a lit window and a white sign. On a standard screen both can look as bright as the white around this page. In an HDR image the light in the window can shine brighter while the sign stays readable. That extra brightness above ordinary white is often called <strong>super white</strong>.</p>
+    <p>To try it, <a href="#try">choose a photo with bright details</a>. Start with <strong>Standard</strong>. If the sign lights up too, open Advanced controls and raise <strong>Glow starts at</strong> from 70% to 85%. Check the two previews again. The closer the sign and window are in brightness, the harder they are to separate.</p>
+    <p>Superwhite saves those highlights in a JPEG with a Rec.2100 PQ color profile. To check your screen first, <a href="/hdr-white">compare two patches of white</a> or <a href="/tools/hdr-display-test">run the HDR display test</a>.</p>
     <div class="rules">
-      <div><b>Where it survives</b><span>Anywhere the original file reaches the viewer: your website and landing pages, direct downloads, Apple Mail and other clients that honor profiles.</span></div>
+      <div><b>Where it survives</b><span>Try a website that serves the original JPEG, a direct download or an email client that supports the profile.</span></div>
       <div><b>What can remove the glow</b><span>Screenshots, image editors and CDNs that re-encode your image can strip its HDR profile. Serve the original JPEG.</span></div>
-      <div><b>Who sees it</b><span>Only people on HDR displays with battery saver off. Everyone else sees a normal image with slightly dimmer whites.</span></div>
-      <div><b>Best input</b><span>High-contrast graphics: logos, wordmarks, simple illustrations. Photo gradients can band at 8-bit.</span></div>
+      <div><b>Who sees it</b><span>The effect needs a compatible viewer and available screen brightness. An SDR screen may show flatter or dimmer whites.</span></div>
+      <div><b>Best input</b><span>Try white text on a dark logo or a photo with lights against a night sky. Smooth gradients can show bands in an 8-bit JPEG.</span></div>
     </div>
   </section>
 
@@ -575,6 +593,14 @@ footer a:hover{color:var(--ink)}
     <details>
       <summary>What is Superwhite HDR?</summary>
       <p>Superwhite makes the whites in your images brighter than normal screen white on compatible HDR displays. It embeds a Rec.2100 PQ color profile in a JPEG you can use on your website or in email. Image processing happens locally in your browser.</p>
+    </details>
+    <details>
+      <summary>Is there a hex code for a super bright white?</summary>
+      <p>In ordinary 8-bit RGB, #FFFFFF is already the brightest neutral white. A brighter highlight needs an HDR signal and a display that can show brightness above the white of the page.</p>
+    </details>
+    <details>
+      <summary>How can I make a super white picture without washing out the background?</summary>
+      <p>Use an image with a clear difference between the subject and the background. Select Subtle first. Raise the white threshold to limit the effect to the lightest areas. A flat white background and identical white lettering will brighten together.</p>
     </details>
     <details>
       <summary>How do I add an HDR image to my website?</summary>
