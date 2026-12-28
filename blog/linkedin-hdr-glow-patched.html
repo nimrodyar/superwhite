@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Does a LinkedIn HDR Logo Still Glow? Our Upload Test</title>
-<meta name="description" content="See why an HDR logo lost its glow in our LinkedIn test, compare your original and posted files, and choose a version that works in the feed.">
+<title>LinkedIn HDR Logo Glow | What Our Upload Test Found</title>
+<meta name="twitter:description" content="Our test logo lost its HDR profile in the LinkedIn feed. Check your own upload, make a standard glow for a post or keep the HDR version for your website.">
+<meta name="twitter:title" content="LinkedIn HDR Logo Glow | What Our Upload Test Found">
+<meta name="description" content="Our test logo lost its HDR profile in the LinkedIn feed. Check your own upload, make a standard glow for a post or keep the HDR version for your website.">
 <link rel="canonical" href="https://superwhite.app/blog/linkedin-hdr-glow-patched">
-<meta property="og:title" content="Does a LinkedIn HDR Logo Still Glow? Our Upload Test">
-<meta property="og:description" content="See why an HDR logo lost its glow in our LinkedIn test, compare your original and posted files, and choose a version that works in the feed.">
+<meta property="og:title" content="LinkedIn HDR Logo Glow | What Our Upload Test Found">
+<meta property="og:description" content="Our test logo lost its HDR profile in the LinkedIn feed. Check your own upload, make a standard glow for a post or keep the HDR version for your website.">
 <meta property="og:url" content="https://superwhite.app/blog/linkedin-hdr-glow-patched">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -59,6 +61,19 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 @media (max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}}
 </style>
 <!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -70,13 +85,28 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Does a LinkedIn HDR Logo Still Glow? Our Upload Test",
+  "headline": "Does a LinkedIn HDR logo still glow?",
   "url": "https://superwhite.app/blog/linkedin-hdr-glow-patched",
   "image": "https://superwhite.app/og.jpg",
   "datePublished": "2026-09-21",
   "dateModified": "2026-12-28",
-  "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
-  "publisher": {"@type": "Organization", "name": "Superwhite", "url": "https://superwhite.app", "sameAs": ["https://www.linkedin.com/company/superwhiteapp"]}
+  "author": {
+    "@type": "Person",
+    "name": "Nimrod Yarkoni",
+    "url": "https://www.linkedin.com/in/nimrodyar/",
+    "sameAs": [
+      "https://github.com/nimrodyar"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Superwhite",
+    "url": "https://superwhite.app",
+    "sameAs": [
+      "https://www.linkedin.com/company/superwhiteapp"
+    ]
+  },
+  "description": "Our test logo lost its HDR profile in the LinkedIn feed. Check your own upload, make a standard glow for a post or keep the HDR version for your website."
 }
 </script>
 <script type="application/ld+json">
@@ -123,6 +153,8 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 }
 </script>
 <link rel="stylesheet" href="/guides.css">
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -136,6 +168,12 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 <p class="byline">Tested September 2026 · Guide updated 28 December 2026 · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
 
 <p>In our September upload test, the original logo glowed on an HDR screen and the copy served by LinkedIn did not. The served JPEG was missing the colour profile that told the browser how to display the highlights. We would use a standard image for the feed.</p>
+<section class="sw-box">
+<h2>Making a LinkedIn post?</h2>
+<p>For a visible glow in the feed, include the halo in the image itself. For white letters that shine above page white, keep a separate HDR JPEG for your website.</p>
+<div class="sw-actions"><a class="sw-btn sw-fill" href="/blog/make-image-glow-online#glow-editor">Make a glow PNG</a>
+<a class="sw-btn" href="/tools/resize-image">Resize for LinkedIn</a></div>
+<p>Already posted? <a href="/hdr-image-checker">Compare your original and the copy from the feed</a> to see which HDR signals survived.</p></section>
 <h2>Which file should I upload to LinkedIn?</h2>
 <p>Choose a version with clear edges and strong contrast at thumbnail size. If you want a visible halo, <a href="/blog/make-image-glow-online">draw the glow into the image</a> before uploading. For a profile photo or banner, <a href="/tools/resize-image">check the dimensions and crop</a> first. Keep a separate HDR file for your website.</p>
 <nav class="use-guides" aria-label="Website and email HDR guides">
