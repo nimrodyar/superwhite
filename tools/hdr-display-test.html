@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HDR Display Test: Does Your Screen Show HDR Glow? | Superwhite</title>
-<meta name="description" content="Free live test. Real Rec.2100 PQ patches drawn in your browser next to pure white, so you can see whether your display has the luminance headroom that makes HDR logos glow.">
+<title>HDR Test for Your Screen | Compare 5 HDR Test Images</title>
+<meta name="twitter:description" content="Can your screen show highlights brighter than white? Compare five HDR test patches from 203 to 4,000 nits, interpret the result and try a real HDR JPEG.">
+<meta name="twitter:title" content="HDR Test for Your Screen | Compare 5 HDR Test Images">
+<meta name="description" content="Can your screen show highlights brighter than white? Compare five HDR test patches from 203 to 4,000 nits, interpret the result and try a real HDR JPEG.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/tools/hdr-display-test">
-<meta property="og:title" content="HDR Display Test: Does Your Screen Show HDR Glow? | Superwhite">
-<meta property="og:description" content="Free live test. Real Rec.2100 PQ patches drawn in your browser next to pure white, so you can see whether your display has the luminance headroom that makes HDR logos glow.">
+<meta property="og:title" content="HDR Test for Your Screen | Compare 5 HDR Test Images">
+<meta property="og:description" content="Can your screen show highlights brighter than white? Compare five HDR test patches from 203 to 4,000 nits, interpret the result and try a real HDR JPEG.">
 <meta property="og:url" content="https://superwhite.app/tools/hdr-display-test">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -104,26 +106,26 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </style>
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "WebApplication",
- "name": "Superwhite HDR Display Test",
- "applicationCategory": "UtilitiesApplication",
- "operatingSystem": "Any (browser)",
- "url": "https://superwhite.app/tools/hdr-display-test",
- "description": "Free live test. Real Rec.2100 PQ patches drawn in your browser next to pure white, so you can see whether your display has the luminance headroom that makes HDR logos glow.",
- "image": "https://superwhite.app/og.jpg",
- "browserRequirements": "Requires JavaScript",
- "offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "EUR",
-  "description": "Free, no account, nothing uploaded."
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Superwhite",
-  "url": "https://superwhite.app"
- }
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Superwhite HDR Display Test",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (browser)",
+  "url": "https://superwhite.app/tools/hdr-display-test",
+  "description": "Can your screen show highlights brighter than white? Compare five HDR test patches from 203 to 4,000 nits, interpret the result and try a real HDR JPEG.",
+  "image": "https://superwhite.app/og.jpg",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Free, no account, nothing uploaded."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Superwhite",
+    "url": "https://superwhite.app"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -224,6 +226,8 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   ]
 }
 </script>
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -233,11 +237,11 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </header>
 
 <article>
-<h1>HDR test for your display</h1>
+<h1>HDR test for your screen</h1>
 <p class="byline">superwhite.app &middot; free tool &middot; updated 28 December 2026</p>
 
 <div class="hero-cta">
-<p>Can a highlight on your screen look brighter than a white web page? Compare five HDR patches with the white card below. The test runs here in your browser.</p>
+<p>Look at the five test images against the white card. Does the 1,000 nit square look brighter than the card? That is the difference to look for in an HDR photo.</p>
 <a class="btn" href="#patchRow">Check the five patches</a>
 <small>Free display test. No upload or sign-in needed.</small>
 </div>
@@ -255,6 +259,14 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   <p class="stage-note">The labels are encoded signal levels. Your screen decides how brightly to show them. The 203 nit patch is a reference. This test cannot measure the peak brightness of your display.</p>
   <p class="stage-note" id="genfail" style="display:none;color:#a00">One or more patches could not load. Try a different browser before drawing a conclusion about this screen.</p>
 </div>
+<section class="sw-box" id="read-test">
+<h2>What do you see?</h2>
+<div class="sw-actions"><button type="button" data-result="brighter" class="sw-btn" aria-pressed="false">Brighter than white</button>
+<button type="button" class="sw-btn" data-result="flat" aria-pressed="false">All look the same</button>
+<button type="button" class="sw-btn" data-result="dim" aria-pressed="false">Grey or darker</button></div>
+<div class="sw-result" aria-live="polite"><p id="swReading">Select the closest match. These patches compare the result in this window. They cannot tell you the peak brightness of your monitor.</p>
+<p><a id="swNext" href="/hdr-jpeg#file-comparison">Compare an HDR test JPEG with its original</a> · <a href="/hdr-white#white-screen">Open the white screen test</a></p></div>
+</section>
 <p>Move this window to another display or switch off battery saver and compare the same patches again. A visible change tells you which setup can show the extra brightness. <a href="/blog/how-it-works">See how an HDR image can look brighter than white</a>.</p>
 <h2>How to read the HDR test in Chrome</h2>
 <p><strong>The patches get brighter, then level off.</strong> Look for the first two neighbouring squares you can no longer tell apart. Leave the window in place and compare again in a second browser. A change tells you the viewer affects the result.</p>
@@ -388,6 +400,11 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
       var url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
       var d=document.createElement('div');d.className='patch';d.style.order=String(index);
       var img=document.createElement('img');
+      img.onload=function(){
+        built++;
+        if(built===levels.length&&window.gtag)gtag('event','hdr_test_rendered');
+      };
+      img.onerror=function(){document.getElementById('genfail').style.display='block';};
       img.src=url;img.width=104;img.height=104;
       img.alt=n+' nit patch encoded as Rec.2100 PQ';
       d.appendChild(img);
@@ -395,8 +412,12 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
       lab.textContent=(n===203?'203 (reference)':String(n))+' nits';
       d.appendChild(lab);
       row.appendChild(d);
-      built++;
-      if(built===levels.length&&window.gtag)gtag('event','hdr_test_rendered');
+      if(n===1000){
+        var test=document.createElement('a');
+        test.href=url;test.download='superwhite-1000-nit-test.png';
+        test.textContent='Save the 1,000 nit test image';
+        document.querySelector('#read-test .sw-result p:last-child').append(' · ',test);
+      }
     }).catch(function(){
       var f=document.getElementById('genfail');if(f)f.style.display='block';
     });
