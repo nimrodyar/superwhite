@@ -185,7 +185,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   },
   {
    "@type": "Question",
-   "name": "Which brands have used Superwhite for their logo glow?",
+   "name": "Which LinkedIn logos showed this effect?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "The Wiz, Taboola, Port, Lusha, DoiT and Prime Security case studies show how the effect looked before LinkedIn changed its image processing in September 2026."
@@ -203,8 +203,8 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </header>
 
 <article>
-<h1>HDR logo glow, done properly</h1>
-<p class="byline">superwhite.app &middot; HDR logo glow tool &middot; updated 26 December 2026</p>
+<h1>How to make a logo glow in HDR</h1>
+<p class="byline">superwhite.app &middot; HDR logo glow tool &middot; updated 28 December 2026</p>
 
 <div class="hero-cta">
 <p>Want to see whether your screen can show a logo brighter than page white? <a href="/?from=logo-guide#demo">Compare the original and HDR sample</a> before uploading your own. On an SDR screen the preview is simulated.</p>
@@ -212,8 +212,15 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <a class="btn" href="/?from=logo-guide#try">Make my logo glow</a>
 <small>Runs in your browser, nothing is uploaded. Simple is &euro;3 one time for unlimited exports at 400px. Creator &euro;5 one time to 1400px. 4K export &euro;9 a month to 3840px.</small>
 </div>
-<h2>HDR logo glow, without the glow filter</h2>
-<p>An HDR logo glow is a logo whose white parts render above the display's normal white point. Nothing is painted around the mark. No blur, no halo, no bright pixels added. The pixels you already have are re-encoded as absolute luminance using the PQ curve from SMPTE ST 2084, wrapped in a Rec.2100 PQ colour profile, and an HDR display does the rest by spending its headroom on them. Interface white sits at about 203 nits. A Superwhite export can sit at 1,600 nits or more beside it.</p>
+<h2>Do you want an HDR highlight or a soft glow?</h2>
+<p>Look at the edge of a white letter. A soft glow spreads light into the background. An HDR highlight makes the letter itself look brighter while keeping the edge sharp. For a glow that remains visible on ordinary screens, <a href="/blog/make-image-glow-online">try the soft halo slider</a>.</p>
+<h2>How to keep the glow inside the logo</h2>
+<ol>
+<li>Make a copy of the mark against the background you plan to use on your site. Check the lettering at the size visitors will see it.</li>
+<li><a href="/?from=logo-guide#try">Open the logo in Superwhite</a>. Start with Standard. If the light grey parts brighten as much as the white lettering, try Subtle or increase the white threshold in Advanced controls.</li>
+<li>Compare the original and the preview. Pay attention to thin lines and the counters inside letters like A and O. If those gaps become hard to see, reduce the glow.</li>
+</ol>
+<p>Superwhite encodes the highlights using the PQ curve and a Rec.2100 PQ colour profile. The preview on an SDR screen is a simulation. <a href="/tools/hdr-display-test">Check the destination display</a> before you choose a final brightness.</p>
 <p>The technique was documented by Tom Nick and the LinkedIn logo variant was reverse engineered by Gal Tidhar. Superwhite turned it into a maintained product with the pixel handling that a one-off script does not have.</p>
 
 <h2>What makes a logo glow well</h2>
@@ -260,7 +267,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 <p>Superwhite is built around the white and near-white case with a glow threshold you control, because small differences in near-white pixels can become visible in bright highlights. Saturated colours have a hard brightness ceiling in Rec.2020 anyway, blue in particular, so colour glow is a much smaller effect.</p>
 <h3>Is Superwhite free?</h3>
 <p>No. Simple is 3 euro one time for unlimited 400px exports. Creator is 5 euro one time to 1400px. 4K export is 9 euro a month to 3840px with batch and presets.</p>
-<h3>Which brands have used Superwhite for their logo glow?</h3>
+<h3>Which LinkedIn logos showed this effect?</h3>
 <p>The Wiz, Taboola, Port, Lusha, DoiT and Prime Security case studies show how the effect looked before LinkedIn changed its image processing in September 2026.</p>
 </article>
 
