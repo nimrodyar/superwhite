@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkedIn Has Patched the HDR Logo Glow (September 2026): What Changed and What Still Works</title>
-<meta name="description" content="As of September 2026 LinkedIn strips the ICC color profile from uploaded images, so the HDR glow behind the Wiz, Taboola and Port logos no longer shows in the feed. What we observed, how to verify it, and where the glow still works.">
+<title>Does a LinkedIn HDR Logo Still Glow? Our Upload Test</title>
+<meta name="description" content="See why an HDR logo lost its glow in our LinkedIn test, compare your original and posted files, and choose a version that works in the feed.">
 <link rel="canonical" href="https://superwhite.app/blog/linkedin-hdr-glow-patched">
-<meta property="og:title" content="LinkedIn has patched the HDR logo glow. Here is what changed.">
-<meta property="og:description" content="LinkedIn now strips the color profile that carried the glow. Already-uploaded logos went flat too. What we observed, how to check, and where the effect still works.">
+<meta property="og:title" content="Does a LinkedIn HDR Logo Still Glow? Our Upload Test">
+<meta property="og:description" content="See why an HDR logo lost its glow in our LinkedIn test, compare your original and posted files, and choose a version that works in the feed.">
 <meta property="og:url" content="https://superwhite.app/blog/linkedin-hdr-glow-patched">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -70,11 +70,11 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "LinkedIn has patched the HDR logo glow (September 2026): what changed and what still works",
+  "headline": "Does a LinkedIn HDR Logo Still Glow? Our Upload Test",
   "url": "https://superwhite.app/blog/linkedin-hdr-glow-patched",
   "image": "https://superwhite.app/og.jpg",
   "datePublished": "2026-09-21",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-28",
   "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://www.linkedin.com/in/nimrodyar/", "sameAs": ["https://github.com/nimrodyar"]},
   "publisher": {"@type": "Organization", "name": "Superwhite", "url": "https://superwhite.app", "sameAs": ["https://www.linkedin.com/company/superwhiteapp"]}
 }
@@ -87,22 +87,26 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
     {
       "@type": "Question",
       "name": "Why did my glowing LinkedIn logo stop glowing?",
-      "acceptedAnswer": { "@type": "Answer", "text": "As of September 2026 LinkedIn's image pipeline strips the embedded ICC color profile from uploaded images. The HDR glow lived entirely inside that profile, so without it the file renders as a normal SDR image. Previously uploaded logos and posts were affected too, not only new uploads." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our September 2026 comparison, the served JPEG had lost the PQ colour profile. Without that information, the viewer could no longer interpret the original highlights correctly."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does the HDR glow trick still work on LinkedIn?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Since September 2026 the Rec.2100 PQ ICC profile route no longer survives LinkedIn's re-encode, and no other HDR image format ever did (gain-map JPEGs, HDR PNGs and HDR video were already flattened). Superwhite is tracking the pipeline and will publish results if a route reopens." }
+      "name": "Should I buy an HDR export just for LinkedIn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We would use a standard file for LinkedIn. Check a current upload with a sample before deciding whether an HDR export makes sense for another destination."
+      }
     },
     {
       "@type": "Question",
-      "name": "Where does the HDR glow still work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Anywhere the file reaches the viewer intact: your own website and landing pages, HTML email in clients that honor embedded color profiles, files opened directly on Mac, iPhone and iPad, and any host that serves the original JPEG without re-encoding it. Platforms that re-encode uploads, including LinkedIn, Instagram and Slack, do not show it." }
-    },
-    {
-      "@type": "Question",
-      "name": "How can I check whether a platform keeps the color profile?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Upload a Superwhite export, then download the served copy from the platform's CDN and look for a JPEG APP2 segment starting with the bytes ICC_PROFILE. If it is present, the glow can render on HDR screens. If it is missing, the platform stripped it. Superwhite's free HDR display test page confirms whether your screen renders HDR at all, so you can rule out the display before blaming the platform." }
+      "name": "Can a logo glow on a website if it looks flat on LinkedIn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A website can serve the original HDR JPEG to a compatible display even when another service delivers a processed copy. Check the image served by the live page."
+      }
     }
   ]
 }
@@ -128,41 +132,33 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
 </header>
 
 <article>
-<h1>LinkedIn has patched the HDR logo glow. Here is what changed.</h1>
-<p class="byline">superwhite.app · status update · 21 September 2026 · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
+<h1>Does a LinkedIn HDR logo still glow?</h1>
+<p class="byline">Tested September 2026 · Guide updated 28 December 2026 · by <a href="https://www.linkedin.com/in/nimrodyar/" target="_blank" rel="noopener">Nimrod Yarkoni</a></p>
 
+<p>In our September upload test, the original logo glowed on an HDR screen and the copy served by LinkedIn did not. The served JPEG was missing the colour profile that told the browser how to display the highlights. We would use a standard image for the feed.</p>
+<h2>Which file should I upload to LinkedIn?</h2>
+<p>Choose a version with clear edges and strong contrast at thumbnail size. If you want a visible halo, <a href="/blog/make-image-glow-online">draw the glow into the image</a> before uploading. For a profile photo or banner, <a href="/tools/resize-image">check the dimensions and crop</a> first. Keep a separate HDR file for your website.</p>
 <nav class="use-guides" aria-label="Website and email HDR guides">
   <h2>Use HDR on a surface you control</h2>
-  <p>LinkedIn removed the HDR glow in September 2026. The original HDR JPEG can still glow on compatible displays when your website or email delivery preserves the file. Choose a guide to test your setup.</p>
+  <p>The original HDR JPEG can still glow in a compatible viewer if your website or email delivery preserves the file. Choose a guide to test your setup.</p>
   <div class="use-guides-grid">
     <a href="/hdr-image-for-website"><strong>Put an HDR image on your website</strong><span>Embed a logo or hero image and avoid CMS or CDN processing that removes the glow.</span></a>
     <a href="/hdr-email-image"><strong>Use an HDR image in email</strong><span>Test a header or signature in Apple Mail and iOS Mail, and keep it readable in other clients.</span></a>
   </div>
 </nav>
 
-<div class="callout"><p><strong>Short version:</strong> LinkedIn's image pipeline now strips the embedded ICC color profile on re-encode. The glow behind the Wiz, Taboola, Port and Lusha logos lived inside that profile, so it is gone from the feed, and logos that were already uploaded went flat as well. The effect still works on surfaces that serve your file intact: your website, email, and files opened directly on Mac and iPhone. This page is the canonical record and will be updated if anything changes.</p></div>
-
-<h2>What we observed</h2>
-<p>Around the third week of September 2026, images that had been glowing in the LinkedIn feed for months stopped glowing. That included company logos set long ago, feed post images, and fresh uploads of files that had passed through the pipeline intact the week before. Downloading the served copies from LinkedIn's CDN and inspecting the JPEG segments shows the difference: the <code>APP2 ICC_PROFILE</code> segment that previously came back untouched is now absent. The pixels are still the PQ-encoded values Superwhite wrote, but without the profile telling the browser to interpret them as PQ, every renderer falls back to sRGB and the image displays as a slightly dim, ordinary picture.</p>
-<p>Three things about this are worth stating plainly, because they change the advice we have been giving:</p>
-<ul>
-  <li><strong>It is not a new-uploads-only change.</strong> Existing logos and posts were affected too. That points to LinkedIn either reprocessing stored assets or changing the serving path so that all renditions are regenerated without the profile. Either way, re-uploading does not help.</li>
-  <li><strong>It is not tone-mapping.</strong> When Slack clamped glowing workspace logos it kept the profile and tone-mapped the brightness down. What we see on LinkedIn is the profile being removed outright, which is the same treatment gain-map JPEGs and HDR PNGs always received there.</li>
-  <li><strong>There is no alternative HDR route on LinkedIn today.</strong> We had already tested gain maps, HDR PNG with a cICP chunk, and five HDR video encodings. All were flattened before this change. The ICC route was the only one that ever worked, and it no longer does.</li>
-</ul>
-<p>LinkedIn has not published anything about this, so "patched" is our word for an observed pipeline change. It may be a deliberate response to the glow trend, which by August had spread from a handful of security and developer-tools brands to sales tech, ad tech and a wave of free generators. It may equally be a side effect of an unrelated image pipeline update. We cannot tell from the outside, and we will not speculate beyond what the bytes show.</p>
-
-<h2>How to verify it yourself</h2>
+<h2>What we observed in September</h2>
+<p>We compared the files delivered in the LinkedIn feed with the original exports. The copies we checked had lost the <code>APP2 ICC_PROFILE</code> segment that carried the PQ profile. Previously glowing company logos and new uploads were both affected. We could see the change in the files. We could not determine why LinkedIn made it.</p>
+<p>The same tests did not give us a dependable alternative using gain maps, HDR PNG or the video encodings we tried. The result describes our samples at the time. The steps below let you check a current upload.</p>
+<h2>How to check your own logo</h2>
 <ol>
-  <li>Open any post or company page whose logo used to glow, on an HDR screen with battery saver off. If it is a plain logo now, that is the change.</li>
-  <li>Right-click the image, copy the image address (it will be on <code>media.licdn.com</code>), and download the file.</li>
-  <li>Check for a color profile. On a Mac, <code>exiftool file.jpg | grep -i profile</code> or open it in ColorSync Utility. On any system, search the bytes for the ASCII string <code>ICC_PROFILE</code>. Superwhite exports contain it. LinkedIn's served copies no longer do.</li>
-  <li>Open the original Superwhite export on the same screen, or run our free <a href="/tools/hdr-display-test">HDR display test</a> to confirm the display itself renders HDR. If the original glows and the downloaded LinkedIn copy does not, the profile was stripped in transit.</li>
+  <li>Open the original export in a viewer that shows HDR. <a href="/tools/hdr-display-test">Test the display</a> first if the original looks flat.</li>
+  <li>Save the image shown on your LinkedIn page. Use the actual image file. A screenshot records a rendered view and can lose HDR information on its own.</li>
+  <li>Open each file in the <a href="/hdr-image-checker">HDR image checker</a>. Compare the reported profile and the dimensions. If the served file is smaller, check whether you saved a thumbnail.</li>
+  <li>Compare the files in the same viewer, at the same size, on the same display. If the original shows PQ and the copy does not, the files have different HDR information. A visual change alone cannot identify the cause.</li>
 </ol>
-
 <h2>Where the glow still works</h2>
-<p>The technique itself has not changed. A JPEG whose pixels are PQ-encoded and whose embedded profile says so renders above screen white in every color-managed renderer we know of: Safari and Chrome on macOS and iOS, Finder, Preview, Photos, and Chrome on recent Android and Windows HDR setups. What changed is one platform's willingness to pass that file through. So the question for any surface is simply: does your original file reach the viewer, or does something re-encode it on the way?</p>
-
+<p>The key question is whether a compatible viewer receives the original image with its HDR information intact. Test the final version where people will see it.</p>
 <table>
   <thead><tr><th>Surface</th><th>Status</th><th>Notes</th></tr></thead>
   <tbody>
@@ -178,26 +174,23 @@ footer{padding:30px 0 50px;color:var(--faint);font-size:13px;border-top:1px soli
   </tbody>
 </table>
 
+<h2>LinkedIn HDR questions</h2>
+<h3>Why did my glowing LinkedIn logo stop glowing?</h3><p>In our September 2026 comparison, the served JPEG had lost the PQ colour profile. Without that information, the viewer could no longer interpret the original highlights correctly.</p>
+<h3>Should I buy an HDR export just for LinkedIn?</h3><p>We would use a standard file for LinkedIn. Check a current upload with a sample before deciding whether an HDR export makes sense for another destination.</p>
+<h3>Can a logo glow on a website if it looks flat on LinkedIn?</h3><p>Yes. A website can serve the original HDR JPEG to a compatible display even when another service delivers a processed copy. Check the image served by the live page.</p>
 <h2>What this means if you bought Superwhite for LinkedIn</h2>
-<p>If you bought a Simple or Creator key primarily for LinkedIn in the last few weeks and the change means you got no use from it, email <a href="mailto:hello@superwhite.app">hello@superwhite.app</a> from the address on your order and I will sort it out. New Pro subscriptions are paused as of today. Existing Pro subscribers can cancel any time from Gumroad, and I would rather you did that than pay for something you cannot use; your key keeps working for as long as the membership is active.</p>
-<p>Superwhite itself keeps working exactly as before. The exports are correct PQ-encoded JPEGs with a Rec.2100 PQ profile, and on any surface in the "works" rows above they glow the same way they did in the feed. What has changed is our positioning: the homepage, the landing pages and the how-to posts now describe LinkedIn as a surface that was patched rather than one that works, and point to the surfaces you control instead. Every page that previously said the effect "survives LinkedIn" now carries a dated notice linking here.</p>
+<p><strong>Original note from 21 September 2026.</strong> If you bought a Simple or Creator key primarily for LinkedIn in the last few weeks and the change means you got no use from it, email <a href="mailto:hello@superwhite.app">hello@superwhite.app</a> from the address on your order and I will sort it out. New Pro subscriptions are paused as of today. Existing Pro subscribers can cancel any time from Gumroad, and I would rather you did that than pay for something you cannot use; your key keeps working for as long as the membership is active.</p>
+<p>For a new website project, check one original file in your publishing system before choosing an export size.</p>
 
-<p><strong>Update, 5 December 2026:</strong> The former Pro plan is available again as <a href="/#pro">4K export</a> at 9 EUR/month, focused on exports up to 3840px, batch processing and saved brand presets for your own website and original files. LinkedIn compatibility has not returned.</p>
+<p><strong>Update from 5 December 2026.</strong> The former Pro plan is available again as <a href="/#pro">4K export</a> at 9 EUR/month, focused on exports up to 3840px, batch processing and saved brand presets for your own website and original files. LinkedIn compatibility has not returned.</p>
 
-<h2>What happens next</h2>
-<ul>
-  <li><strong>Monitoring.</strong> We re-test LinkedIn's pipeline on a schedule with reference files. If a route reopens, this page and the tool's export screen will say so the same day.</li>
-  <li><strong>Other platforms.</strong> X, Threads and Bluesky get the same battery of tests we ran on LinkedIn (organic uploads, served-copy byte inspection, HDR and SDR viewers). Results will be added to the table above.</li>
-  <li><strong>The web route.</strong> The most durable home for the glow was always the surface nobody re-encodes: your own site. Expect the tool to lean into that, with export presets for hero images and an embed snippet that avoids the common CDN pitfalls.</li>
-</ul>
-
-<h2>The honest note we always attached</h2>
-<p>Every explainer on this site has ended with the same caveat: the glow was attention arbitrage on borrowed time, platforms clamp whatever gets abused, and nobody should build a brand system on it. That window has now closed on the platform where the trend started. It stayed open for roughly a year, which is longer than most of these tricks get, and it produced a small category of tools, several teardowns, and a lot of "is my screen broken?" comments. The technique is still real and still renders brighter than white wherever your file arrives intact. It just no longer does so in the LinkedIn feed.</p>
+<h2>Where to use the two versions</h2>
+<p>Keep the standard image for the LinkedIn feed. Link the post to a page where you can serve the HDR image and check the delivered file yourself. Compare the page on an ordinary laptop and an HDR screen. The text should be easy to read on both.</p>
 
 <div class="cta">
-  <strong>The glow still works on your own site</strong>
-  <p style="margin-top:6px">Export an HDR JPEG in your browser, drop it on your landing page, and the whites render above screen white on HDR displays.</p>
-  <a href="/">Open Superwhite →</a>
+  <strong>Test a logo before exporting</strong>
+  <p style="margin-top:6px">Compare the original and the HDR version on the screen your visitors use.</p>
+  <a href="/?from=linkedin-check#demo">Compare the two versions</a>
 </div>
 </article>
 
