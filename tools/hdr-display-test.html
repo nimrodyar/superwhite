@@ -154,58 +154,74 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 </script>
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "How do I know if my screen supports HDR?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Compare the 1,600 and 4,000 nit patches with the surrounding white card. If the patches look brighter, this browser and screen can show HDR highlights here. If they blend in, check your settings and try another browser before drawing conclusions about the panel."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why does the 203 nit patch look the same as the white card?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The 203 nit patch is a reference for diffuse white. On some setups it looks close to page white. Your operating system, brightness setting and browser can change the match."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "My browser says HDR is supported but nothing looks brighter. Why?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Browser support is only one part of the test. Check the HDR mode for the active display, try the test while plugged in and compare the same page in another browser. Power saving and tone mapping can both reduce the difference."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does this test upload anything?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Your browser creates all five test images locally. You can run the test without choosing a file or signing in."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Will an HDR logo glow for everyone who sees my LinkedIn post?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. In our September 2026 tests, LinkedIn removed the HDR effect from uploaded logos. Use a design that still works in standard brightness and test the version viewers actually receive."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why does the test use a PNG when Superwhite exports JPEG?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The test creates small PNG patches with colour information in a cICP chunk. Superwhite can export JPEGs with an embedded colour profile. Either format can lose the effect if a service changes the file or a viewer ignores the signal."
-   }
-  }
- ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I know if my screen supports HDR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the 1,600 and 4,000 nit patches with the surrounding white card. If the patches look brighter, this browser and screen can show HDR highlights here. If they blend in, check your settings and try another browser before drawing conclusions about the panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the 203 nit patch look the same as the white card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 203 nit patch is a reference for diffuse white. On some setups it looks close to page white. Your operating system, brightness setting and browser can change the match."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My browser says HDR is supported but nothing looks brighter. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browser support is only one part of the test. Check the HDR mode for the active display, try the test while plugged in and compare the same page in another browser. Power saving and tone mapping can both reduce the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this test upload anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your browser creates all five test images locally. You can run the test without choosing a file or signing in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will an HDR logo glow for everyone who sees my LinkedIn post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In our September 2026 tests, LinkedIn removed the HDR effect from uploaded logos. Use a design that still works in standard brightness and test the version viewers actually receive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the test use a PNG when Superwhite exports JPEG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The test creates small PNG patches with colour information in a cICP chunk. Superwhite can export JPEGs with an embedded colour profile. Either format can lose the effect if a service changes the file or a viewer ignores the signal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an online HDR nits test measure my monitor’s peak brightness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The numbers label the images sent to the screen. If 1,000 looks brighter than 600 but 4,000 looks the same as 1,600, the upper levels may be compressed into a smaller range. You cannot infer a peak of 1,600 nits from that result. Measuring light output requires a meter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a real HDR test image instead of patches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the original and HDR versions of the same photograph or logo side by side. Keep the display, zoom level and viewer the same. Look for differences in bright details, then compare the shadows. A screenshot may change the result."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -218,7 +234,7 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 
 <article>
 <h1>HDR test for your display</h1>
-<p class="byline">superwhite.app &middot; free tool &middot; updated 24 December 2026</p>
+<p class="byline">superwhite.app &middot; free tool &middot; updated 28 December 2026</p>
 
 <div class="hero-cta">
 <p>Can a highlight on your screen look brighter than a white web page? Compare five HDR patches with the white card below. The test runs here in your browser.</p>
@@ -240,7 +256,11 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
   <p class="stage-note" id="genfail" style="display:none;color:#a00">One or more patches could not load. Try a different browser before drawing a conclusion about this screen.</p>
 </div>
 <p>Move this window to another display or switch off battery saver and compare the same patches again. A visible change tells you which setup can show the extra brightness. <a href="/blog/how-it-works">See how an HDR image can look brighter than white</a>.</p>
+<h2>How to read the HDR test in Chrome</h2>
+<p><strong>The patches get brighter, then level off.</strong> Look for the first two neighbouring squares you can no longer tell apart. Leave the window in place and compare again in a second browser. A change tells you the viewer affects the result.</p>
+<p><strong>All five patches look alike.</strong> Check the HDR setting for the display showing this window. A laptop and an external monitor can have different settings. Reload the test on each screen. The <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/dynamic-range">browser capability check</a> below cannot tell you whether HDR is active at this moment.</p>
 <h2>Try it with a real image</h2>
+<p>For a downloadable <a href="/hdr-jpeg#file-comparison">HDR test image and its SDR original</a>, open both JPEGs at the same size. This checks how a real file looks in your preferred image viewer.</p>
 <p><strong>If the patches look the same,</strong> <a href="/blog/make-image-glow-online">compare a soft glow with an HDR highlight</a>. Move the slider to see how a halo changes the area around a shape, even on a standard screen.</p>
 <p><strong>If the highlights stand out,</strong> <a href="/?from=display-test#demo">open the original and HDR sample</a>. Compare the bright details in both versions, then <a href="/?from=display-test#try">preview your own image</a>.</p>
 <p>Testing an OLED screen for music visuals? The <a href="https://cooloops.com/guides/oled-visualizer/">Cooloops OLED guide</a> shows how to try moving highlights against black.</p>
@@ -272,6 +292,10 @@ ol{margin:0 0 18px 22px;color:var(--dim)}
 
 
 <h2>Frequently asked questions</h2>
+<h3>Can an online HDR nits test measure my monitor’s peak brightness?</h3>
+<p>No. The numbers label the images sent to the screen. If 1,000 looks brighter than 600 but 4,000 looks the same as 1,600, the upper levels may be compressed into a smaller range. You cannot infer a peak of 1,600 nits from that result. Measuring light output requires a meter.</p>
+<h3>Can I use a real HDR test image instead of patches?</h3>
+<p>Yes. Open the original and HDR versions of the same photograph or logo side by side. Keep the display, zoom level and viewer the same. Look for differences in bright details, then compare the shadows. A screenshot may change the result.</p>
 <h3>How do I know if my screen supports HDR?</h3>
 <p>Compare the 1,600 and 4,000 nit patches with the surrounding white card. If the patches look brighter, this browser and screen can show HDR highlights here. If they blend in, check your settings and try another browser before drawing conclusions about the panel.</p>
 <h3>Why does the 203 nit patch look the same as the white card?</h3>
