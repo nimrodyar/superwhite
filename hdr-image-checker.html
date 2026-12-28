@@ -109,8 +109,14 @@ main{padding-bottom:64px}
 <p class="tip">Does your form also specify dimensions or a format? <a href="https://pressmypixels.com/?utm_source=superwhite.app&amp;utm_medium=referral&amp;utm_campaign=upload_requirements#fit">Paste the upload requirements into PixelPress</a> to check all three together.</p>
 <p class="tip">Choose the original image again in PixelPress. Resize it before HDR conversion, since recompressing an HDR file can remove the effect.</p>
 </section>
+<section class="box"><h2>Is this image HDR or just very bright?</h2>
+<p>A white sky or a bright logo can appear in an ordinary photo. Check the original JPEG, PNG or WebP above. A PQ or HLG signal or a gain map is evidence about the file. The brightness you see also depends on the viewer and the display.</p>
+<p><strong>Checking a website image?</strong> Compare the original with the image saved from the published page. If the original shows HDR metadata and the website copy does not, check whether an image optimizer changed the format or removed the profile. A screenshot cannot tell you what was in the delivered file.</p>
+<p><strong>Looking for a .hdr file viewer?</strong> This tool checks JPEG, PNG and WebP files. For a Radiance .hdr file, use a viewer that supports that format. Changing the filename extension will not convert the image.</p>
+<p><a href="/hdr-jpeg#file-comparison">Download matching SDR and HDR JPEGs</a> to see how the results differ.</p>
+</section>
 <section class="box"><h2>What does this check?</h2>
-<p>We look for PQ or HLG transfer labels in PNG and supported ICC profiles, plus gain map markers in JPEG. Missing metadata is inconclusive. A wide colour gamut alone doesn’t establish HDR.</p>
+<p>We look for PQ or HLG transfer labels in PNG and supported ICC profiles, plus gain map markers in JPEG. The metadata scan reads the first 2 MB. A missing label is inconclusive. A wide colour gamut alone doesn’t establish HDR.</p>
 <p>The brightness estimate uses a small browser preview on white. It can’t measure physical screen brightness or verify a gain map. For images already encoded in HDR, start your conversion from the original SDR file.</p>
 <a href="/tools/hdr-display-test">Test your display</a> · <a href="/#try">Open the HDR converter</a></section></main>
 <script>
