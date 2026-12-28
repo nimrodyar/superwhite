@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Make an Image Glow Online – Try Halo &amp; HDR | Superwhite</title>
-<meta name="description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
+<title>Make an Image Glow Online | Free Glow Editor &amp; HDR Preview</title>
+<meta name="description" content="Add a soft glow to a photo or logo, adjust the halo and save a PNG free. Compare it with an HDR highlight that keeps the edges sharp.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://superwhite.app/blog/make-image-glow-online">
-<meta property="og:title" content="Make an Image Glow Online | Compare Halo and HDR Glow">
-<meta property="og:description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
+<meta property="og:title" content="Make an Image Glow Online | Free Glow Editor &amp; HDR Preview">
+<meta property="og:description" content="Add a soft glow to a photo or logo, adjust the halo and save a PNG free. Compare it with an HDR highlight that keeps the edges sharp.">
 <meta property="og:url" content="https://superwhite.app/blog/make-image-glow-online">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -18,11 +18,24 @@
 <meta property="article:published_time" content="2026-08-03">
 <meta property="article:modified_time" content="2026-12-24">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Make an Image Glow Online | Compare Halo and HDR Glow">
-<meta name="twitter:description" content="Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.">
+<meta name="twitter:title" content="Make an Image Glow Online | Free Glow Editor &amp; HDR Preview">
+<meta name="twitter:description" content="Add a soft glow to a photo or logo, adjust the halo and save a PNG free. Compare it with an HDR highlight that keeps the edges sharp.">
 <meta name="twitter:image" content="https://superwhite.app/og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -86,8 +99,8 @@ footer a{color:var(--dim)}
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How to make an image glow online",
-  "description": "Try a glow effect on a sample, then preview your own image in the browser. Compare a soft halo with HDR highlights and learn what survives an upload.",
+  "headline": "Make an image glow online",
+  "description": "Add a soft glow to a photo or logo, adjust the halo and save a PNG free. Compare it with an HDR highlight that keeps the edges sharp.",
   "datePublished": "2026-08-03",
   "dateModified": "2026-12-28",
   "author": {
@@ -170,6 +183,8 @@ footer a{color:var(--dim)}
   ]
 }
 </script>
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -178,9 +193,24 @@ footer a{color:var(--dim)}
     <a class="back" href="/">back to the tool</a>
   </header>
   <article>
-    <h1>How to make an image glow online</h1>
+    <h1>Make an image glow online</h1>
     <p class="byline">UPDATED 28 DECEMBER 2026 · BY NIMROD YARKONI</p>
-    <p>For a soft glow around a logo, blur a copy behind it. For a highlight that shines brighter than the white of the page, use HDR. Try the same white circle three ways below.</p>
+    <p>For a social post, add a soft halo and save it as a PNG. For bright white letters with sharp edges on an HDR screen, try the HDR preview.</p>
+    <section class="sw-box" id="glow-editor">
+      <h2>Free glow editor</h2>
+      <p>Choose a transparent logo or a photo with bright details. The halo follows the light areas. The sample shows a white mark on a dark background.</p>
+      <div class="sw-actions"><button class="sw-btn sw-fill" id="haloChoose" type="button">Choose my image</button>
+      <input type="file" accept="image/png,image/jpeg,image/webp" id="haloFile" hidden><button type="button" class="sw-btn" id="haloReset">Use sample</button></div>
+      <canvas id="haloPreview" width="900" height="360" aria-label="Soft glow preview"></canvas>
+      <label for="haloRadius">Glow radius <input type="range" min="0" max="60" value="24" id="haloRadius"><span id="haloValue"></span></label>
+      <label for="haloHue">Glow colour <input type="color" id="haloHue" value="#9471ff"></label>
+      <output id="haloStatus" aria-live="polite"></output>
+      <div class="sw-actions"><a class="sw-btn sw-fill" download="soft-glow.png" id="haloSave" hidden>Save glow PNG</a>
+      <button class="sw-btn" type="button" id="haloHDR" hidden>Preview original in HDR</button>
+      <a href="/?from=glow-guide#demo">Compare HDR</a></div>
+      <p>The PNG uses standard colour and keeps the background you see here. The longest side is limited to 1,600 px. An HDR JPEG is a separate paid export.</p>
+    </section>
+    <h2>What changes with HDR?</h2>
     <figure class="glow-lab">
       <div class="glow-grid" role="img" aria-label="Three white circles on a dark background. The first is plain, the middle has a violet halo, and the last uses a PQ image for its center.">
         <div><span class="orb"></span>Original</div>
@@ -206,7 +236,7 @@ footer a{color:var(--dim)}
     })();
     </script>
     <div class="guide-actions"><a class="cta" href="/?from=glow-guide#demo">Try the HDR sample</a><a href="/?from=glow-guide#try">Preview my own image</a></div>
-    <p>Both previews are free. The slider changes the halo in this example. You can export an HDR JPEG with a paid plan.</p>
+    <p>The circle slider changes the example above. Use the glow editor to save your own PNG.</p>
 
     <h2>Make a soft halo for a social post</h2>
     <p>Start with light lettering on a dark background. In an editor with layers, duplicate the lettering, move the copy underneath and apply a Gaussian blur to that copy. For a 1,200-pixel square graphic, try a 20-pixel blur at 50% opacity. Zoom out to the size of a phone screen. If the letters run together, reduce the opacity.</p>
