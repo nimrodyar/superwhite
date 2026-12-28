@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resize a Photo for LinkedIn | Profile, Banner and Post</title>
-<meta name="description" content="Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.">
+<title>Free LinkedIn Photo Resizer | Profile, Banner &amp; Post</title>
+<meta name="twitter:description" content="Resize a photo for LinkedIn. Fit the full photo or move the crop for a 400 × 400 profile picture, 1584 × 396 banner or post. Download free.">
+<meta name="twitter:title" content="Free LinkedIn Photo Resizer | Profile, Banner &amp; Post">
+<meta name="description" content="Resize a photo for LinkedIn. Fit the full photo or move the crop for a 400 × 400 profile picture, 1584 × 396 banner or post. Download free.">
 <link rel="canonical" href="https://superwhite.app/tools/resize-image">
-<meta property="og:title" content="Resize a Photo for LinkedIn | Profile, Banner and Post">
-<meta property="og:description" content="Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.">
+<meta property="og:title" content="Free LinkedIn Photo Resizer | Profile, Banner &amp; Post">
+<meta property="og:description" content="Resize a photo for LinkedIn. Fit the full photo or move the crop for a 400 × 400 profile picture, 1584 × 396 banner or post. Download free.">
 <meta property="og:url" content="https://superwhite.app/tools/resize-image">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -17,6 +19,19 @@
 <meta property="og:site_name" content="Superwhite">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
+<!-- Google tag (gtag.js) -->
+<script>
+  // Mark an intentional QA run for the duration of this tab.
+  (function () {
+    const qa = new URLSearchParams(location.search).get('sw_qa');
+    if (qa === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    try {
+      if (qa === '0') sessionStorage.removeItem('sw_qa');
+      if (qa === '1') sessionStorage.setItem('sw_qa', '1');
+      if (sessionStorage.getItem('sw_qa') === '1') window['ga-disable-G-HE8J29XL52'] = true;
+    } catch {}
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE8J29XL52"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -35,7 +50,7 @@
       "name": "How do I resize a LinkedIn profile photo without cutting off my head?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Select LinkedIn profile for a 400 × 400 pixel square. The tool crops from the center. Leave room around your face for the circular profile display. If the top of your head disappears, start with a wider original or recenter the photo before resizing."
+        "text": "Select LinkedIn profile for a 400 × 400 pixel square. Move the crop until your face is centered, or choose Fit whole photo to keep the top of your head in view. Leave room for the circular profile display."
       }
     },
     {
@@ -51,7 +66,7 @@
       "name": "What size should I use for a LinkedIn post?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, clear Lock aspect ratio and enter 1,080 for Width and 1,350 for Height. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame."
+        "text": "The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, choose Portrait 1080×1350. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame."
       }
     },
     {
@@ -59,7 +74,7 @@
       "name": "How do I resize a photo without cropping it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. Selecting a preset switches to fixed dimensions and crops any overflow from the center."
+        "text": "Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. With a preset, choose Fit whole photo to keep the edges. Any extra space is white."
       }
     },
     {
@@ -150,7 +165,7 @@ footer a{color:var(--dim);text-decoration:none}
   "@type": "WebApplication",
   "name": "Resize Image for LinkedIn and Social",
   "url": "https://superwhite.app/tools/resize-image",
-  "description": "Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.",
+  "description": "Resize a photo for LinkedIn. Fit the full photo or move the crop for a 400 × 400 profile picture, 1584 × 396 banner or post. Download free.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in browser)",
   "offers": {
@@ -196,6 +211,8 @@ footer a{color:var(--dim);text-decoration:none}
   ]
 }
 </script>
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -204,28 +221,33 @@ footer a{color:var(--dim);text-decoration:none}
     <a class="t" href="/tools/compress-image">Compress</a><a class="t on" href="/tools/resize-image">Resize</a><a class="t" href="/tools/convert-image">Convert</a>
   </nav>
   <h1>Resize a photo for LinkedIn</h1>
-  <p class="sub">Choose a profile picture, banner or post after you add your photo. Check the center crop, then download the resized image free.</p>
+  <p class="sub">Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post. Move the crop or fit the full photo, then download it free.</p>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image">
     <b>Drop an image here</b> or click to browse<br>
     <span style="font-size:13px">JPG · PNG · WebP, processed on your device, never uploaded</span>
   </div>
-  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="file" accept="image/*" hidden><div id="resizeError" role="alert"></div>
 
   <div class="panel" id="panel">
     <div class="row" id="presets">
       <button class="chip" data-w="1200" data-h="1350">LinkedIn post 1200×1350</button>
       <button class="chip" data-w="1584" data-h="396">LinkedIn banner 1584×396</button>
       <button class="chip" data-w="400" data-h="400">LinkedIn profile 400×400</button>
+      <button class="chip" data-w="1080" data-h="1350">Portrait 1080×1350</button>
       <button class="chip" data-w="1080" data-h="1080">Square 1080</button>
       <button class="chip" data-w="1080" data-h="1920">Story 1080×1920</button>
       <button class="chip" data-w="1600" data-h="900">X post 1600×900</button>
     </div>
     <div class="row">
-      <label>Width</label><input type="number" id="w" min="1">
-      <label>Height</label><input type="number" id="h" min="1">
+      <label for="w">Width</label><input type="number" id="w" min="1">
+      <label for="h">Height</label><input type="number" id="h" min="1">
       <label><input type="checkbox" id="lock" checked> Lock aspect ratio</label>
     </div>
-    <div class="stats" id="stats"></div>
+    <div class="sw-box" id="resizeFit">
+      <label><input id="fit" type="checkbox"> Fit whole photo with white margins</label>
+      <label for="cropOffset" id="cropLabel" hidden>Move crop <input type="range" min="0" max="100" value="50" id="cropOffset"></label>
+    </div>
+    <div class="stats" role="status" id="stats"></div>
     <div class="row">
       <a class="btn primary" id="dl" download>Download resized image</a>
       <button class="btn ghost" id="reset">Start over</button>
@@ -240,7 +262,7 @@ footer a{color:var(--dim);text-decoration:none}
     </div>
     <a class="btn" href="/?from=linkedin-resize#demo">Compare HDR and SDR</a>
   </div>
-  <section class="faq"><h2>LinkedIn photo sizes and cropping</h2><h3>How do I resize a LinkedIn profile photo without cutting off my head?</h3><p>Select LinkedIn profile for a 400 × 400 pixel square. The tool crops from the center. Leave room around your face for the circular profile display. If the top of your head disappears, start with a wider original or recenter the photo before resizing.</p><h3>What size should a LinkedIn background image be?</h3><p>Choose LinkedIn banner for a personal profile background of 1,584 × 396 pixels. This is a 4:1 strip. A 1,600 × 900 source keeps only the middle 400 pixels of its height before scaling. Keep important details toward the middle and check how the profile photo overlaps the banner.</p><h3>What size should I use for a LinkedIn post?</h3><p>The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, clear Lock aspect ratio and enter 1,080 for Width and 1,350 for Height. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame.</p><h3>How do I resize a photo without cropping it?</h3><p>Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. Selecting a preset switches to fixed dimensions and crops any overflow from the center.</p><h3>What if I also need a smaller file?</h3><p>Check the downloaded file first. If the pixel dimensions fit but the file is too large, <a href="/tools/compress-image">compress the resized image</a>. For a separate application with both a signature size and a byte limit, <a href="https://pressmypixels.com/resize-image-to-20kb">check a signature under 20 KB</a>.</p><h3>Does the resizer upload my photo?</h3><p>No. Resizing runs in your browser. You choose whether to upload the finished file to LinkedIn.</p><p><a href="#drop">Choose a photo</a> · <a href="https://www.linkedin.com/help/linkedin/answer/a549049">LinkedIn’s profile image guidelines</a></p></section>
+  <section class="faq"><h2>LinkedIn photo sizes and cropping</h2><h3>How do I resize a LinkedIn profile photo without cutting off my head?</h3><p>Select LinkedIn profile for a 400 × 400 pixel square. Move the crop until your face is centered, or choose Fit whole photo to keep the top of your head in view. Leave room for the circular profile display.</p><h3>What size should a LinkedIn background image be?</h3><p>Choose LinkedIn banner for a personal profile background of 1,584 × 396 pixels. This is a 4:1 strip. A 1,600 × 900 source keeps only the middle 400 pixels of its height before scaling. Keep important details toward the middle and check how the profile photo overlaps the banner.</p><h3>What size should I use for a LinkedIn post?</h3><p>The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, choose Portrait 1080×1350. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame.</p><h3>How do I resize a photo without cropping it?</h3><p>Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. With a preset, choose Fit whole photo to keep the edges. Any extra space is white.</p><h3>What if I also need a smaller file?</h3><p>Check the downloaded file first. If the pixel dimensions fit but the file is too large, <a href="/tools/compress-image">compress the resized image</a>. For a separate application with both a signature size and a byte limit, <a href="https://pressmypixels.com/resize-image-to-20kb">check a signature under 20 KB</a>.</p><h3>Does the resizer upload my photo?</h3><p>No. Resizing runs in your browser. You choose whether to upload the finished file to LinkedIn.</p><p><a href="#drop">Choose a photo</a> · <a href="https://www.linkedin.com/help/linkedin/answer/a549049">LinkedIn’s profile image guidelines</a></p></section>
   <footer>
     <span>Runs 100% client-side. Your images never leave your device.</span>
     <span><a href="/">superwhite.app</a> · <a href="/tools/">All tools</a></span>
@@ -257,7 +279,7 @@ async function loadBitmap(file){
     return new Promise((res, rej) => {
       const img = new Image();
       img.onload = () => { URL.revokeObjectURL(img.src); res(img); };
-      img.onerror = rej; img.src = URL.createObjectURL(file);
+      img.onerror = () => { URL.revokeObjectURL(img.src); rej(); }; img.src = URL.createObjectURL(file);
     });
   }
 }
@@ -275,10 +297,18 @@ function wireDrop(onFile){
 function baseName(f){ return f.name.replace(/\.[^.]+$/, '') || 'image'; }
 
 
-let ratio = 1, isPNG = false, busy = false;
+let ratio = 1, isPNG = false, revision=0, sourceVersion=0, resizeUrl=null;
 wireDrop(async f => {
-  origFile = f; isPNG = /png$/i.test(f.type);
-  bmp = await loadBitmap(f);
+  const current=++sourceVersion;
+  $('resizeError').textContent='';
+  try{
+    const img=await loadBitmap(f);
+    if(current!==sourceVersion){img.close?.();return}
+    bmp?.close?.();bmp=img;
+  }catch{if(current===sourceVersion)$('resizeError').textContent='Choose a readable JPEG, PNG or WebP.';return}
+  origFile=f;isPNG=/png$/i.test(f.type);$('file').value='';
+  $('lock').checked=true;$('fit').checked=false;$('cropOffset').value=50;
+  document.querySelectorAll('#presets .chip').forEach(x=>x.classList.remove('on'));
   ratio = bmp.width / bmp.height;
   $('w').value = bmp.width; $('h').value = bmp.height;
   $('panel').classList.add('on'); run();
@@ -288,34 +318,54 @@ $('h').addEventListener('input', () => { if ($('lock').checked) $('w').value = M
 document.querySelectorAll('#presets .chip').forEach(ch => ch.addEventListener('click', () => {
   document.querySelectorAll('#presets .chip').forEach(x => x.classList.remove('on'));
   ch.classList.add('on');
-  $('lock').checked = false;
+  $('lock').checked = false;$('cropOffset').value=50;
   $('w').value = ch.dataset.w; $('h').value = ch.dataset.h;
   run();
 }));
-$('reset').addEventListener('click', () => { $('panel').classList.remove('on'); $('file').value=''; });
-$('dl').addEventListener('click', () => gtag('event','tool_used',{tool:'resize',action:'download'}));
-
+$('fit').addEventListener('change',run);
+$('cropOffset').addEventListener('input',run);
+$('reset').addEventListener('click',()=>{
+  ++revision;++sourceVersion;
+  $('panel').classList.remove('on');$('file').value='';
+  bmp?.close?.();bmp=null;origFile=null;
+  if(resizeUrl)URL.revokeObjectURL(resizeUrl);
+  $('preview').removeAttribute('src');$('dl').removeAttribute('href');
+});
+$('dl').addEventListener('click',()=>{
+  if(!$('dl').hasAttribute('href'))return;
+  gtag('event','tool_used',{tool:'resize',action:'download'});
+  gtag('event','resize_download');
+});
 async function run(){
-  if (!bmp || busy) return; busy = true;
-  const W = Math.max(1, Math.min(8192, +$('w').value || 1));
-  const H = Math.max(1, Math.min(8192, +$('h').value || 1));
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const ctx = c.getContext('2d');
-  ctx.imageSmoothingQuality = 'high';
-  // cover-fit: fill the target box, crop overflow (what social crops do)
-  const s = Math.max(W / bmp.width, H / bmp.height);
-  const dw = bmp.width * s, dh = bmp.height * s;
-  if (!isPNG){ ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H); }
-  ctx.drawImage(bmp, (W-dw)/2, (H-dh)/2, dw, dh);
-  const blob = await toBlob(c, isPNG ? 'image/png' : 'image/jpeg', 0.92);
-  const url = URL.createObjectURL(blob);
-  $('stats').innerHTML = bmp.width+'×'+bmp.height+' → <b>'+W+'×'+H+'</b> · '+fmtKB(blob.size);
-  $('preview').src = url;
-  $('dl').href = url;
-  $('dl').download = baseName(origFile)+'-'+W+'x'+H+(isPNG?'.png':'.jpg');
-  busy = false;
+  if(!bmp)return;
+  const serial=++revision;
+  $('dl').hidden=true;$('dl').removeAttribute('href');
+  $('preview').removeAttribute('src');
+  const W=Number($('w').value),H=Number($('h').value);
+  if(![W,H].every(n=>Number.isInteger(n)&&n>=1&&n<=8192)||W*H>32000000){
+    $('stats').textContent='Choose whole pixels from 1 to 8,192 per side, up to 32 megapixels.';return;
+  }
+  $('stats').textContent='Preparing image…';
+  const fit=$('fit').checked;
+  const s=fit?Math.min(W/bmp.width,H/bmp.height):Math.max(W/bmp.width,H/bmp.height);
+  const dw=bmp.width*s,dh=bmp.height*s;
+  $('cropLabel').hidden=fit||Math.max(dw-W,dh-H)<1;
+  const factor=fit ? .5 : Number($('cropOffset').value)/100;
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  try{
+    const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
+    if(!isPNG||fit){ctx.fillStyle='white';ctx.fillRect(0,0,W,H)}
+    ctx.drawImage(bmp,(W-dw)*factor,(H-dh)*factor,dw,dh);
+    const blob=await toBlob(c,isPNG?'image/png':'image/jpeg',.92);
+    if(serial!==revision)return;
+    const url=URL.createObjectURL(blob);
+    if(resizeUrl)URL.revokeObjectURL(resizeUrl);resizeUrl=url;
+    $('stats').textContent=bmp.width+'×'+bmp.height+' → '+W+'×'+H+' · '+fmtKB(blob.size)+(s>1?' · Enlarged from the original':'');
+    $('preview').src=url;$('dl').href=url;
+    $('dl').download=baseName(origFile)+'-'+W+'x'+H+(isPNG?'.png':'.jpg');
+    $('dl').hidden=false;
+  }catch{if(serial===revision)$('stats').textContent='Could not create this size. Try fewer pixels.'}
 }
-
 </script>
 </body>
 </html>
