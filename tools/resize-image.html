@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resize Image for LinkedIn and Social: Free In-Browser Tool | Superwhite Tools</title>
-<meta name="description" content="Resize images to exact pixel dimensions with one-click presets for LinkedIn posts (1200×1350), banners (1584×396), stories and more. 100% in-browser, nothing uploaded.">
+<title>Resize a Photo for LinkedIn | Profile, Banner and Post</title>
+<meta name="description" content="Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.">
 <link rel="canonical" href="https://superwhite.app/tools/resize-image">
-<meta property="og:title" content="Resize Image for LinkedIn and Social: Free In-Browser Tool | Superwhite Tools">
-<meta property="og:description" content="Resize images to exact pixel dimensions with one-click presets for LinkedIn posts (1200×1350), banners (1584×396), stories and more. 100% in-browser, nothing uploaded.">
+<meta property="og:title" content="Resize a Photo for LinkedIn | Profile, Banner and Post">
+<meta property="og:description" content="Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.">
 <meta property="og:url" content="https://superwhite.app/tools/resize-image">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://superwhite.app/og.jpg">
@@ -25,7 +25,62 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best image size for a LinkedIn post?", "acceptedAnswer": {"@type": "Answer", "text": "1200×1350 pixels (4:5 portrait) takes up the most feed space and is the preset most creators use. LinkedIn banners are 1584×396 and profile photos 400×400 — all available as one-click presets above."}}, {"@type": "Question", "name": "Does resizing here upload my image anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Resizing happens entirely in your browser on your own device. Nothing is sent to a server, which also makes it faster than upload-based resizers."}}, {"@type": "Question", "name": "How does the tool handle a different aspect ratio?", "acceptedAnswer": {"@type": "Answer", "text": "When you pick a preset, the image is scaled to fill the exact dimensions and centered, cropping the overflow — the same way social platforms crop. Uncheck presets and use lock aspect ratio to scale without cropping."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I resize a LinkedIn profile photo without cutting off my head?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select LinkedIn profile for a 400 × 400 pixel square. The tool crops from the center. Leave room around your face for the circular profile display. If the top of your head disappears, start with a wider original or recenter the photo before resizing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should a LinkedIn background image be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose LinkedIn banner for a personal profile background of 1,584 × 396 pixels. This is a 4:1 strip. A 1,600 × 900 source keeps only the middle 400 pixels of its height before scaling. Keep important details toward the middle and check how the profile photo overlaps the banner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should I use for a LinkedIn post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, clear Lock aspect ratio and enter 1,080 for Width and 1,350 for Height. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I resize a photo without cropping it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. Selecting a preset switches to fixed dimensions and crops any overflow from the center."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I also need a smaller file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the downloaded file first. If the pixel dimensions fit but the file is too large, compress the resized image. For a separate application with both a signature size and a byte limit, check a signature under 20 KB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the resizer upload my photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Resizing runs in your browser. You choose whether to upload the finished file to LinkedIn."
+      }
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#0D0B14; --surface:#161221; --line:#292139;
@@ -95,7 +150,7 @@ footer a{color:var(--dim);text-decoration:none}
   "@type": "WebApplication",
   "name": "Resize Image for LinkedIn and Social",
   "url": "https://superwhite.app/tools/resize-image",
-  "description": "Resize images in your browser with one-click presets for LinkedIn posts, banners and stories. Nothing uploaded, no signup, no watermark.",
+  "description": "Resize a photo for LinkedIn. Choose a 400 × 400 profile picture, a 1,584 × 396 banner or a post size. Check the center crop and download for free.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in browser)",
   "offers": {
@@ -148,8 +203,8 @@ footer a{color:var(--dim);text-decoration:none}
     <a class="logo" href="/">super<span>white</span> <span style="color:var(--faint);font-weight:400;font-size:14px">tools</span></a>
     <a class="t" href="/tools/compress-image">Compress</a><a class="t on" href="/tools/resize-image">Resize</a><a class="t" href="/tools/convert-image">Convert</a>
   </nav>
-  <h1>Resize an image for any platform</h1>
-  <p class="sub">Exact dimensions or one-click social presets, LinkedIn post, banner, profile, story. Processed on your device, never uploaded.</p>
+  <h1>Resize a photo for LinkedIn</h1>
+  <p class="sub">Choose a profile picture, banner or post after you add your photo. Check the center crop, then download the resized image free.</p>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image">
     <b>Drop an image here</b> or click to browse<br>
     <span style="font-size:13px">JPG · PNG · WebP, processed on your device, never uploaded</span>
@@ -180,12 +235,12 @@ footer a{color:var(--dim);text-decoration:none}
 
   <div class="glow-card">
     <div>
-      <h2>Now make it glow ✨</h2>
-      <p>Superwhite pushes your image's whites brighter than the screen itself, the HDR trick that stops the LinkedIn scroll. Free, in-browser, same privacy.</p>
+      <h2>Using the photo on your website too?</h2>
+      <p>Save a standard copy for LinkedIn. For your own site, compare a second version with brighter HDR highlights. <a href="/blog/linkedin-hdr-glow-patched">See what happened in our LinkedIn test</a>.</p>
     </div>
-    <a class="btn" href="/">Try Superwhite →</a>
+    <a class="btn" href="/?from=linkedin-resize#demo">Compare HDR and SDR</a>
   </div>
-  <section class="faq"><h2>FAQ</h2><h3>What if my application asks for both pixels and KB?</h3><p>Set the required dimensions first, then check the file size. For a signature with a strict limit, our <a href="https://pressmypixels.com/resize-image-to-20kb">PixelPress signature example</a> shows how to stay under 20 KB and inspect thin strokes. Follow the dimensions printed on your form.</p><h3>What is the best image size for a LinkedIn post?</h3><p>1200×1350 pixels (4:5 portrait) takes up the most feed space and is the preset most creators use. LinkedIn banners are 1584×396 and profile photos 400×400, all available as one-click presets above.</p><h3>Does resizing here upload my image anywhere?</h3><p>No. Resizing happens entirely in your browser on your own device. Nothing is sent to a server, which also makes it faster than upload-based resizers.</p><h3>How does the tool handle a different aspect ratio?</h3><p>When you pick a preset, the image is scaled to fill the exact dimensions and centered, cropping the overflow, the same way social platforms crop. Uncheck presets and use lock aspect ratio to scale without cropping.</p></section>
+  <section class="faq"><h2>LinkedIn photo sizes and cropping</h2><h3>How do I resize a LinkedIn profile photo without cutting off my head?</h3><p>Select LinkedIn profile for a 400 × 400 pixel square. The tool crops from the center. Leave room around your face for the circular profile display. If the top of your head disappears, start with a wider original or recenter the photo before resizing.</p><h3>What size should a LinkedIn background image be?</h3><p>Choose LinkedIn banner for a personal profile background of 1,584 × 396 pixels. This is a 4:1 strip. A 1,600 × 900 source keeps only the middle 400 pixels of its height before scaling. Keep important details toward the middle and check how the profile photo overlaps the banner.</p><h3>What size should I use for a LinkedIn post?</h3><p>The LinkedIn post preset outputs 1,200 × 1,350 pixels, an 8:9 portrait. For a 4:5 post, clear Lock aspect ratio and enter 1,080 for Width and 1,350 for Height. For a square post, choose Square 1080. Check that the crop keeps any text inside the frame.</p><h3>How do I resize a photo without cropping it?</h3><p>Start with the original, leave Lock aspect ratio checked and change only the width or height. The other dimension follows automatically. Selecting a preset switches to fixed dimensions and crops any overflow from the center.</p><h3>What if I also need a smaller file?</h3><p>Check the downloaded file first. If the pixel dimensions fit but the file is too large, <a href="/tools/compress-image">compress the resized image</a>. For a separate application with both a signature size and a byte limit, <a href="https://pressmypixels.com/resize-image-to-20kb">check a signature under 20 KB</a>.</p><h3>Does the resizer upload my photo?</h3><p>No. Resizing runs in your browser. You choose whether to upload the finished file to LinkedIn.</p><p><a href="#drop">Choose a photo</a> · <a href="https://www.linkedin.com/help/linkedin/answer/a549049">LinkedIn’s profile image guidelines</a></p></section>
   <footer>
     <span>Runs 100% client-side. Your images never leave your device.</span>
     <span><a href="/">superwhite.app</a> · <a href="/tools/">All tools</a></span>
