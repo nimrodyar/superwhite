@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Superwhite | Make Images Brighter Than White in HDR</title>
-<meta name="description" content="Turn a photo or logo into a super white HDR image. Preview brighter highlights on HDR displays and export for your website. Your image stays in your browser.">
+<title>Superwhite | Make HDR White Images &amp; Test Your Screen</title>
+<meta name="twitter:description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
+<meta name="twitter:title" content="Superwhite | Make HDR White Images &amp; Test Your Screen">
+<meta name="description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
 <link rel="canonical" href="https://superwhite.app/">
-<meta property="og:title" content="Superwhite | Make Images Brighter Than White in HDR">
-<meta property="og:description" content="Turn a photo or logo into a super white HDR image. Preview brighter highlights on HDR displays and export for your website. Your image stays in your browser.">
+<meta property="og:title" content="Superwhite | Make HDR White Images &amp; Test Your Screen">
+<meta property="og:description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
 <meta property="og:site_name" content="Superwhite">
 <script type="application/ld+json">
 {
@@ -332,9 +334,15 @@ footer a:hover{color:var(--ink)}
   "name": "Superwhite",
   "alternateName": "Superwhite HDR",
   "url": "https://superwhite.app/",
-  "sameAs": ["https://github.com/nimrodyar/superwhite"],
-  "author": {"@type": "Person", "name": "Nimrod Yarkoni", "url": "https://github.com/nimrodyar"},
-  "description": "In-browser tool that makes the whites in your image physically brighter than your screen's white point, using an embedded HDR ICC profile. Built for surfaces that serve your file intact: websites, landing pages, email. Nothing is uploaded; everything runs locally in the browser.",
+  "sameAs": [
+    "https://github.com/nimrodyar/superwhite"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Nimrod Yarkoni",
+    "url": "https://github.com/nimrodyar"
+  },
+  "description": "Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in browser)",
   "offers": {
@@ -432,6 +440,8 @@ footer a:hover{color:var(--ink)}
 }
 </script>
 <link rel="stylesheet" href="/guides.css">
+<link rel="stylesheet" href="/search-tools.css">
+<script defer src="/search-tools.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -441,11 +451,11 @@ footer a:hover{color:var(--ink)}
   </header>
 
   <section class="hero">
-    <p class="kicker">HDR white image tool, for surfaces you control</p>
-    <h1>Make your image brighter than white on HDR screens.</h1>
-    <p class="sub">Superwhite re-encodes the whites in your logo, hero image or product shot as real HDR and embeds the profile in a JPEG. On HDR screens they glow above everything around them, including this page. Works on your website, in email and anywhere your file arrives intact. In your browser, nothing gets uploaded.</p>
-    <div class="hero-cta"><a class="btn primary hdr-cta" href="#try" id="heroCta"><img class="hdr-cta-glow" alt="" hidden><span>Try it now</span></a><a href="#demo" class="sample-link" id="sampleLink">See the HDR demo</a></div>
-    <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-image-checker">Free HDR image checker</a><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
+    <p class="kicker">Superwhite · HDR JPEG converter</p>
+    <h1>Make the whites in your image glow in HDR.</h1>
+    <p class="sub">Give a white logo or a bright window in a photo more light on compatible HDR screens. Compare the result for free. Export a JPEG for your website from €3.</p>
+    <div class="hero-cta"><a class="btn primary hdr-cta" href="#try" id="heroCta"><img class="hdr-cta-glow" alt="" hidden><span>Preview my image</span></a><a href="#demo" class="sample-link" id="sampleLink">See the HDR demo</a></div>
+    <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-white#white-screen">Open a white screen</a><a href="/tools/hdr-display-test">Test my display</a><a href="/hdr-image-checker">Check an image</a><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
   </section>
 
   <section class="samples" aria-label="Before and after sample">
@@ -459,13 +469,13 @@ footer a:hover{color:var(--ink)}
         <div class="slabel"><b>Superwhite</b><span>HDR · 4000 nits</span></div>
       </div>
     </div>
-    <p class="pair-cap" id="stageCap">Same pixels. This page is pure white on purpose.<span class="hdr-only"> Your display is HDR, so the right one is genuinely glowing above it right now.</span><span class="sdr-only"> Your display is SDR, so the glow here is simulated. On a recent MacBook, iPhone or Pixel it's real.</span></p>
+    <p class="pair-cap" id="stageCap">Compare the lettering with the white of this page.<span class="hdr-only"> Your browser reports HDR support. The effect depends on your display settings.</span><span class="sdr-only"> This browser preview simulates the glow.</span></p>
   </section>
 
   <section class="cta-row" id="try">
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload an image">
       <p class="big">Drop one or more images here</p>
-      <p class="small">Choose JPEG, PNG or WebP · Batch up to 60 with 4K credits · Processed locally</p>
+      <p class="small">Choose JPEG, PNG or WebP · Free preview · Export from €3</p>
       <button type="button" class="demo-btn" id="demoTry">No image handy? Try the demo</button>
     </div>
     <input type="file" id="file" multiple accept="image/png,image/jpeg,image/webp">
@@ -479,8 +489,16 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="preview-offer" id="previewOffer" hidden>
-      <a class="btn primary" id="previewCreator" data-tier="creator" href="https://nimrodian06.gumroad.com/l/awrzbf?wanted=true" target="_blank" rel="noopener">Export up to 1400 px · €5 one time</a>
-      <p id="previewCheckoutStatus" role="status">Unlimited Creator exports. Apple Pay where available at checkout. Opens in a new tab.</p>
+      <div id="previewDemoNext" hidden><strong>Try your own image with these settings</strong>
+        <button type="button" class="btn primary" id="previewPick">Choose my image</button>
+        <p>Free preview. JPEG exports start at €3. You can compare all sizes below.</p>
+      </div>
+      <div id="previewFileNext" hidden>
+      <strong id="previewSourceSize"></strong>
+      <div class="sw-prices">
+      <a class="btn" id="previewBasic" data-tier="basic" href="https://nimrodian06.gumroad.com/l/gxfgak?wanted=true" target="_blank" rel="noopener">Simple · €3 once</a>
+      <a class="btn primary" id="previewCreator" data-tier="creator" href="https://nimrodian06.gumroad.com/l/awrzbf?wanted=true" target="_blank" rel="noopener">Creator · €5 once</a></div><p id="previewSizeInfo"></p></div>
+      <p id="previewCheckoutStatus" role="status">Sign in to export. Pay once for Simple or Creator, then use the key from your receipt.</p>
       <button type="button" class="btn ghost redeem-shortcut" id="previewRedeem">Use a license key</button>
     </div>
 
@@ -745,8 +763,8 @@ const MAX_PX = 3840;
 
 const isHDR = matchMedia('(dynamic-range: high)').matches;
 const badge = document.getElementById('hdrBadge');
-if (isHDR) { badge.textContent = 'HDR display ✓'; badge.classList.add('ok'); }
-else { badge.textContent = 'SDR display · glow simulated'; badge.classList.add('no'); document.body.classList.add('sdr'); }
+if (isHDR) { badge.textContent = 'HDR support reported'; badge.classList.add('ok'); }
+else { badge.textContent = 'Glow simulated'; badge.classList.add('no'); document.body.classList.add('sdr'); }
 
 const $ = id => document.getElementById(id);
 const swToast = msg => { const t = $('sw-toast'); t.textContent = msg; t.classList.add('on');
@@ -917,15 +935,42 @@ const swPreviewSource = new URLSearchParams(location.search).get('from');
 const swGuide = new Map([
   ['hdr-white', 'hdr_white'], ['hdr-jpeg', 'hdr_jpeg'],
   ['logo-guide', 'logo_guide'], ['logo-trend', 'logo_trend'],
-  ['glow-guide', 'glow_guide'], ['display-test', 'display_test']
+  ['glow-guide', 'glow_guide'], ['display-test', 'display_test'],
+  ['linkedin-resize', 'linkedin_resize'], ['linkedin-check', 'linkedin_check'], ['checker','checker']
 ]).get(swPreviewSource);
-const swPreviewFlow = Boolean(swGuide);
+let swOriginalSize = [0,0];
 const swPreviewSurface = swGuide ? swGuide + '_preview' : 'direct';
 let swPreviewReady = false, swPreviewReported = false, swCheckoutStarted = false;
 let swImageVersion = 0, swRenderVersion = 0, swMeasuredVersion = -1, swUploadPending = false;
 
 function swSyncPreviewOffer() {
-  $('previewOffer').hidden = !swPreviewFlow || !swPreviewReady || isCreator() || isPro();
+  const offer = $('previewOffer');
+  offer.hidden = !swPreviewReady || swEntitled();
+  if (offer.hidden) return;
+  $('previewDemoNext').hidden = !!swLastFile;
+  $('previewFileNext').hidden = !swLastFile;
+  $('previewCheckoutStatus').hidden = !swLastFile && !swCheckoutStarted;
+  if (!swCheckoutStarted && swLastFile) {
+    $('previewCheckoutStatus').textContent = (swSignedIn() ? '' : 'Sign in to export. ') +
+      'Checkout opens in a new tab. Return here with the key from your receipt.';
+  }
+  if (!swLastFile) return;
+  const [w,h] = swOriginalSize;
+  const edge = Math.max(w,h);
+  const size = limit => {
+    const k = Math.min(1,limit/edge);
+    return Math.max(1,Math.round(w*k))+' × '+Math.max(1,Math.round(h*k))+' px';
+  };
+  $('previewSourceSize').textContent = 'Your original · '+size(edge);
+  const basic = $('previewBasic'), creator = $('previewCreator');
+  basic.textContent = 'Simple · '+size(400)+' · €3 once';
+  creator.textContent = 'Creator · '+size(1400)+' · €5 once';
+  basic.classList.toggle('primary',edge<=400);
+  creator.classList.toggle('primary',edge>400);
+  creator.hidden = edge<=400;
+  $('previewSizeInfo').textContent = edge<=400 ? 'Simple keeps the full size. A larger plan will not add detail.' :
+    edge<=1400 ? 'Creator keeps the full size. Choose Simple for a smaller copy.' :
+    'Need more pixels? See all export options for 4K at '+size(3840)+' (€9/month).';
 }
 
 function swBeginPreview() {
@@ -946,7 +991,7 @@ function loadDemo({ reuse = false } = {}) {
   ++swImageVersion;
   swLastFile = null;
   if (!reuse) {
-    if (swPreviewFlow) swClearDraft();
+    swClearDraft();
     swBeginPreview();
     gtag('event', 'demo_start');
   }
@@ -956,7 +1001,7 @@ function loadDemo({ reuse = false } = {}) {
   srcCanvas = drawDemoLogo();
   $('before').src = srcCanvas.toDataURL('image/png');
   studio.classList.add('on');
-  studio.scrollIntoView({ behavior: swPreviewFlow ? 'instant' : 'smooth', block: 'start' });
+  studio.scrollIntoView({ behavior: 'instant', block: 'start' });
   render();
 }
 demoBtn.addEventListener('keydown', e => e.stopPropagation());
@@ -968,7 +1013,7 @@ function load(file, { reuse = false } = {}) {
   swUploadPending = true;
   swPreviewReady = false;
   if (!reuse) {
-    if (swPreviewFlow) swClearDraft();
+    swClearDraft();
     swBeginPreview();
     const n = (+sessionStorage.getItem('sw_session_imgs') || 0) + 1;
     sessionStorage.setItem('sw_session_imgs', n);
@@ -1004,7 +1049,8 @@ function load(file, { reuse = false } = {}) {
     swLastFile = file;
     hqCache.key = '';
     let w = img.naturalWidth, h = img.naturalHeight;
-    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.max(1, Math.round(w*s)); h = Math.max(1, Math.round(h*s)); if (!isPro() && !(swPreviewFlow && !swPaid())) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
+    swOriginalSize = [w,h];
+    const cap = swCapPx(); if (Math.max(w, h) > cap) { const s = cap / Math.max(w, h); w = Math.max(1, Math.round(w*s)); h = Math.max(1, Math.round(h*s)); if (!isPro() && swPaid()) { swToast(isCreator() ? 'Creator tier: downscaled to 1400px. 4K export goes full size.' : 'Simple tier: downscaled to 400px. Creator unlocks 1400px, 4K export goes full size.'); gtag('event', 'res_cap_hit', { tier: swEnt.type || 'free' }); } }
     srcCanvas = document.createElement('canvas');
     srcCanvas.width = w; srcCanvas.height = h;
     const ctx = srcCanvas.getContext('2d');
@@ -1013,12 +1059,13 @@ function load(file, { reuse = false } = {}) {
     ctx.drawImage(img, 0, 0, w, h);
     $('before').src = srcCanvas.toDataURL('image/png');
     studio.classList.add('on');
-    studio.scrollIntoView({ behavior: swPreviewFlow ? 'instant' : 'smooth', block: 'start' });
+    studio.scrollIntoView({ behavior: 'instant', block: 'start' });
     render();
   };
   img.onerror = () => {
     URL.revokeObjectURL(img.src);
     if (imageVersion === swImageVersion) {
+      gtag('event','image_open_error',{surface:swPreviewSurface});
       swUploadPending = false;
       queueBatch([]);if (srcCanvas) render();
       swToast('Could not open this image. Try a PNG, JPEG or WebP.');
@@ -1094,7 +1141,7 @@ presetBtns.forEach(b => b.addEventListener('click', () => {
   btn.addEventListener('click', () => {
     gtag('event', 'dlbar_click', {});
     if (!$('previewOffer').hidden) {
-      $('previewCreator').focus({ preventScroll: true });
+      (swLastFile ? ($('previewCreator').hidden ? $('previewBasic') : $('previewCreator')) : $('previewPick')).focus({ preventScroll: true });
       $('previewOffer').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else dl.click();
   });
@@ -1117,7 +1164,7 @@ $('reset').addEventListener('click', () => {
   srcCanvas = swLastFile = null;
   swUploadPending = false;
   if (location.hash === '#demo') history.replaceState(history.state, '', location.pathname + location.search);
-  if (swPreviewFlow) swClearDraft();
+  swClearDraft();
   swBeginPreview();
   fileInput.value = '';
   $('postdl').hidden = true;
@@ -1162,6 +1209,7 @@ async function render() {
     if (imageVersion !== swImageVersion || renderVersion !== swRenderVersion ||
         imageVersion === swMeasuredVersion || !resultImage.naturalWidth) return;
     swMeasuredVersion = imageVersion;
+    if (!swEntitled() && swLastFile) gtag('event','export_options_view',{surface:swPreviewSurface});
     gtag('event', swLastFile ? 'image_preview_ready' : 'demo_ready');
   };
   resultImage.src = url;
@@ -1171,7 +1219,7 @@ async function render() {
   $('busy').textContent = '';
   swPreviewReady = true;
   swSyncPreviewOffer();
-  if (swPreviewFlow && !swPreviewReported) {
+  if (swGuide && !swPreviewReported) {
     swPreviewReported = true;
     gtag('event', swPreviewSurface + '_ready', { image_source: swLastFile ? 'upload' : 'demo' });
   }
@@ -1277,11 +1325,20 @@ function swClerkIdentity(){
   return { id: Clerk.user.id, email: email };
 }
 async function swResume(user) {
-  if (!user || sessionStorage.getItem('sw_pending_dl') !== '1') return;
+  if (!user) return;
+  if (sessionStorage.getItem('sw_resume_offer') === swDraftSessionKey) {
+    sessionStorage.removeItem('sw_resume_offer');
+    await swDraftRestore;
+    if (!swEntitled()) {
+      if (!$('previewOffer').hidden) $('previewOffer').scrollIntoView({block:'center'});
+      swToast('Signed in. Choose your export size to continue.');
+    }
+  }
+  if (sessionStorage.getItem('sw_pending_dl') !== '1') return;
   sessionStorage.removeItem('sw_pending_dl');
   if (Date.now() - new Date(user.createdAt).getTime() < 120000) gtag('event', 'sign_up', { method: 'clerk' });
   await swLoadEnt();
-  if (swPreviewFlow) await swDraftRestore;
+  await swDraftRestore;
   if (srcCanvas) { setTimeout(() => $('download').click(), 400); }
   else { drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); swToast('Signed in. Drop your image again to download.'); }
 }
@@ -1295,13 +1352,11 @@ function swSyncUI() {
   if (isPro()) $('postdl')?.querySelector('.postdl-pro')?.remove();
   const dl = $('download');
   if (dl) {
-    dl.textContent = swPreviewFlow && !swEntitled() ? 'Other export options' : ((swAuthReady && !swSignedIn()) ? 'Sign in and download' : (swEntitled() ? 'Download HDR JPEG' : 'Unlock to download'));
-    if (swPreviewFlow) {
-      dl.classList.toggle('primary', swEntitled());
-      dl.classList.toggle('ghost', !swEntitled());
-      $('dlbarBtn').textContent = swEntitled() ? 'Download HDR JPEG' : 'View export options';
-      swSyncPreviewOffer();
-    }
+    dl.textContent = swEntitled() ? (swAuthReady && !swSignedIn() ? 'Sign in and download' : 'Download HDR JPEG') : 'See all export options';
+    dl.classList.toggle('primary', swEntitled());
+    dl.classList.toggle('ghost', !swEntitled());
+    $('dlbarBtn').textContent = swEntitled() ? dl.textContent : (swLastFile ? 'View export sizes' : 'Try my image');
+    swSyncPreviewOffer();
   }
   const si = $('hdrSignIn');
   if (si) si.hidden = !swAuthReady || swSignedIn();
@@ -1359,8 +1414,8 @@ function swClerkLoad(){
 })();
 
 $('download').addEventListener('click', (e) => {
-  if (swPreviewFlow && !swPreviewReady) { e.preventDefault(); return; }
-  if (swPreviewFlow && !swEntitled()) {
+  if (!swPreviewReady) { e.preventDefault(); return; }
+  if (!swEntitled()) {
     e.preventDefault();
     gtag('event', 'export_paywall_shown', { tier: swEnt.type || 'none', surface: swPreviewSurface });
     openPaywall();
@@ -1370,17 +1425,10 @@ $('download').addEventListener('click', (e) => {
     e.preventDefault();
     sessionStorage.setItem('sw_pending_dl', '1');
     gtag('event', 'signup_gate_shown', {});
-    if (swPreviewFlow) swSaveDraft().then(() => Clerk.openSignIn());
-    else Clerk.openSignIn();
+    swSaveDraft().then(() => Clerk.openSignIn());
     return;
   }
-  if (!swEntitled()) {
-    e.preventDefault();
-    gtag('event', 'export_paywall_shown', { tier: swEnt.type || 'none' });
-    openPaywall();
-    return;
-  }
-  if (!swPaid()) bumpDlCount();
+
   updateLimitNote();
   // Count an export only once the JPEG is ready for the browser.
   if (window.SWJPEG && srcCanvas) {
@@ -1437,9 +1485,10 @@ async function swSaveDraft() {
 
 async function swClearDraft() {
   swCheckoutStarted = false;
-  $('previewCheckoutStatus').textContent = 'Unlimited Creator exports. Apple Pay where available at checkout. Opens in a new tab.';
+  $('previewCheckoutStatus').textContent = 'Sign in to export. Pay once for Simple or Creator, then use the key from your receipt.';
   try {
     const id = sessionStorage.getItem(swDraftSessionKey);
+    if (sessionStorage.getItem('sw_resume_offer') === swDraftSessionKey) sessionStorage.removeItem('sw_resume_offer');
     sessionStorage.removeItem(swDraftSessionKey);
     if (id) (await swOpenDraftDB()).transaction('drafts', 'readwrite').objectStore('drafts').delete(id);
   } catch (err) {}
@@ -1459,7 +1508,7 @@ async function swRestoreDraft() {
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
-    if (srcCanvas || sessionStorage.getItem(swDraftSessionKey) !== id) return;
+    if (srcCanvas || swUploadPending || sessionStorage.getItem(swDraftSessionKey) !== id) return;
     if (!draft || draft.expires <= Date.now()) { swClearDraft(); return; }
     swCheckoutStarted = draft.checkout;
     if (swCheckoutStarted) swCheckoutInstructions();
@@ -1472,7 +1521,7 @@ async function swRestoreDraft() {
 
 function swRecordExport() {
   gtag('event', 'image_download', { peak_nits: +$('nits').value, tier: swEnt.type, surface: swPreviewSurface, image_source: swLastFile ? 'upload' : 'demo' });
-  if (swPreviewFlow) swClearDraft();
+  swClearDraft();
   showPostDl();
   if (swLastFile) proUpsellPostDl();
 }
@@ -1628,7 +1677,7 @@ async function swLoadEnt(){
   await proBalance();
   updateLimitNote();
   swSyncUI();
-  if (swPreviewFlow && swLastFile && swCapPx() !== previousCap) load(swLastFile, { reuse: true });
+  if (swLastFile && swCapPx() !== previousCap) load(swLastFile, { reuse: true });
 }
 async function proSpend(){
   const k = proKey(); if (!k) return { ok:false, credits:0 };
@@ -1664,15 +1713,15 @@ async function swRedeem(){
     if (!r.ok || !d.ok) { msg.textContent = d.error === 'Subscription inactive' ? 'That subscription is not active.' : 'Key not recognized. Check for typos and try again.'; return; }
     proKeyStore(key.toUpperCase());
     swEnt = { type: d.type, credits: d.credits || 0 };
-    gtag('event', 'license_redeemed', swPreviewFlow ? { type: d.type, surface: swPreviewSurface } : { type: d.type });
+    gtag('event', 'license_redeemed', { type: d.type, surface: swPreviewSurface });
     msg.textContent = d.type === 'pro' ? '4K export unlocked: unlimited exports at full resolution.' : (d.type === 'basic' ? 'Simple unlocked: unlimited exports at 400px.' : 'Creator unlocked: unlimited exports at 1400px.');
     msg.className = 'paywall-msg ok';
     updateLimitNote();
     swSyncUI();
-    if (swLastFile) load(swLastFile, { reuse: swPreviewFlow });
+    if (swLastFile) load(swLastFile, { reuse: true });
     setTimeout(() => {
       closePaywall();
-      if (swPreviewFlow && srcCanvas) $('download').focus();
+      if (srcCanvas) $('download').focus();
     }, 1600);
   } catch(e){ msg.textContent = 'Could not reach the license server, try again in a minute.'; }
 }
@@ -1682,25 +1731,25 @@ $('previewRedeem').addEventListener('click', () => {
   openPaywall();
   $('licenseInput').focus();
 });
-if (swPreviewFlow) {
-  $('licenseInput').addEventListener('keydown', e => { if (e.key === 'Enter') swRedeem(); });
-  gtag('event', swGuide + '_editor_entered');
-}
+$('previewPick').addEventListener('click', () => fileInput.click());
+$('licenseInput').addEventListener('keydown', e => { if (e.key === 'Enter') swRedeem(); });
+if (swGuide) gtag('event', swGuide + '_editor_entered');
 document.querySelectorAll('a[data-tier]').forEach(a => {
-  const isPreview = a.id === 'previewCreator';
-  const fromPreview = swPreviewFlow && (isPreview || a.closest('#paywall'));
+  const isPreview = a.id === 'previewCreator' || a.id === 'previewBasic';
+  const fromPreview = isPreview || !!a.closest('#paywall');
   if (fromPreview) {
     const url = new URL(a.href);
     url.searchParams.set('utm_source', 'superwhite');
     url.searchParams.set('utm_medium', 'website');
     url.searchParams.set('utm_campaign', swPreviewSurface);
-    url.searchParams.set('utm_content', isPreview ? 'creator_export' : a.dataset.tier + '_options');
+    url.searchParams.set('utm_content', a.dataset.tier + (isPreview ? '_export' : '_options'));
     a.href = url.href;
   }
   a.addEventListener('click', e => {
-    if (isPreview && swAuthReady && !swSignedIn()) {
+    if ((isPreview || (!swGuide && fromPreview)) && swAuthReady && !swSignedIn()) {
       e.preventDefault();
       gtag('event', 'signup_gate_shown', { surface: swPreviewSurface });
+      try { sessionStorage.setItem('sw_resume_offer',swDraftSessionKey); } catch {}
       swSaveDraft().then(() => Clerk.openSignIn());
       return;
     }
@@ -1721,7 +1770,7 @@ document.querySelectorAll('a[data-tier]').forEach(a => {
     }
   });
 });
-const swDraftRestore = swLoadEnt().then(() => { if (swPreviewFlow) return swRestoreDraft(); });
+const swDraftRestore = swLoadEnt().then(swRestoreDraft);
 
 // A shared link opens the example without replacing work already in progress.
 function swOpenSample() {
@@ -1733,15 +1782,15 @@ function swOpenSample() {
 }
 $('sampleLink').addEventListener('click', e => {
   e.preventDefault();
-  if (!srcCanvas && !swLastFile && !swUploadPending && !swPreviewFlow) history.replaceState(history.state, '', '#demo');
-  if (swPreviewFlow) swDraftRestore.then(swOpenSample); else swOpenSample();
+  if (!srcCanvas && !swLastFile && !swUploadPending && !swGuide) history.replaceState(history.state, '', '#demo');
+  swDraftRestore.then(swOpenSample);
 });
 if (location.hash === '#demo') {
   // Give an existing local draft priority over the shared example.
   const showExample = () => {
     if (location.hash === '#demo') requestAnimationFrame(swOpenSample);
   };
-  if (swPreviewFlow) swDraftRestore.then(showExample); else showExample();
+  swDraftRestore.then(showExample);
 }
 
 /* ---- zip (STORE mode, no compression: JPEGs are already compressed) ---- */
@@ -1784,6 +1833,7 @@ async function batchDecode(file){
     const img = new Image();
     img.onload = () => {
       let w = img.naturalWidth, h = img.naturalHeight;
+    swOriginalSize = [w,h];
       const cap = swCapPx(); if (Math.max(w,h) > cap) { const sc = cap/Math.max(w,h); w = Math.max(1,Math.round(w*sc)); h = Math.max(1,Math.round(h*sc)); }
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d');
@@ -1795,12 +1845,12 @@ async function batchDecode(file){
     img.src = URL.createObjectURL(file);
   });
 }
-if(swPreviewSource==='checker'&&window.opener){
+if(['checker','hdr-jpeg','logo-guide','glow-guide','linkedin-resize'].includes(swPreviewSource)&&window.opener){
   function receiveFile(e){
     if(e.origin!==location.origin||e.source!==window.opener||!(e.data instanceof File))return;
     window.removeEventListener('message',receiveFile);
     chooseImages([e.data]);
-    gtag('event','checker_preview',{});
+    gtag('event',swPreviewSource==='checker'?'checker_preview':'guide_file_preview',{surface:swPreviewSurface});
   }
   window.addEventListener('message',receiveFile);
   window.opener.postMessage('sw-checker-ready',location.origin);
