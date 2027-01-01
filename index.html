@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Superwhite | Make HDR White Images &amp; Test Your Screen</title>
-<meta name="twitter:description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
+<meta name="twitter:description" content="What is super white? Compare ordinary white with HDR highlights in a side-by-side demo. Preview your own picture for free and export a JPEG from €3.">
 <meta name="twitter:title" content="Superwhite | Make HDR White Images &amp; Test Your Screen">
-<meta name="description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
+<meta name="description" content="What is super white? Compare ordinary white with HDR highlights in a side-by-side demo. Preview your own picture for free and export a JPEG from €3.">
 <link rel="canonical" href="https://superwhite.app/">
 <meta property="og:title" content="Superwhite | Make HDR White Images &amp; Test Your Screen">
-<meta property="og:description" content="Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.">
+<meta property="og:description" content="What is super white? Compare ordinary white with HDR highlights in a side-by-side demo. Preview your own picture for free and export a JPEG from €3.">
 <meta property="og:site_name" content="Superwhite">
 <script type="application/ld+json">
 {
@@ -334,15 +334,7 @@ footer a:hover{color:var(--ink)}
   "name": "Superwhite",
   "alternateName": "Superwhite HDR",
   "url": "https://superwhite.app/",
-  "sameAs": [
-    "https://github.com/nimrodyar/superwhite"
-  ],
-  "author": {
-    "@type": "Person",
-    "name": "Nimrod Yarkoni",
-    "url": "https://github.com/nimrodyar"
-  },
-  "description": "Preview brighter whites in a photo or logo. Compare HDR with ordinary white on your screen, then export a JPEG for your website from €3.",
+  "description": "What is super white? Compare ordinary white with HDR highlights in a side-by-side demo. Preview your own picture for free and export a JPEG from €3.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (runs in browser)",
   "offers": {
@@ -414,10 +406,10 @@ footer a:hover{color:var(--ink)}
     },
     {
       "@type": "Question",
-      "name": "Who made Superwhite?",
+      "name": "How does Superwhite make white look brighter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Superwhite is built and run by Nimrod Yarkoni in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick."
+        "text": "Superwhite maps the brightest parts of your picture to HDR highlights. The effect depends on your screen and the app showing the image. The HDR profile technique was first documented by Tom Nick."
       }
     },
     {
@@ -458,18 +450,18 @@ footer a:hover{color:var(--ink)}
     <nav class="guide-links" aria-label="HDR setup guides"><a href="/hdr-white#white-screen">Open a white screen</a><a href="/tools/hdr-display-test">Test my display</a><a href="/hdr-image-checker">Check an image</a><a href="/hdr-image-for-website">Website image guide</a><a href="/hdr-email-image">Email image guide</a></nav>
   </section>
 
-  <section class="samples" aria-label="Before and after sample">
+  <section class="samples" id="white-comparison" aria-label="Ordinary white and HDR highlights">
     <div class="pair">
       <div class="sample">
-        <img id="feedSdr" draggable="false" alt="Sample image, original">
+        <img id="feedSdr" draggable="false" alt="Original logo with white lettering on purple">
         <div class="slabel"><b>Original</b><span>SDR</span></div>
       </div>
       <div class="sample glow">
-        <img id="feedHdr" draggable="false" alt="Sample image processed with Superwhite, brighter than white">
+        <img id="feedHdr" draggable="false" alt="Same logo with HDR highlights on the large letters">
         <div class="slabel"><b>Superwhite</b><span>HDR · 4000 nits</span></div>
       </div>
     </div>
-    <p class="pair-cap" id="stageCap">Compare the lettering with the white of this page.<span class="hdr-only"> Your browser reports HDR support. The effect depends on your display settings.</span><span class="sdr-only"> This browser preview simulates the glow.</span></p>
+    <p class="pair-cap" id="stageCap">Compare the large letters with the white page, then look at the smaller line on purple.<span class="hdr-only"> Your browser reports HDR support. The effect depends on your display settings.</span><span class="sdr-only"> This browser preview simulates the glow.</span></p>
   </section>
 
   <section class="cta-row" id="try">
@@ -560,8 +552,8 @@ footer a:hover{color:var(--ink)}
 
   <section class="how">
     <h2>What is super white in a photo?</h2>
-    <p>Imagine a night photo with a lit window and a white sign. On a standard screen both can look as bright as the white around this page. In an HDR image the light in the window can shine brighter while the sign stays readable. That extra brightness above ordinary white is often called <strong>super white</strong>.</p>
-    <p>To try it, <a href="#try">choose a photo with bright details</a>. Start with <strong>Standard</strong>. If the sign lights up too, open Advanced controls and raise <strong>Glow starts at</strong> from 70% to 85%. Check the two previews again. The closer the sign and window are in brightness, the harder they are to separate.</p>
+    <p>In an HDR picture, <strong>super white</strong> means a highlight that appears brighter than ordinary page white. Both logos in the <a href="#white-comparison">side-by-side demo</a> start with the same #FFFFFF lettering. The HDR version gives the large letters extra brightness while the smaller line stays softer.</p>
+    <p>For a photo, <a href="#try">try a night scene</a> with a lit window and a white sign. Start with <strong>Standard</strong>. If the sign lights up too, open Advanced controls and raise <strong>Glow starts at</strong> from 70% to 85%. Check whether the window still shines and the sign stays readable.</p>
     <p>Superwhite saves those highlights in a JPEG with a Rec.2100 PQ color profile. To check your screen first, <a href="/hdr-white">compare two patches of white</a> or <a href="/tools/hdr-display-test">run the HDR display test</a>.</p>
     <div class="rules">
       <div><b>Where it survives</b><span>Try a website that serves the original JPEG, a direct download or an email client that supports the profile.</span></div>
@@ -641,8 +633,8 @@ footer a:hover{color:var(--ink)}
       <p>Sign in with Google or email. Simple is &euro;3 one time and unlocks unlimited logo exports up to 400px. Creator at &euro;5 one time unlocks 1400px for web hero images and email headers, and 4K export at &euro;9 a month unlocks unlimited exports up to 3840px on the longest edge, batch ZIP downloads and saved brand presets for your own website and original files. Cancel anytime.</p>
     </details>
     <details>
-      <summary>Who made Superwhite?</summary>
-      <p>Superwhite is built and run by Nimrod Yarkoni in Amsterdam. It builds on the HDR profile technique first documented by Tom Nick.</p>
+      <summary>How does Superwhite make white look brighter?</summary>
+      <p>Superwhite maps the brightest parts of your picture to HDR highlights. The effect depends on your screen and the app showing the image. The HDR profile technique was first documented by Tom Nick.</p>
     </details>
   </section>
 
@@ -703,7 +695,7 @@ footer a:hover{color:var(--ink)}
 
   <section class="api" id="api">
     <h2>Building something with this?</h2>
-    <p>If you run a content platform, email tool, website builder or agency workflow, you can license the HDR pipeline directly: a hosted API endpoint or a licensed JS module, kept working when platforms change their image pipelines. Pilot licenses start at €149 per month. Tell me what you're building and I will reply within a day. Nimrod Yarkoni, founder.</p>
+    <p>If you run a content platform, email tool, website builder or agency workflow, you can license the HDR pipeline directly: a hosted API endpoint or a licensed JS module, kept working when platforms change their image pipelines. Pilot licenses start at €149 per month. Tell us what you’re building and we’ll reply within a day.</p>
     <form id="apiForm">
       <input type="hidden" name="access_key" value="3c20ecc9-7125-487b-94a1-32a222f5088c">
       <input type="hidden" name="subject" value="New API/integration request from Superwhite">
@@ -718,7 +710,7 @@ footer a:hover{color:var(--ink)}
   </section>
 
   <footer>
-    <span>Made by <a href="https://github.com/nimrodyar">Nimrod Yarkoni</a> in Amsterdam. Images stay on your device.</span>
+    <span>Superwhite · HDR image tools</span>
     <span><a href="/hdr-image-for-website">HDR images for websites</a> · <a href="/hdr-email-image">HDR images for email</a></span>
     <span><a href="/hdr-api">HDR API</a> · <a href="/hdr-jpeg">HDR JPEG guide</a> · <a href="/tools/hdr-display-test">HDR test for your screen</a> · <a href="/blog/how-it-works">How HDR white works</a> · <a href="/tools/">Free image tools</a> · <a href="/blog/">Blog</a></span>
   </footer>
